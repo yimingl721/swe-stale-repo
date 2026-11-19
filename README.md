@@ -3,8 +3,9 @@
 Controlled experiments on **current vs. stale vs. absent task-relevant repository documentation**.
 First model: **`Qwen/Qwen3-Coder-30B-A3B-Instruct`**, self-hosted through vLLM.
 
-**Status:** executable first implementation, with CPU tests and a synthetic calibration fixture.
-No real Qwen run, Docker integration run, selected main-study task set, or main-study findings are included.
+**Status:** executable first implementation, with CPU tests, optional real-Docker scoring tests, and a synthetic calibration fixture.
+No real Qwen run, selected main-study task set, or main-study findings are included.
+See [GitHub Actions](https://github.com/yimingl721/swe-stale-repo/actions) for actual CI execution status.
 The existing R2 Codex pilot remains a separate experiment; this repository does not reproduce its raw records.
 
 ## What it does
@@ -42,6 +43,13 @@ source .venv/bin/activate
 pip install -e .
 python -m unittest discover -s tests -v
 stale --help
+```
+
+To run the real-container integration tests after building the demo image:
+
+```bash
+docker build -f docker/demo.Dockerfile -t stale-demo:local .
+STALE_DOCKER_INTEGRATION=1 python -m unittest discover -s tests -p 'test_docker.py' -v
 ```
 
 Core harness code has no third-party Python runtime dependencies. The Docker images used for scoring need pytest

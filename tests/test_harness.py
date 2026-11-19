@@ -97,11 +97,11 @@ class TaskTests(unittest.TestCase):
         self.assertIn("assert add(2, 3) == 5", (trusted / "test_acceptance.py").read_text())
         self.assertFalse((trusted / "conftest.py").exists())
         # Execute the trusted acceptance behavior without needing pytest installed on this host.
-        check = command([sys.executable, "-c", "from calc import add; assert add(2, 3) == 5"], cwd=trusted, check=False)
+        check = command([sys.executable, "-B", "-c", "from calc import add; assert add(2, 3) == 5"], cwd=trusted, check=False)
         self.assertNotEqual(check["returncode"], 0)
         apply_patch(candidate, self.task["scoring"]["reference_patch"])
         transfer_source(candidate, trusted, self.task["source_paths"])
-        check = command([sys.executable, "-c", "from calc import add; assert add(2, 3) == 5"], cwd=trusted)
+        check = command([sys.executable, "-B", "-c", "from calc import add; assert add(2, 3) == 5"], cwd=trusted)
         self.assertEqual(check["returncode"], 0)
 
     def test_source_symlink_is_rejected(self):

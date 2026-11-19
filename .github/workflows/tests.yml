@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   unittest:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     strategy:
       matrix:
         python: ['3.9', '3.12']
@@ -14,3 +14,14 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
+  docker-scoring:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: docker build -f docker/demo.Dockerfile -t stale-demo:local .
+      - run: python -m unittest discover -s tests -p 'test_docker.py' -v
+        env:
+          STALE_DOCKER_INTEGRATION: '1'

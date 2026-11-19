@@ -98,7 +98,10 @@ def snapshot(task, destination):
                 require(not os.path.isabs(member.linkname) and target.resolve().is_relative_to(destination.resolve()),
                         "Archive symlink escapes snapshot")
         # All member names and links checked before extraction; git archives contain no hard links.
-        tar.extractall(destination)
+        if hasattr(tarfile, "data_filter"):
+            tar.extractall(destination, filter="data")
+        else:  # Python 3.9 before extraction filters were backported.
+            tar.extractall(destination)
     # Validate indirect symlink resolution as well.
     tree_hashes(destination)
 
