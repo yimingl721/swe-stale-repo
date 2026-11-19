@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "seed": 20261119,
+  "repetitions": 2,
+  "model": {
+    "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "base_url": "http://127.0.0.1:8000/v1",
+    "api_key_env": "STALE_MODEL_API_KEY",
+    "revision": "REPLACE_WITH_EXACT_40_CHARACTER_HF_COMMIT",
+    "vllm_version": "REPLACE_WITH_ACTUAL_VERSION",
+    "deployment_record": "REPLACE with GPU model/count, tensor parallel size, BF16 or quantization, max_model_len, tool parser, server seed, prefix-cache policy, and launch-log path",
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "repetition_penalty": 1.05,
+    "max_completion_tokens": 2048
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "command_seconds": 60,
+    "max_steps": 40,
+    "max_total_completion_tokens": 16384,
+    "max_observation_chars": 12000,
+    "max_log_bytes": 2000000,
+    "memory": "4g",
+    "cpus": 2
+  }
+}

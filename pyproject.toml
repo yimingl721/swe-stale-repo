@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swe-stale-repo"
+version = "0.1.0"
+description = "Controlled documentation interventions for repository repair agents"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+data = ["datasets>=3,<5"]
+
+[project.scripts]
+stale = "stale.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
