@@ -58,9 +58,9 @@ and interpretation tables are in
   ports 18765 and 18766 were closed, no CS 5213 Qwen service process remained, and GPUs
   4 and 5 each used only 2 MiB. No additional kill was needed; unrelated GPU jobs were
   left untouched.
-- No code or configuration changed, so the code-change test gate was not triggered. The
-  course-paper DOCX/PDF were not modified; its primary-only factual claims remain correct.
-  Final PDF SHA-256 still matches
+- No repository code or configuration changed during the replications, so the code-change
+  test gate was not triggered. The original six-page course-paper DOCX/PDF were preserved;
+  their primary-only factual claims remain correct. That original PDF SHA-256 still matches
   `2f023710ffe06f3dec147b71ceeda45d9348a2c83df7c9c40fd8c5d861b78cb8`.
 
 ## Current Gandalf checkpoint: 2026-11-21 (America/Chicago)
