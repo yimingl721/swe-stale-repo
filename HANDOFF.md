@@ -3,6 +3,53 @@
 This is the durable research context from the ChatGPT conversation. It hands over the
 project's decisions and state, not the original chat/session database or login credentials.
 
+## Completed overnight replication checkpoint: 2026-11-21 (America/Chicago)
+
+This checkpoint supersedes the running-job status below. Starting checkout was clean at
+`f6d48c7`. Both independently frozen post-hoc Qwen replications completed their **18/18**
+scheduled attempts without an infrastructure error, missing attempt, or partial-collection
+restart. They remain separate from the primary exploratory 18, the R2 Codex pilot, and Qwen
+calibration. No harness, task environment, or frozen protocol was changed during collection.
+
+| Protocol | Strict success current / stale / absent | Terminations |
+| --- | --- | --- |
+| Primary Qwen exploratory | 2/6, 0/6, 1/6 | 15 completed, 2 step limit, 1 context limit |
+| GPU 4 post-hoc replication | 0/6, 0/6, 0/6 | 12 completed, 6 step limit |
+| GPU 5 post-hoc replication | 2/6, 0/6, 1/6 | 16 completed, 2 step limit |
+
+All six strict successes across these **separate** protocols occurred on Flask; Requests
+and Xarray never succeeded. GPU 4's all-failure result and the reversed ordering of some
+resource medians show substantial run-to-run variation. None of the 36 documentation-present
+traces across the three protocols exposed the guide text, and none of the 18 stale traces
+executed `python -m nose`. The primary and GPU 5 each showed only three Requests directory
+listings of the `TESTING.md` filename; GPU 4 showed none. No observed obsolete-command
+error or recovery supports the proposed direct mechanism. Nonzero shell calls are not
+automatically documentation-caused. Three tasks and two repetitions per cell do not support
+a population or significance claim. Full success, missingness, termination, resource-median,
+and interpretation tables are in
+`/scr/yliu/cs5213/artifacts/exploratory/overnight-comparison.md`.
+
+- GPU 4 raw records: `/scr/yliu/cs5213/artifacts/exploratory/gpu4-replication-runs/`;
+  original lock/config and log: adjacent `gpu4-replication.lock.json`,
+  `qwen-gpu4-replication.json`, and `gpu4-run.log`. Fresh `stale summarize` output:
+  `/scr/yliu/cs5213/artifacts/exploratory/analysis-gpu4-replication/`.
+- GPU 5 raw records: `/scr/yliu/cs5213/artifacts/exploratory/gpu5-replication-runs/`;
+  original lock/config and log: adjacent `gpu5-replication.lock.json`,
+  `qwen-gpu5-replication.json`, and `gpu5-run.log`. Fresh `stale summarize` output:
+  `/scr/yliu/cs5213/artifacts/exploratory/analysis-gpu5-replication/`.
+- Each analysis directory contains `summary.json`, `attempts.csv`, a completed
+  `trace_review.csv`, and `trace-review-evidence.json`. The summarize command verified
+  protocol identities and trace hashes; one controller reviewer inspected guide events,
+  with no independent second review. No pooled analysis was made.
+- Both collector tmux sessions exited. On final check, the two named model-service sessions
+  had also already exited; ports 18765 and 18766 were closed, no CS 5213 Qwen service process
+  remained, and GPUs 4 and 5 each used only 2 MiB. No tmux kill was needed. Unrelated GPU
+  jobs were left untouched.
+- No code or configuration changed, so the code-change test gate was not triggered. The
+  course-paper DOCX/PDF were not modified; its primary-only factual claims remain correct.
+  Final PDF SHA-256 still matches
+  `2f023710ffe06f3dec147b71ceeda45d9348a2c83df7c9c40fd8c5d861b78cb8`.
+
 ## Current Gandalf checkpoint: 2026-11-21 (America/Chicago)
 
 This checkpoint supersedes the Mac-only status immediately below. Work is on
