@@ -3,6 +3,36 @@
 This is the durable research context from the ChatGPT conversation. It hands over the
 project's decisions and state, not the original chat/session database or login credentials.
 
+## Guaranteed-exposure extension and final R3 paper: 2026-11-22 CST
+
+Because no earlier schedule exposed `TESTING.md`, a post-hoc extension appended the
+condition's guide text to the issue prompt (`guide_in_prompt: true`; plan written before
+collection in `docs/EXPOSURE_EXTENSION.md`, code commit `f86635d`). Everything else matched
+the earlier schedules; Devstral used TP1 on GPU 5 (Qwen3 TP1 on GPU 4) so both ran
+concurrently. Both 18-attempt schedules scored 18/18 with zero infrastructure errors.
+Protocol SHA-256: Qwen3 `33422d6e5613c123cca5a9b854b9d29d3f9d7493dae1d04e54793c1d4b42b5c0`,
+Devstral `d71b5561a4ecbdb1b0b0ee036be2fee471401594412760ccbea469cea2597844`.
+
+| System | Current | Stale | Absent | Stale ran `nose` | Recovered to pytest |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | 1/6 | 0/6 | 1/6 | 3/6 | 2/3 |
+| Devstral | 2/6 | 1/6 | 1/6 | 4/6 | 4/4 |
+
+Every `python -m nose` call failed with "No module named nose". Qwen3 Flask/Xarray and
+Devstral Flask recovered on the next call; Devstral Requests tried offline pip installs and
+recovered after 4-5 calls; one Qwen3 Requests attempt ran no further tests. No stale attempt
+ended at the obsolete command. Records, locks, logs, analyses, and trace coding
+(`review_exposure.py`, `*-exposure-review.json`) are in `/scr/yliu/cs5213/artifacts/exposure/`.
+Servers were stopped; GPUs 4 and 5 were back to 2 MiB.
+
+**Final R3 paper** (adds Section 5.6 and Table 6, revises abstract, discussion, threats and
+RQ answers; Table 5 of the r3 draft folded into text): source
+`/scr/yliu/cs5213/artifacts/paper/manuscript-r3-exposure.md`, DOCX
+`stale-documentation-r3-exposure.docx`, PDF `stale-documentation-r3-exposure.pdf`
+(10 US Letter pages, SHA-256
+`0e152e4672c3c23c962abbd71c80faf45f40374d68f724d8dab5886b64baeb50`). Earlier PDFs are kept.
+Overleaf is still not synchronized.
+
 ## R3 submission revision: 2026-11-22 CST
 
 Against the R3 rubric (complete draft 3 pts; results answer RQs 2 pts), two paragraphs
