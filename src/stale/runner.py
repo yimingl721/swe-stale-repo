@@ -43,7 +43,7 @@ def run_attempt(record, row, lock, directory):
                 require(before == record["variant_trees"][row["condition"]], "Treatment differs from frozen snapshot")
                 log("treatment", {"condition": row["condition"], "tree": before})
                 with sandbox_for(root, task["image"], config["limits"], config.get("sandbox_backend", "docker")) as sandbox:
-                    agent = run_agent(Client(config["model"]), sandbox, task["problem_statement"],
+                    agent = run_agent(Client(config["model"]), sandbox, problem_text(task, row["condition"], config),
                                       config, row["seed"], log)
                 # Sandbox stopped before inspecting any agent-owned files/background processes.
                 result.update(agent)
@@ -82,6 +82,19 @@ def run_attempt(record, row, lock, directory):
     result["trace_sha256"] = digest(log_path.read_bytes())
     dump(directory / "result.json", result)
     return result
+
+
+GUIDE_PREFIX = "\n\nRepository documentation file `{path}`:\n\n```\n{text}```\n"
+
+
+def problem_text(task, condition, config):
+    """Issue prompt; optionally append the condition's guide text so exposure is guaranteed."""
+    text = task["problem_statement"]
+    if config.get("guide_in_prompt", False) and condition != "absent":
+        for item in task["treatment"]["files"]:
+            if "symlink" not in item:
+                text += GUIDE_PREFIX.format(path=item["path"], text=item[condition])
+    return text
 
 
 class InvalidCandidate(Exception):

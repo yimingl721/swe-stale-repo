@@ -46,6 +46,7 @@ def validate_config(config):
             "Invalid max_completion_tokens")
     require(model["max_completion_tokens"] <= limits["max_total_completion_tokens"], "Invalid completion budgets")
     require(re.fullmatch(r"[1-9][0-9]*[mMgG]", limits["memory"]) is not None, "Invalid container memory limit")
+    require(isinstance(config.get("guide_in_prompt", False), bool), "guide_in_prompt must be a boolean")
     require(config["repetitions"] == 2, "Protocol specifies two repetitions")
     require(isinstance(config["seed"], int) and 0 <= config["seed"] < 2**30, "Invalid schedule seed")
 
