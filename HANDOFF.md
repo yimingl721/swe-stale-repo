@@ -4,6 +4,70 @@ This is the durable research context from the ChatGPT conversation. It hands ove
 project's decisions and state, not the original chat/session database or login credentials.
 The next Codex runs on Gandalf and should inspect that machine rather than assume its hardware.
 
+## Latest takeover checkpoint: 2026-11-21 (America/Chicago)
+
+This continuation ran on the user's **Mac (Darwin arm64), not Gandalf**. Do not interpret
+these local checks as Gandalf hardware discovery or real-model calibration.
+
+### Completed and actual local paths
+
+- Read `AGENTS.md`, this handoff, `README.md`, and `docs/EXPERIMENT.md`, plus the
+  deployment script/configuration and controller/probe/test code.
+- Starting repository revision: `4364e68f21c3caab2dae039e07c6a4a63ff83cc5`.
+- Shell `git clone` failed with `Could not resolve host: github.com`. The connected GitHub
+  API remained available. Retrieved all **27 tracked files** at that revision into
+  `/Users/ymliu/Documents/Codex/2026-11-21/bash-git-clone-https-github-com/swe-stale-repo`.
+  Verified every file's Git blob SHA against the pinned tree (27 matched, zero mismatches).
+  This directory is a **source snapshot without Git history**, not a successful clone or
+  a Gandalf checkout. The handoff itself is subsequently updated by this checkpoint.
+- Acquisition/provenance record:
+  `/Users/ymliu/Documents/Codex/2026-11-21/bash-git-clone-https-github-com/work/source-snapshot.json`.
+- Created a local isolated `.venv` using **Python 3.9.6**; no shared environment was modified.
+  From the snapshot, ran `.venv/bin/python -m unittest discover -s tests -v`:
+  **23 passed; 2 Docker tests skipped**. The scripted-model pipeline tests are implementation
+  checks only; their fixture successes/failures are not real Qwen observations.
+- Test log:
+  `/Users/ymliu/Documents/Codex/2026-11-21/bash-git-clone-https-github-com/swe-stale-repo/runs/host-check/cpu-tests.txt`.
+- `bash -n scripts/serve_qwen.sh` passed; `PYTHONPATH=src .venv/bin/python -m stale --help`
+  succeeded. These checks do not verify vLLM/parser/GPU compatibility.
+- The Mac has no `docker`, `nvidia-smi`, or `nvcc` executable on the checked PATH.
+  This says nothing about their availability on Gandalf.
+- Harness, model choices, research questions, treatment design, and historical R2 pilot
+  records were not changed. This checkpoint only updates the handoff.
+
+### Remote access blocker
+
+The existing local SSH configuration identifies **`gandalf.cs.nor.ou.edu`**, user `yliu`,
+through **`ProxyJump sooner`**; `sooner` points to `sooner.oscer.ou.edu`.
+The bare name `gandalf` does not match that configured entry.
+
+The correctly named SSH attempt also failed: the current execution environment could not
+resolve `sooner.oscer.ou.edu` and reported a denied SSH control-socket connection.
+No authenticated remote shell was obtained. No remote files, jobs, GPU allocations, packages,
+or Docker containers were changed. Continue from a session actually hosted on Gandalf, or a
+controller with a working connection using `ssh gandalf.cs.nor.ou.edu`. Do not ask the user
+to send passwords/private keys or infer a GPU allocation from these failed connection attempts.
+
+### Still unverified / not executed
+
+| Item | Actual state |
+| --- | --- |
+| Gandalf GPU model/count, free VRAM and existing jobs | Not inspected: no remote connection |
+| Gandalf driver/CUDA, disk/cache/quota and Docker daemon access | Not inspected |
+| Gandalf repository path and current revision/working tree | Unknown; preserve existing work on arrival |
+| Model/tokenizer revision, vLLM version, device allocation, precision, parser/cache settings | Not chosen or verified on Gandalf |
+| Model download/server launch, `/v1/models`, structured shell-tool probe | Not executed |
+| Six-attempt synthetic calibration with actual Qwen | **0 attempts** |
+| Independent real-task calibration | **0 attempts** |
+| New formal Qwen experiment | **0 attempts**, no protocol frozen, no results |
+| Historical R2 Codex pilot | Preserved separately; never pooled with the above |
+
+On Gandalf, resume at steps 1–5 under **Next actions on Gandalf** below. Inspect actual
+hardware/jobs and Docker first, then choose deployment parameters, record exact local
+paths/versions, run the structured probe and actual-Qwen synthetic calibration. Select
+separate real-task calibration tasks before freezing common main-study limits. The example
+limits remain provisional.
+
 ## Read first
 
 1. `AGENTS.md`: controller instructions.
