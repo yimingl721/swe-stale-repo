@@ -3,7 +3,67 @@
 This is the durable research context from the ChatGPT conversation. It hands over the
 project's decisions and state, not the original chat/session database or login credentials.
 
-## Second model extension in progress: 2026-11-21 23:27 CST
+## Final two-model submission checkpoint: 2026-11-22 CST
+
+The user requested a second model if time permitted. A separately frozen **post-hoc
+Devstral Small 1.1 extension completed all 18 scheduled attempts** on the same three
+tasks and three document conditions. It is not pooled with the primary Qwen3 18, the
+two Qwen3 post-hoc 18-attempt replications, any calibration, or the R2 Codex pilot.
+The extension was predeclared in `docs/SECOND_MODEL_EXTENSION.md` before any of its
+three-repository outcomes. Its pinned model revision is
+`bd165ab26cebbcc2eea2c4ecbfc07f3ac42b3c39`; vLLM 0.29.0 used BF16, tensor
+parallelism 2 on GPUs 4 and 5, 32,768 context, the native Mistral tool parser, and
+temperature 0.15. The separate synthetic tool-use calibration passed 6/6, and the
+independent real Requests 5414 calibration v2 scored 0/6 with no infrastructure
+errors. Devstral's 18-attempt protocol SHA-256 is
+`f3622902357c85e39991181e0d51a13b5c9e1bf2b62ceb87dd27d13a6460d444`.
+
+| Condition | Strict success | Median agent seconds | Median prompt tokens |
+| --- | ---: | ---: | ---: |
+| Current | 2/6 | 94.1 | 172,782.5 |
+| Stale | 2/6 | 114.2 | 272,537 |
+| Absent | 2/6 | 56.3 | 150,960.5 |
+
+All six Devstral successes were Flask attempts. Requests and Xarray scored 0/6 each
+across conditions. All 18 attempts received trusted scoring with zero infrastructure
+errors and no missing usage; terminations were 8 completed, 8 model tool-call
+`protocol_error`, and 2 `context_limit`. Trace review found **0/12 guide-passage
+exposures** in document-present attempts, four Requests listings of only the
+`TESTING.md` filename, and **0/6 executions of `python -m nose`** in stale attempts.
+Two Requests attempts edited `requests/adapters.py` outside the scored
+`requests/utils.py` allowlist; five Xarray attempts edited `xarray/core/merge.py`
+outside scored `xarray/core/dataset.py`. Their validity was not established. The
+cross-system contrast includes different parser, GPU layout, and sampling settings;
+it is not an isolated comparison of model weights. None of the 48 document-present
+attempts across the four new schedules exposed guide text, and none of the 24 stale
+attempts executed the obsolete command. These event counts are an audit summary,
+not a pooled success estimate or evidence of stale-command harm.
+
+Devstral configuration, lock, and records:
+`/scr/yliu/cs5213/artifacts/second-model-devstral/exploratory-config.json`,
+`exploratory.lock.json`, `exploratory-runs/`, and `extension-v2.log` in the same
+artifact directory. Analysis and independently inspectable trace labels:
+`/scr/yliu/cs5213/artifacts/second-model-devstral/exploratory-analysis/summary.json`,
+`attempts.csv`, `trace_review.csv`, and `trace-review-evidence.json`. Model weights
+are under `/scr/yliu/cs5213/artifacts/models/devstral-small-2507/`. The first
+Devstral calibration, its stopped four attempts, the re-frozen v2 six attempts,
+and the excluded Qwen2.5 interface calibrations remain in their respective artifact
+directories and are not paper results.
+
+The **final two-model course paper is 10 US Letter pages**. Source:
+`/scr/yliu/cs5213/artifacts/paper/manuscript-two-model-10page.md`; editable DOCX:
+`/scr/yliu/cs5213/artifacts/paper/stale-documentation-two-model-10page.docx`;
+submission PDF:
+`/scr/yliu/cs5213/artifacts/paper/stale-documentation-two-model-10page.pdf`
+(SHA-256 `6c987956bbde974e1b00492f57c92fe82385da4c0860a21cbc080c7470d08d86`).
+The PDF was regenerated from the manuscript and checked with `pdfinfo` and
+`pdftotext`; its last reference appears on page 10. The original Qwen3-only
+10-page manuscript, DOCX, and PDF are preserved under distinct filenames in
+`artifacts/paper/`. No paper was uploaded to Google Docs or Overleaf.
+The Devstral collector and service tmux sessions have exited; GPUs 4 and 5 each
+showed 2 MiB used after completion. No CS 5213 GPU job is still running.
+
+## Archived second-model setup checkpoint: 2026-11-21 23:27 CST
 
 The user requested a second model if time permits. We chose
 `Qwen/Qwen2.5-Coder-32B-Instruct` as a separately labeled **post-hoc model extension**,
