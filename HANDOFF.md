@@ -701,3 +701,13 @@ hash-checked after upload). Overleaf compiles with 0 errors, 0 warnings, and no 
 8 pages in the two-column ACM layout. References are an inline `thebibliography` (ref1–ref8).
 The previous 5-page Overleaf draft remains in Overleaf's history. Other Overleaf files
 (`software.bib`, sample files) were not changed. The submission PDF/DOCX are unchanged.
+
+## Wording polish (graduate-student register): 2026-11-22 CST
+
+`artifacts/paper/manuscript-r3-polished.md` is a wording-only revision of
+`manuscript-r3-exposure.md` (plainer verbs, less protocol jargon such as "schedule" -> "run").
+A script check confirmed all numbers, code spans, and citations are unchanged, except that the
+three local `/scr/...` artifact paths in Section 8 were replaced by "available from the
+authors on request". Outputs: `stale-documentation-r3-polished.{docx,pdf}` (10 US Letter pages,
+SHA-256 `d3e2873f0a26a80be04b9d63e246929788d36b87d0720813338bb4cee958645b`). Overleaf `research.tex` re-uploaded from this version (SHA-256
+`e0acf1e8...`, hash-checked), 8 pages, 0 errors/warnings. This is now the version to submit.
