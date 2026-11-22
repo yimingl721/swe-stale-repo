@@ -21,7 +21,8 @@ def validate_config(config):
     require(model["model"] in {
         "Qwen/Qwen3-Coder-30B-A3B-Instruct",
         "Qwen/Qwen2.5-Coder-32B-Instruct",
-    }, "Model must be a declared Qwen coder checkpoint")
+        "mistralai/Devstral-Small-2507",
+    }, "Model must be a declared coding checkpoint")
     tool_format = model.get("tool_call_format", "native")
     require(tool_format in {"native", "bare_json_fallback"}, "Unknown tool-call format")
     require(tool_format == "native" or model["model"] == "Qwen/Qwen2.5-Coder-32B-Instruct",

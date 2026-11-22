@@ -248,6 +248,9 @@ class ProtocolTests(unittest.TestCase):
         value["model"]["model"] = "Qwen/Qwen3-Coder-30B-A3B-Instruct"
         with self.assertRaises(ValueError):
             validate_config(value)
+        value["model"]["model"] = "mistralai/Devstral-Small-2507"
+        value["model"].pop("tool_call_format")
+        validate_config(value)
 
     def test_controls_reject_collection_errors(self):
         baseline = {"acceptance": score(False), "regression": score()}

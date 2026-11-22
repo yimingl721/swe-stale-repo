@@ -35,6 +35,28 @@ collecting in detached tmux `cs5213-qwen25-calibration`, with records in
 three-repository, 18-attempt extension. The published 10-page PDF below has not yet
 been revised for this extension.
 
+**Qwen2.5 calibration decision:** All six separate Requests 5414 real-task calibration
+attempts scored 0/6, with no infrastructure errors; three terminated at the per-call
+generation limit. More decisively, a separately frozen six-attempt synthetic repair
+calibration scored 0/6 and made zero shell calls. Its model outputs mixed bare tool JSON
+with ordinary prose, so the strict adapter did not recognize them. We therefore stopped
+its service and did **not** freeze or run a Qwen2.5 three-repository comparison. The raw
+calibration records and summaries remain under `/scr/yliu/cs5213/artifacts/second-model/`.
+This is an interface-eligibility decision, not selection by treatment success; no
+Qwen2.5 calibration result is pooled into the paper.
+
+We are now checking `mistralai/Devstral-Small-2507` as the second-model candidate from
+a different family. It is an agent-focused coding model with native function calling.
+Pinned revision: `bd165ab26cebbcc2eea2c4ecbfc07f3ac42b3c39`. Official Mistral-format
+weights (`consolidated.safetensors`), `tekken.json`, `params.json`, and its system-prompt
+reference are downloading under `/scr/yliu/cs5213/artifacts/models/devstral-small-2507/`
+in tmux `cs5213-devstral-download`; log:
+`/scr/yliu/cs5213/artifacts/second-model-devstral/download.log`. Its planned service
+uses GPUs 4 and 5, BF16/TP2, vLLM's Mistral tokenizer/config/load modes and tool parser;
+local configuration paths are `second-model-devstral/calibration-config.json` and
+`exploratory-config.json`. No Devstral inference has occurred yet. It must pass an
+independent structured tool probe and calibration before any new 18-attempt freeze.
+
 ## Completed overnight replication checkpoint: 2026-11-21 (America/Chicago)
 
 This checkpoint supersedes the running-job status below. Starting checkout was clean at
