@@ -165,6 +165,12 @@ Both replication protocols schedule 18 attempts. GPU4 service port 18765 logs to
 `tmux has-session -t cs5213-gpu4-run`, `tmux has-session -t cs5213-gpu5-run`,
 and tail the run logs. After collection, summarize each replication separately
 into a new analysis directory; never silently pool them with the primary set.
+The user-requested background Codex continuation is in `cs5213-codex` with
+instructions and log under `/scr/yliu/cs5213/artifacts/overnight/`. A detached
+`cs5213-cleanup` session runs `shutdown-after-runs.sh` to release both GPU model
+services once the collectors end. The course-paper PDF above is already complete;
+the background Codex is tasked with separate replication summaries and a later
+handoff update, not with replacing that submission file.
 
 The final code unit suite ran 27 tests: **25 passed, 2 Docker tests skipped**;
 log `/scr/yliu/cs5213/artifacts/exploratory/controller-tests-final.log`.
