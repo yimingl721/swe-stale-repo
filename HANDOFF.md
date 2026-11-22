@@ -51,11 +51,20 @@ Pinned revision: `bd165ab26cebbcc2eea2c4ecbfc07f3ac42b3c39`. Official Mistral-fo
 weights (`consolidated.safetensors`), `tekken.json`, `params.json`, and its system-prompt
 reference are downloading under `/scr/yliu/cs5213/artifacts/models/devstral-small-2507/`
 in tmux `cs5213-devstral-download`; log:
-`/scr/yliu/cs5213/artifacts/second-model-devstral/download.log`. Its planned service
+`/scr/yliu/cs5213/artifacts/second-model-devstral/download.log`. Its service
 uses GPUs 4 and 5, BF16/TP2, vLLM's Mistral tokenizer/config/load modes and tool parser;
 local configuration paths are `second-model-devstral/calibration-config.json` and
-`exploratory-config.json`. No Devstral inference has occurred yet. It must pass an
-independent structured tool probe and calibration before any new 18-attempt freeze.
+`exploratory-config.json`. The download completed and service `cs5213-devstral-server`
+is live on loopback port 18768, with log in `second-model-devstral/server.log`.
+Its native structured shell-tool probe passed; raw response:
+`second-model-devstral/tool-probe.json`. Independent synthetic calibration locked at
+`0bf48650258c7719c76cf1af93ecd0e8b299e22340a5744af62c56f7c6b21103`
+and completed **6/6** repairs, demonstrating multi-step tool use. The separate
+Requests 5414 real-task calibration is frozen at
+`1e0ac824f491c3c86e351e0cdac83ca026c25915d30d5f9bfce4ad2e14e67ee8`
+in `second-model-devstral/real-calibration.lock.json` and is collecting six attempts
+in tmux `cs5213-devstral-calibration`; raw output is `real-calibration-runs/`, log
+`real-calibration.log`. No Devstral three-repository attempt has been run yet.
 
 ## Completed overnight replication checkpoint: 2026-11-21 (America/Chicago)
 
