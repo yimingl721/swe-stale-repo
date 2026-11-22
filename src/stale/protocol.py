@@ -18,7 +18,14 @@ def validate_config(config):
     require(config["schema_version"] == 1, "Unsupported config schema")
     require(config.get("sandbox_backend", "docker") in ("docker", "bubblewrap"), "Unknown sandbox backend")
     model, limits = config["model"], config["limits"]
-    require(model["model"] == "Qwen/Qwen3-Coder-30B-A3B-Instruct", "First model is fixed to Qwen3-Coder-30B-A3B-Instruct")
+    require(model["model"] in {
+        "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "Qwen/Qwen2.5-Coder-32B-Instruct",
+    }, "Model must be a declared Qwen coder checkpoint")
+    tool_format = model.get("tool_call_format", "native")
+    require(tool_format in {"native", "bare_json_fallback"}, "Unknown tool-call format")
+    require(tool_format == "native" or model["model"] == "Qwen/Qwen2.5-Coder-32B-Instruct",
+            "Bare JSON fallback is only declared for Qwen2.5-Coder-32B-Instruct")
     sha(model["revision"])
     parsed = urllib.parse.urlparse(model["base_url"])
     require(parsed.scheme in ("http", "https") and parsed.hostname and not parsed.username
@@ -68,7 +75,7 @@ def probe(model):
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": "Call the shell tool once with command printf probe. Do not answer in prose."}
     ], 0, 128, 60)
-    message, _ = parse_message(response)
+    message, _ = parse_message(response, model.get("tool_call_format") == "bare_json_fallback")
     require(len(message.get("tool_calls", [])) == 1, "Tool-call probe failed")
     shell_arguments(message["tool_calls"][0])  # Probe NEVER executes model-provided commands on host.
     return {"models": models, "tool_probe_response": response}

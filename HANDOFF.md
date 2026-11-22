@@ -12,16 +12,28 @@ not another repetition of Qwen3 or the R2 Codex pilot. The pinned Hugging Face r
 metadata). Its weights are downloading to
 `/scr/yliu/cs5213/artifacts/models/qwen2.5-coder-32b-instruct/` in detached tmux
 `cs5213-second-download`; log:
-`/scr/yliu/cs5213/artifacts/second-model/download.log`. There are **no second-model
-inference observations yet**. Planned serving uses free authorized GPUs 4 and 5,
-BF16, tensor parallel 2, 32,768-token context, vLLM 0.29.0, and its documented Hermes
-tool parser. The exact model and service must pass a structured shell-tool probe before
-any real-task calibration or exploratory collection. Prepared local configs are
+`/scr/yliu/cs5213/artifacts/second-model/download.log`. The download completed with
+all 14 weight shards. Service `cs5213-qwen25-server` now uses authorized GPUs 4 and 5,
+BF16, tensor parallel 2, 32,768-token context, vLLM 0.29.0, and the documented Hermes
+tool parser on loopback port 18767; server log:
+`/scr/yliu/cs5213/artifacts/second-model/server.log`.
+Hermes returned the model's valid shell-call JSON as plain assistant text in six probe
+seeds. The controller now has a model-specific, opt-in, strict bare-JSON shell-call
+adapter; it accepts only a complete `shell` call with a nonempty `command`, and the
+original Qwen3 protocols remain untouched. Real `/v1/models` and structured shell
+probe passed; raw response is in
+`/scr/yliu/cs5213/artifacts/second-model/tool-probe.json`. The 28-test controller
+suite passed with four environment-dependent skips. Prepared local configs are
 `/scr/yliu/cs5213/artifacts/second-model/calibration-config.json` and
 `exploratory-config.json`; they retain the Qwen3 sampling settings and use the same
-test environments and task definitions. The separate Requests 5414 task will calibrate
-the model before a new frozen three-repository, 18-attempt protocol. The published
-10-page PDF below has not yet been revised for this extension.
+test environments and task definitions. The separate Requests 5414 calibration
+protocol is frozen at SHA-256
+`4962735c2a4f2f20b4c272685b75ec54f10b8b2d4302536faea2409d065e76cf`
+in `/scr/yliu/cs5213/artifacts/second-model/calibration.lock.json`; six attempts are
+collecting in detached tmux `cs5213-qwen25-calibration`, with records in
+`calibration-runs/` and log `calibration.log`. This task is excluded from the planned
+three-repository, 18-attempt extension. The published 10-page PDF below has not yet
+been revised for this extension.
 
 ## Completed overnight replication checkpoint: 2026-11-21 (America/Chicago)
 

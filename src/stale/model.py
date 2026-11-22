@@ -1,5 +1,6 @@
 """Minimal OpenAI-compatible chat client for a self-hosted vLLM endpoint."""
 import json
+import hashlib
 import os
 import urllib.error
 import urllib.request
@@ -59,7 +60,7 @@ class Client:
         return self.request("/chat/completions", payload, timeout)
 
 
-def parse_message(response):
+def parse_message(response, bare_json_tools=False):
     choices = response.get("choices", [])
     require(len(choices) == 1, "Expected one model choice")
     message = choices[0]["message"]
@@ -68,6 +69,18 @@ def parse_message(response):
     require(content is None or isinstance(content, str), "Unsupported content format")
     result = {"role": "assistant", "content": content}
     calls = message.get("tool_calls") or []
+    if not calls and bare_json_tools and content:
+        try:
+            value = json.loads(content.strip())
+        except json.JSONDecodeError:
+            value = None
+        if isinstance(value, dict) and value.get("name") == "shell":
+            call = {"type": "function", "id": "call_" + hashlib.sha256(
+                (str(response.get("id", "")) + content).encode()).hexdigest()[:24],
+                "function": {"name": "shell", "arguments": json.dumps(value.get("arguments"), ensure_ascii=False)}}
+            shell_arguments(call)
+            calls = [call]
+            result["content"] = None
     if calls:
         require(isinstance(calls, list), "Invalid tool_calls")
         ids = set()

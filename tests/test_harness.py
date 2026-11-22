@@ -157,6 +157,16 @@ class ModelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_message(response(content="<tool_call><function=shell>"))
 
+    def test_qwen25_bare_json_shell_adapter_is_opt_in(self):
+        raw = response(content='{"name":"shell","arguments":{"command":"pwd"}}')
+        self.assertNotIn("tool_calls", parse_message(raw)[0])
+        adapted, _ = parse_message(raw, bare_json_tools=True)
+        self.assertIsNone(adapted["content"])
+        self.assertEqual(json.loads(adapted["tool_calls"][0]["function"]["arguments"]), {"command": "pwd"})
+        with self.assertRaises(ValueError):
+            parse_message(response(content='{"name":"shell","arguments":{"other":"pwd"}}'),
+                          bare_json_tools=True)
+
     def test_client_sends_declared_sampler_and_budget(self):
         client = Client(config()["model"])
         with patch.object(client, "request", return_value=response()) as mocked:
@@ -226,6 +236,16 @@ class ProtocolTests(unittest.TestCase):
         validate_config(config())
         value = config()
         value["model"]["revision"] = "main"
+        with self.assertRaises(ValueError):
+            validate_config(value)
+        value = config()
+        value["model"]["model"] = "Qwen/Qwen2.5-Coder-32B-Instruct"
+        value["model"]["tool_call_format"] = "bare_json_fallback"
+        validate_config(value)
+        value["model"]["model"] = "unreviewed/model"
+        with self.assertRaises(ValueError):
+            validate_config(value)
+        value["model"]["model"] = "Qwen/Qwen3-Coder-30B-A3B-Instruct"
         with self.assertRaises(ValueError):
             validate_config(value)
 

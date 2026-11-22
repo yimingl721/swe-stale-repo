@@ -34,7 +34,8 @@ def run_agent(client, sandbox, problem, config, seed, log):
             if not usage.complete:
                 reason = "usage_unavailable"
                 break  # Do not claim enforcement of an unobservable completion budget.
-            message, finish = parse_message(response)
+            message, finish = parse_message(
+                response, config["model"].get("tool_call_format") == "bare_json_fallback")
         except ModelError as exc:
             log("model_error", {"step": step, "message": str(exc), "status": exc.status})
             reason = ("context_limit" if exc.context_limit else
