@@ -8,19 +8,19 @@ stale="$project/envs/controller/bin/stale"
 export TMPDIR="$project/artifacts/tmp"
 
 cd "$repo"
-while tmux has-session -t cs5213-devstral-calibration 2>/dev/null; do
+while tmux has-session -t cs5213-devstral-calibration-v2 2>/dev/null; do
   sleep 30
 done
 
-"$stale" summarize --runs "$artifacts/real-calibration-runs" \
-  --output "$artifacts/real-calibration-analysis"
+"$stale" summarize --runs "$artifacts/real-calibration-v2-runs" \
+  --output "$artifacts/real-calibration-v2-analysis"
 "$project/envs/controller/bin/python" - "$artifacts" <<'PY'
 import json
 import pathlib
 import sys
 
 root = pathlib.Path(sys.argv[1])
-real = json.loads((root / "real-calibration-analysis/summary.json").read_text())
+real = json.loads((root / "real-calibration-v2-analysis/summary.json").read_text())
 synthetic = json.loads((root / "synthetic-calibration-analysis/summary.json").read_text())
 assert sum(x["scored"] for x in real["conditions"].values()) == 6
 assert sum(x["infrastructure_errors"] for x in real["conditions"].values()) == 0

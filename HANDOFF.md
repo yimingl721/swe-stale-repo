@@ -49,7 +49,7 @@ We are now checking `mistralai/Devstral-Small-2507` as the second-model candidat
 a different family. It is an agent-focused coding model with native function calling.
 Pinned revision: `bd165ab26cebbcc2eea2c4ecbfc07f3ac42b3c39`. Official Mistral-format
 weights (`consolidated.safetensors`), `tekken.json`, `params.json`, and its system-prompt
-reference are downloading under `/scr/yliu/cs5213/artifacts/models/devstral-small-2507/`
+reference were downloaded under `/scr/yliu/cs5213/artifacts/models/devstral-small-2507/`
 in tmux `cs5213-devstral-download`; log:
 `/scr/yliu/cs5213/artifacts/second-model-devstral/download.log`. Its service
 uses GPUs 4 and 5, BF16/TP2, vLLM's Mistral tokenizer/config/load modes and tool parser;
@@ -62,14 +62,22 @@ Its native structured shell-tool probe passed; raw response:
 and completed **6/6** repairs, demonstrating multi-step tool use. The separate
 Requests 5414 real-task calibration is frozen at
 `1e0ac824f491c3c86e351e0cdac83ca026c25915d30d5f9bfce4ad2e14e67ee8`
-in `second-model-devstral/real-calibration.lock.json` and is collecting six attempts
-in tmux `cs5213-devstral-calibration`; raw output is `real-calibration-runs/`, log
+in `second-model-devstral/real-calibration.lock.json`; four attempts were collected
+before the stopped tmux `cs5213-devstral-calibration`. Raw output is `real-calibration-runs/`, log
 `real-calibration.log`. No Devstral three-repository attempt has been run yet.
 The precollection comparison and analysis choices are in
 `docs/SECOND_MODEL_EXTENSION.md` (written before any Devstral three-repository outcome).
-Detached tmux `cs5213-devstral-extension` runs
+The first Devstral real calibration stopped after four scored attempts: three model
+failures and one `service_error` caused by a malformed model tool-call name being
+sent back in assistant history. The protected continuation checked the infrastructure
+error and exited **before** any three-repository freeze. Preserve that original lock,
+raw directory, summary, and `extension.log`. The controller now stops an attempt as
+`protocol_error` at the first invalid tool call, before appending it to conversation
+history. The 29-test suite passed with four environment-dependent skips. Freeze a new
+calibration protocol and retain the old records; do not resume or relabel them.
+The replacement detached tmux `cs5213-devstral-extension-v2` will run
 `scripts/continue_devstral_extension.sh` (log:
-`/scr/yliu/cs5213/artifacts/second-model-devstral/extension.log`). It waits for the
+`/scr/yliu/cs5213/artifacts/second-model-devstral/extension-v2.log`). It waits for the
 six real calibration attempts, checks scored count and infrastructure errors plus
 the synthetic 6/6 smoke result, then freezes a new `exploratory.lock.json`, collects
 the full 18 into `exploratory-runs/`, writes `exploratory-analysis/`, and stops only

@@ -45,37 +45,39 @@ def run_agent(client, sandbox, problem, config, seed, log):
             log("protocol_error", {"step": step, "message": str(exc)})
             reason = "protocol_error"
             break
-        messages.append(message)
         calls = message.get("tool_calls", [])
+        shells = []
+        try:
+            for call in calls:
+                shells.append(shell_arguments(call))
+        except (ValueError, KeyError, TypeError) as exc:
+            protocol_errors += 1
+            log("tool_protocol_error", {"step": step, "call": call, "error": str(exc)})
+            reason = "protocol_error"
+            break  # Do not send an invalid tool call back to the model service.
+        messages.append(message)
         if not calls:
             final = message.get("content") or ""
             reason = "generation_limit" if finish == "length" else "completed"
             break
-        for call in calls:
-            try:
-                shell = shell_arguments(call)
-            except (ValueError, KeyError, TypeError) as exc:
-                protocol_errors += 1
-                result = {"error": str(exc)}
-                log("tool_protocol_error", {"call": call, "error": str(exc)})
-            else:
-                remaining = deadline - time.monotonic()
-                if remaining <= 0:
-                    reason = "wall_timeout"
-                    break
-                result = sandbox.run(shell, min(limits["command_seconds"], remaining))
-                shell_calls += 1
-                nonzero += int(result["returncode"] != 0)
-                log("shell", {"step": step, "tool_call_id": call["id"], **result})
-                # Save capped raw output, then apply the separately declared model observation limit.
-                result = dict(result)
-                result["output"] = result["output"][:limits["max_observation_chars"]]
-                if result.get("output_limit_reached", False):
-                    reason = "output_limit"
-                    break
-                if result["timed_out"] or not sandbox.alive:
-                    reason = "wall_timeout" if time.monotonic() >= deadline else "command_timeout"
-                    break
+        for call, shell in zip(calls, shells):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                reason = "wall_timeout"
+                break
+            result = sandbox.run(shell, min(limits["command_seconds"], remaining))
+            shell_calls += 1
+            nonzero += int(result["returncode"] != 0)
+            log("shell", {"step": step, "tool_call_id": call["id"], **result})
+            # Save capped raw output, then apply the separately declared model observation limit.
+            result = dict(result)
+            result["output"] = result["output"][:limits["max_observation_chars"]]
+            if result.get("output_limit_reached", False):
+                reason = "output_limit"
+                break
+            if result["timed_out"] or not sandbox.alive:
+                reason = "wall_timeout" if time.monotonic() >= deadline else "command_timeout"
+                break
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": json.dumps(result)})
         if reason in ("wall_timeout", "command_timeout", "output_limit"):
             break

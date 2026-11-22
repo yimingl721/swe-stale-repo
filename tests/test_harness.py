@@ -198,6 +198,23 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(client.calls[1][-1]["role"], "tool")
         self.assertNotIn("stale", client.calls[0][1]["content"])
 
+    def test_invalid_tool_call_stops_before_service_history_is_poisoned(self):
+        class FakeSandbox:
+            alive = True
+            def run(self, shell, timeout):
+                raise AssertionError("Invalid shell call must not execute")
+        client = unittest.mock.Mock()
+        bad = response(shell="pwd")
+        bad["choices"][0]["message"]["tool_calls"][0]["function"]["name"] = "invalid final prose"
+        client.chat.return_value = bad
+        events = []
+        result = run_agent(client, FakeSandbox(), "repair", config(), 0,
+                           lambda kind, value: events.append((kind, value)))
+        self.assertEqual(result["termination"], "protocol_error")
+        self.assertEqual(result["tool_protocol_errors"], 1)
+        self.assertEqual(client.chat.call_count, 1)
+        self.assertTrue(any(kind == "tool_protocol_error" for kind, _ in events))
+
     def test_output_budget_is_enforced_before_another_request(self):
         c = config()
         c["limits"]["max_total_completion_tokens"] = 10
