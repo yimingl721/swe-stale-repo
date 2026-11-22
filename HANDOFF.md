@@ -711,3 +711,12 @@ three local `/scr/...` artifact paths in Section 8 were replaced by "available f
 authors on request". Outputs: `stale-documentation-r3-polished.{docx,pdf}` (10 US Letter pages,
 SHA-256 `d3e2873f0a26a80be04b9d63e246929788d36b87d0720813338bb4cee958645b`). Overleaf `research.tex` re-uploaded from this version (SHA-256
 `e0acf1e8...`, hash-checked), 8 pages, 0 errors/warnings. This is now the version to submit.
+
+## AI-tone pass: 2026-11-22 CST
+
+Second pass on `manuscript-r3-polished.md` (previous wording kept as `manuscript-r3-polished-v1.md`)
+using the paper-polish AI-tone checklist: rewrote the repeated "X, not Y" / "rather than" contrasts,
+the slogan-style closing sentence in the abstract and conclusion, and filler openers ("Taken
+together", "What it does show", "This illustrates", "deliberately", "concrete"). Numbers, code spans,
+and citations re-checked by script: unchanged. PDF 10 pages (SHA-256 `7d9f0927...`); Overleaf
+`research.tex` re-uploaded (SHA-256 `04c1a691...`, hash-checked), 8 pages, 0 errors/warnings.
