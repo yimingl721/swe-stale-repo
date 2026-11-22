@@ -64,7 +64,7 @@ Requests 5414 real-task calibration is frozen at
 `1e0ac824f491c3c86e351e0cdac83ca026c25915d30d5f9bfce4ad2e14e67ee8`
 in `second-model-devstral/real-calibration.lock.json`; four attempts were collected
 before the stopped tmux `cs5213-devstral-calibration`. Raw output is `real-calibration-runs/`, log
-`real-calibration.log`. No Devstral three-repository attempt has been run yet.
+`real-calibration.log`.
 The precollection comparison and analysis choices are in
 `docs/SECOND_MODEL_EXTENSION.md` (written before any Devstral three-repository outcome).
 The first Devstral real calibration stopped after four scored attempts: three model
@@ -80,16 +80,21 @@ protocol SHA-256 `9069b07f7adb9627e8153d00ebd167c39563ca2d07b125d403900fbaf10ca8
 Its config, lock, raw records, and log are under
 `/scr/yliu/cs5213/artifacts/second-model-devstral/` as
 `calibration-config-v2.json`, `real-calibration-v2.lock.json`,
-`real-calibration-v2-runs/`, and `real-calibration-v2.log`. It is running in tmux
-`cs5213-devstral-calibration-v2`. Detached tmux `cs5213-devstral-extension-v2` runs
+`real-calibration-v2-runs/`, and `real-calibration-v2.log`. All six v2 attempts
+completed trusted scoring with **0/6 success and zero infrastructure errors**; this
+hard calibration task remains outside the study. Detached tmux
+`cs5213-devstral-extension-v2` runs
 `scripts/continue_devstral_extension.sh` (log:
 `/scr/yliu/cs5213/artifacts/second-model-devstral/extension-v2.log`). It waits for the
 six real calibration attempts, checks scored count and infrastructure errors plus
 the synthetic 6/6 smoke result, then freezes a new `exploratory.lock.json`, collects
 the full 18 into `exploratory-runs/`, writes `exploratory-analysis/`, and stops only
 the named Devstral model-service tmux. If a check fails, the script exits before
-main collection and leaves logs/records for review. No second-model paper result
-should be claimed until the new raw records and traces are inspected.
+main collection and leaves logs/records for review. The checked freeze passed: the
+new Devstral three-repository protocol has SHA-256
+`f3622902357c85e39991181e0d51a13b5c9e1bf2b62ceb87dd27d13a6460d444`, schedules
+18 attempts, and is now collecting into `exploratory-runs/`. No second-model paper
+result should be claimed until its raw records and traces are inspected.
 
 ## Completed overnight replication checkpoint: 2026-11-21 (America/Chicago)
 
