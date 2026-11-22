@@ -3,6 +3,26 @@
 This is the durable research context from the ChatGPT conversation. It hands over the
 project's decisions and state, not the original chat/session database or login credentials.
 
+## Second model extension in progress: 2026-11-21 23:27 CST
+
+The user requested a second model if time permits. We chose
+`Qwen/Qwen2.5-Coder-32B-Instruct` as a separately labeled **post-hoc model extension**,
+not another repetition of Qwen3 or the R2 Codex pilot. The pinned Hugging Face revision is
+`381fc969f78efac66bc87ff7ddeadb7e73c218a7` (65,539,412,723 bytes in the repository
+metadata). Its weights are downloading to
+`/scr/yliu/cs5213/artifacts/models/qwen2.5-coder-32b-instruct/` in detached tmux
+`cs5213-second-download`; log:
+`/scr/yliu/cs5213/artifacts/second-model/download.log`. There are **no second-model
+inference observations yet**. Planned serving uses free authorized GPUs 4 and 5,
+BF16, tensor parallel 2, 32,768-token context, vLLM 0.29.0, and its documented Hermes
+tool parser. The exact model and service must pass a structured shell-tool probe before
+any real-task calibration or exploratory collection. Prepared local configs are
+`/scr/yliu/cs5213/artifacts/second-model/calibration-config.json` and
+`exploratory-config.json`; they retain the Qwen3 sampling settings and use the same
+test environments and task definitions. The separate Requests 5414 task will calibrate
+the model before a new frozen three-repository, 18-attempt protocol. The published
+10-page PDF below has not yet been revised for this extension.
+
 ## Completed overnight replication checkpoint: 2026-11-21 (America/Chicago)
 
 This checkpoint supersedes the running-job status below. Starting checkout was clean at
