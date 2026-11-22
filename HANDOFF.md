@@ -11,6 +11,17 @@ scheduled attempts without an infrastructure error, missing attempt, or partial-
 restart. They remain separate from the primary exploratory 18, the R2 Codex pilot, and Qwen
 calibration. No harness, task environment, or frozen protocol was changed during collection.
 
+The current course-paper draft is **10 pages** (US Letter PDF), including RQs, protocol,
+primary results, separately labeled post-hoc replications, discussion, validity limits,
+and references. Source: `/scr/yliu/cs5213/artifacts/paper/manuscript-10page.md`;
+editable document: `/scr/yliu/cs5213/artifacts/paper/stale-documentation-paper-10page.docx`;
+submission PDF: `/scr/yliu/cs5213/artifacts/paper/stale-documentation-paper-10page.pdf`
+(SHA-256 `d38d7a9523489a7b6e11a8ff9251abc3796b8e7b2dec30cc5ebccb56901128aa`).
+The prior six-page files remain under the same `artifacts/paper/` directory. No second
+model was run under this protocol; this is a single-system exploratory study, with model
+generality explicitly limited. The paper has not been uploaded to the linked Google Doc
+or Overleaf project.
+
 | Protocol | Strict success current / stale / absent | Terminations |
 | --- | --- | --- |
 | Primary Qwen exploratory | 2/6, 0/6, 1/6 | 15 completed, 2 step limit, 1 context limit |
@@ -41,10 +52,12 @@ and interpretation tables are in
   `trace_review.csv`, and `trace-review-evidence.json`. The summarize command verified
   protocol identities and trace hashes; one controller reviewer inspected guide events,
   with no independent second review. No pooled analysis was made.
-- Both collector tmux sessions exited. On final check, the two named model-service sessions
-  had also already exited; ports 18765 and 18766 were closed, no CS 5213 Qwen service process
-  remained, and GPUs 4 and 5 each used only 2 MiB. No tmux kill was needed. Unrelated GPU
-  jobs were left untouched.
+- Both collector tmux sessions exited. The pre-existing detached cleanup session stopped
+  the two model-service sessions at 23:09:21 after collection ended, before the analyses
+  finished; see `/scr/yliu/cs5213/artifacts/overnight/gpu-cleanup.log`. On final check,
+  ports 18765 and 18766 were closed, no CS 5213 Qwen service process remained, and GPUs
+  4 and 5 each used only 2 MiB. No additional kill was needed; unrelated GPU jobs were
+  left untouched.
 - No code or configuration changed, so the code-change test gate was not triggered. The
   course-paper DOCX/PDF were not modified; its primary-only factual claims remain correct.
   Final PDF SHA-256 still matches
@@ -436,9 +449,11 @@ Keep these pilot tasks out of main-study analysis. Do not pool different model/f
 
 - Original research plan: https://docs.google.com/document/d/1o3zkC8gAAb_qdzwY2hKals7SqPWG94eizBSO1K2hIEU/edit?tab=t.i9rdnqadl3p
 - Overleaf: https://www.overleaf.com/project/6aff836e8dfc7e105d7635a3
-- The prior assistant created `research.tex` as the Overleaf main file, kept ACM sample files, and compiled a
-  **5-page working draft**. It includes R2 pilot results, formal definitions, related work, planned main design,
-  measures/equations, discussion, and validity threats. Main-study results are explicitly pending.
+- The latest **10-page completed manuscript** is the local PDF/DOCX/Markdown artifact linked
+  at the top of this handoff. It reports completed Qwen primary results and the two separate
+  post-hoc replications. The older Overleaf `research.tex` is a **5-page working draft** that
+  still marks the new main-study results as pending; it has not been synchronized with the
+  completed paper.
 - The Overleaf LaTeX source is **not currently checked into this repository**. Do not claim you have updated it
   without accessing/exporting the actual source or receiving a copy from the user.
 - User preference: cite officially published papers rather than arXiv-only research. Preserve LaTeX equations.
@@ -453,7 +468,7 @@ Primary references already considered:
 - DocChecker, EACL 2024 System Demonstrations: https://aclanthology.org/2024.eacl-demo.20/
 - SWE-agent, NeurIPS 2024: https://proceedings.neurips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html
 
-## Next actions on Gandalf
+## Historical Gandalf work plan (completed; retained for audit)
 
 1. Check `git status`/current revision; read the files above. Preserve any pre-existing Gandalf work.
 2. Inspect GPU models, free memory, current jobs, disk quota/cache location, Python/CUDA, and Docker access.
@@ -471,4 +486,7 @@ Primary references already considered:
 8. Analyze success, resources, missingness, repository patterns, and evidence-coded behavior. Then update the paper
    with actual observed results and limitations. Preserve the R2 pilot separately regardless of main outcomes.
 
-Update this file after concrete progress so another machine/session can continue without reconstructing the chat.
+The listed deployment, calibration, collection, and analysis steps are complete. For a
+course submission, use the 10-page PDF above; the local paper has not been submitted or
+copied to Overleaf. Any further run should receive a new protocol label and should keep
+the primary 18, post-hoc 18 + 18, Codex pilot, and calibration separate.
