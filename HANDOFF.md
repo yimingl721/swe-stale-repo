@@ -3,6 +3,22 @@
 This is the durable research context from the ChatGPT conversation. It hands over the
 project's decisions and state, not the original chat/session database or login credentials.
 
+## R3 submission revision: 2026-11-22 CST
+
+Against the R3 rubric (complete draft 3 pts; results answer RQs 2 pts), two paragraphs
+were added to a copy of the two-model manuscript; the earlier files are unchanged.
+(1) "Changes since R2" at the start of Section 3: 18-task/108-attempt plan (12-task
+fallback) reduced pre-outcome to 3 tasks/18 attempts for the deadline; Codex to
+self-hosted open-weight models (no paid budget); `CONTRIBUTING.md`/`setup.py test` to
+task-focused `TESTING.md`/`python -m nose`; python-dotenv to SWE-bench Verified scoring.
+(2) Explicit "Answer to RQ1" / "Answer to RQ2" paragraphs in the Conclusion; the old
+summary sentences there were removed to stay at 10 pages. Files:
+`/scr/yliu/cs5213/artifacts/paper/manuscript-two-model-r3.md`,
+`stale-documentation-two-model-r3.docx`, and `stale-documentation-two-model-r3.pdf`
+(10 US Letter pages, SHA-256
+`3e8e4686e800730b9b657406235c36fc9a00e36aec3de9234644a2ae5fb1e9e5`). Overleaf is
+still not synchronized.
+
 ## Final two-model submission checkpoint: 2026-11-22 CST
 
 The user requested a second model if time permitted. A separately frozen **post-hoc
