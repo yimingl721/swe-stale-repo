@@ -1,11 +1,11 @@
-"""Trusted pytest evaluation in a NEW container with original test inputs."""
+"""Trusted pytest evaluation in a fresh isolated workspace with original tests."""
 from pathlib import Path
 import shlex
 import tempfile
 import uuid
 import xml.etree.ElementTree as ET
 
-from .sandbox import DockerSandbox
+from .sandbox import sandbox_for
 from .tasks import apply_patch, snapshot, transfer_source, treatment
 from .util import require
 
@@ -38,9 +38,9 @@ def pytest_suite(sandbox, task, suite):
     return result
 
 
-def evaluate(task, limits, image, candidate=None, reference=False, condition="current"):
+def evaluate(task, limits, image, candidate=None, reference=False, condition="current", backend="docker"):
     result = {}
-    # Fresh workspace AND a separate container for each suite. No candidate-installed tools,
+    # Fresh workspace and a separate sandbox for each suite. No candidate-installed tools,
     # cached bytecode, changed tests, or background processes survive into trusted scoring.
     for suite in ("acceptance", "regression"):
         with tempfile.TemporaryDirectory(prefix="stale-eval-") as temporary:
@@ -52,7 +52,7 @@ def evaluate(task, limits, image, candidate=None, reference=False, condition="cu
             if candidate is not None:
                 transfer_source(candidate, root, task["source_paths"])
             apply_patch(root, task["scoring"]["acceptance_patch"])
-            with DockerSandbox(root, image, limits) as sandbox:
+            with sandbox_for(root, image, limits, backend) as sandbox:
                 result[suite] = pytest_suite(sandbox, task, suite)
     result["passed"] = all(result[x]["passed"] for x in ("acceptance", "regression"))
     return result

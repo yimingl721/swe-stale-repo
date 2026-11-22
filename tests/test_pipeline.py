@@ -85,7 +85,8 @@ class PipelineTests(unittest.TestCase):
         dump(root / "config.json", config())
         OracleSandbox.cheating = cheating
         self.addCleanup(setattr, OracleSandbox, "cheating", False)
-        with patch("stale.evaluate.DockerSandbox", OracleSandbox), patch("stale.runner.DockerSandbox", OracleSandbox), \
+        with patch("stale.evaluate.sandbox_for", side_effect=lambda root, image, limits, backend="docker": OracleSandbox(root, image, limits)), \
+             patch("stale.runner.sandbox_for", side_effect=lambda root, image, limits, backend="docker": OracleSandbox(root, image, limits)), \
              patch("stale.runner.Client", ScriptedClient), patch("stale.protocol.probe", return_value={"fixture": True}), \
              patch("stale.protocol.image_id", return_value="sha256:fixture"), patch("stale.protocol.command", return_value={"stdout": "fixture Docker"}):
             lock = freeze(root / "demo/tasks.json", root / "config.json", root / "protocol.lock.json", "calibration")

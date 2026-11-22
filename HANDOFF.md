@@ -2,7 +2,174 @@
 
 This is the durable research context from the ChatGPT conversation. It hands over the
 project's decisions and state, not the original chat/session database or login credentials.
-The next Codex runs on Gandalf and should inspect that machine rather than assume its hardware.
+
+## Current Gandalf checkpoint: 2026-11-21 (America/Chicago)
+
+This checkpoint supersedes the Mac-only status immediately below. Work is on
+`gandalf.cs.nor.ou.edu` in the real Git checkout at
+`/scr/yliu/cs5213/swe-stale-repo`, starting from
+`b35fa0d5bdcfe4290c9f42a78155bc046fe0bb0a`.
+All model files, environments, data, run traces, and analyses are under
+`/scr/yliu/cs5213/`, outside the code repository. The user prefers **no Docker**
+and authorized GPUs **4 and 5**; GPU 4 serves Qwen, GPU 5 is reserved.
+
+### Research scope and interpretation
+
+- Fixed RQ1 (success) and RQ2 (cost and failure behavior), and the current/stale/absent
+  document conditions, are unchanged.
+- For the deadline, the user preselected **3 repositories x 1 task x 3 conditions x 2
+  repetitions = 18 real-Qwen attempts**, labeled an exploratory study. This is not
+  the original 12/18-task formal main study and must not be reported as such.
+- The historical R2 **Codex** pilot (2 python-dotenv tasks, 12 attempts, 12/12 success)
+  remains a separate result. The Qwen synthetic and real-task calibration results are
+  also excluded from the exploratory analysis. Never pool their attempts.
+- These exploratory treatments are **synthetic obsolete-command guides** (`TESTING.md`),
+  with a focused `pytest` command in current, invalid `python -m nose` in stale, and
+  only that guide removed in absent. They measure this controlled mismatch; they do
+  not measure the prevalence of naturally stale repository documentation.
+
+### Gandalf hardware and model service
+
+- Eight NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition GPUs, 97,887 MiB
+  each; GPUs 2, 3, 6, 7 had existing allocations. GPUs 0, 1, 4, 5 initially had
+  about 97,247 MiB free. Driver 580.95.05; host `nvcc` 12.4.131; Docker 28.5.1
+  available but unused for the new Qwen study. Bubblewrap 0.6.1 isolates tasks.
+- Exact model/tokenizer revision:
+  `b2cff646eb4bb1d68355c01b18ae02e7cf42d120` at
+  `/scr/yliu/cs5213/artifacts/models/qwen3-coder-30b-a3b-instruct`.
+  vLLM 0.29.0 and PyTorch 2.13.0+cu130 in `/scr/yliu/cs5213/envs/vllm`.
+- Service: GPU 4 (`CUDA_VISIBLE_DEVICES=4`), BF16, no quantization, tensor parallel
+  1, 32,768-token context, one active sequence, `qwen3_xml` tool parser,
+  `MOE_BACKEND=triton`, `VLLM_USE_FLASHINFER_SAMPLER=0`, prefix cache disabled,
+  server seed 20261119, loopback `http://127.0.0.1:18765/v1`.
+  Launch script `scripts/serve_qwen.sh`; log
+  `/scr/yliu/cs5213/artifacts/qwen-server-gpu4.log`.
+  `/v1/models` and a structured shell-tool probe succeeded. The GPU 0 calibration
+  service was stopped and its memory freed before moving to GPU 4.
+
+### Independent real-model calibration completed
+
+- Synthetic demo fixture: `/scr/yliu/cs5213/artifacts/calibration/demo/`, locked
+  protocol SHA `a7199757ab1c358c5e584f39268e9cae52cf93293f4c29cb1fe1b2330f593037`,
+  six actual-Qwen attempts, **5/6 success**. One failed because the model emitted an
+  unclosed tool-call tag after finding a correct patch. This is a harness/model
+  calibration observation, not a research result.
+- Independent real SWE-bench Verified task `psf__requests-5414`, source base
+  `39d0fdd9096f7dceccbc8f82e1eda7dd64717a8e`; dataset revision
+  `78f471bf655a3137b2e8a75af1501690ec009ec3`. Its task, scoring artifacts,
+  frozen protocol, six traces, and summary are under
+  `/scr/yliu/cs5213/artifacts/calibration/requests/`.
+  Protocol SHA `488810f0c8d0da73c9d5931041dfdfc953f05a45e12f91cc022056cfd637dd07`.
+  Baseline failed one acceptance assertion and passed five regression tests;
+  reference passed both. Actual-Qwen result **0/6 success**: five hit the
+  40-step limit, one completed but failed scoring. No infrastructure failure.
+  This led to a pre-exploratory 60-step limit, an available `awk` mount, and a
+  factual prompt note that the workspace has no `.git` history. Those changes
+  occurred **after** calibration, so it is not a like-for-like comparison.
+
+### Frozen exploratory setup
+
+- Three pre-outcome selected tasks: `psf__requests-6028` (source `requests/utils.py`),
+  `pydata__xarray-3677` (`xarray/core/dataset.py`), and `pallets__flask-5014`
+  (`src/flask/blueprints.py`). The preselection record is
+  `/scr/yliu/cs5213/artifacts/exploratory/selection_preoutcome.json`.
+  The requests calibration task and both R2 tasks are excluded.
+- Dataset revision `78f471bf655a3137b2e8a75af1501690ec009ec3`.
+  Task manifest and private scoring patches:
+  `/scr/yliu/cs5213/artifacts/exploratory/candidates/`.
+  Per-task Python 3.10 environments:
+  `/scr/yliu/cs5213/envs/{requests,xarray,flask}-exploratory`; package inventories
+  in `/scr/yliu/cs5213/artifacts/exploratory/*-environment-freeze.txt`.
+  Xarray needed `setuptools==80.9.0` to provide `pkg_resources` before freeze.
+- Current guides ran successfully, stale guides failed with `No module named nose`,
+  and absent guides were removed in isolated workspaces; preflight record:
+  `/scr/yliu/cs5213/artifacts/exploratory/guide-preflight.json`.
+  All three baseline acceptance suites failed assertions without collection errors,
+  all regression suites passed, and reference fixes passed both suites. The same
+  baseline behavior held under stale and absent documents.
+- Config: `/scr/yliu/cs5213/artifacts/exploratory/qwen-exploratory.json`.
+  Bubblewrap, 600-second wall cap, 60-second command cap, 60 agent steps,
+  2,048 completion tokens per call and 16,384 total, 4 GiB per-process virtual
+  address cap, 2 CPU affinity, no task network. Bubblewrap isolation is weaker
+  than a Docker memory cgroup and is recorded as such.
+- Frozen protocol: `/scr/yliu/cs5213/artifacts/exploratory/exploratory-protocol.lock.json`,
+  SHA `a2ff545d2d6abb0676bf41f16af14d95e83f410608662a8393773d9bafa1231b`,
+  exactly 18 scheduled attempts. Preflight controls are in the adjacent
+  `.validation/` directory. The run log is
+  `/scr/yliu/cs5213/artifacts/exploratory/run.log`; raw attempts go to
+  `/scr/yliu/cs5213/artifacts/exploratory/runs/`.
+
+### Completed primary exploratory results and paper
+
+- The frozen primary protocol completed **18/18 real-Qwen attempts**, with 18 scored,
+  zero infrastructure errors, and no missing token usage. Raw records:
+  `/scr/yliu/cs5213/artifacts/exploratory/runs/`; analysis and review sheet:
+  `/scr/yliu/cs5213/artifacts/exploratory/analysis-primary/`;
+  extracted trace evidence:
+  `/scr/yliu/cs5213/artifacts/exploratory/trace-review-evidence.json`.
+  Internal `phase: pilot` is a controller enum; this is the **Qwen exploratory** study,
+  not the historical R2 Codex pilot.
+- Strict success by condition: current **2/6**, stale **0/6**, absent **1/6**.
+  All three successes were Flask; Requests and Xarray were 0/6 each. The three-task
+  mean paired stale-minus-current success difference is −33.3 percentage points,
+  coming entirely from Flask. No statistical or population claim is supported.
+- Median agent seconds: current **52.2**, stale **108.4**, absent **44.9**.
+  Median cumulative prompt tokens: **367,667 / 818,500 / 308,437**;
+  median completion tokens: **3,470 / 6,158.5 / 3,291**.
+  Median nonzero shell calls: **4 / 5 / 3**; total nonzero calls **26 / 26 / 22**.
+  These are descriptive and nonzero calls are not automatically doc-caused.
+- Across 12 documentation-present traces, **0 showed guide text**. Three Requests
+  directory listings showed only the `TESTING.md` filename. Across six stale
+  traces, **0 executed `python -m nose`**. Thus the proposed obsolete-command
+  mechanism was not observed, and the success/resource differences cannot be
+  attributed to following the stale guide.
+- Fifteen attempts completed normally; two stale attempts hit the 60-step limit
+  and one stale attempt hit the context limit. One Flask stale attempt's source
+  passed both scoring suites but was a strict failure because the agent never
+  completed normally. Five Requests attempts edited `requests/adapters.py`
+  outside the scored `requests/utils.py`; all six Xarray attempts edited
+  `xarray/core/merge.py` outside scored `xarray/core/dataset.py`. These edits
+  were excluded from trusted scoring; their validity is unknown. Several runs
+  produced backups, temporary files, and automatic pytest caches. One Flask
+  stale run edited a visible test; that edit did not affect trusted scoring.
+- A separate GPU5 service began during the last Xarray primary attempts.
+  Host contention can affect some timing measurements; disclose this.
+- Submission manuscript source, DOCX, and PDF are under
+  `/scr/yliu/cs5213/artifacts/paper/`:
+  `manuscript.md`, `stale-documentation-paper.docx`, and
+  `stale-documentation-paper.pdf`. It is a six-page English course paper
+  with Abstract, RQs, design, actual results, analysis, validity threats,
+  conclusion, four captioned tables, and six independently checked references.
+  Final PDF SHA-256:
+  `2f023710ffe06f3dec147b71ceeda45d9348a2c83df7c9c40fd8c5d861b78cb8`.
+  Pre-submission audit: `/scr/yliu/cs5213/artifacts/paper/submission-review.md`.
+  Do not submit the historical R2 DOCX in place of this new manuscript.
+
+### Detached overnight replications
+
+The user asked to keep both authorized GPUs running overnight and asked whether
+the local computer may be shut down. Two **separately frozen post-hoc stochastic
+replications** use the same three tasks, conditions, and limits with new schedule
+seeds. They are not part of the primary 18-attempt paper analysis or R2 pilot.
+Both services and collectors were verified alive in Gandalf `tmux`, so the local
+computer can be shut down without closing these jobs.
+
+| GPU | Service session | Collector session | Config / lock | Run log / data |
+| --- | --- | --- | --- | --- |
+| 4 | `cs5213-gpu4` | `cs5213-gpu4-run` | `/scr/yliu/cs5213/artifacts/exploratory/qwen-gpu4-replication.json`; `gpu4-replication.lock.json` (SHA `3863797a23ef78f416a0467d5274089679301374e9ac6862121a475be3abe241`) | `/scr/yliu/cs5213/artifacts/exploratory/gpu4-run.log`; `gpu4-replication-runs/` |
+| 5 | `cs5213-gpu5` | `cs5213-gpu5-run` | `/scr/yliu/cs5213/artifacts/exploratory/qwen-gpu5-replication.json`; `gpu5-replication.lock.json` (SHA `499b3d5d974cfebc83a92d038304da1b271351c045e2e0e7924faf67fa8be88a`) | `/scr/yliu/cs5213/artifacts/exploratory/gpu5-run.log`; `gpu5-replication-runs/` |
+
+Both replication protocols schedule 18 attempts. GPU4 service port 18765 logs to
+`/scr/yliu/cs5213/artifacts/qwen-server-gpu4-detached.log`; GPU5 service port
+18766 logs to `/scr/yliu/cs5213/artifacts/qwen-server-gpu5.log`. To inspect:
+`tmux has-session -t cs5213-gpu4-run`, `tmux has-session -t cs5213-gpu5-run`,
+and tail the run logs. After collection, summarize each replication separately
+into a new analysis directory; never silently pool them with the primary set.
+
+The final code unit suite ran 27 tests: **25 passed, 2 Docker tests skipped**;
+log `/scr/yliu/cs5213/artifacts/exploratory/controller-tests-final.log`.
+
+## Historical takeover checkpoint: 2026-11-21 (America/Chicago)
 
 ## Latest takeover checkpoint: 2026-11-21 (America/Chicago)
 

@@ -69,11 +69,14 @@ def run_agent(client, sandbox, problem, config, seed, log):
                 # Save capped raw output, then apply the separately declared model observation limit.
                 result = dict(result)
                 result["output"] = result["output"][:limits["max_observation_chars"]]
+                if result.get("output_limit_reached", False):
+                    reason = "output_limit"
+                    break
                 if result["timed_out"] or not sandbox.alive:
                     reason = "wall_timeout" if time.monotonic() >= deadline else "command_timeout"
                     break
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": json.dumps(result)})
-        if reason in ("wall_timeout", "command_timeout"):
+        if reason in ("wall_timeout", "command_timeout", "output_limit"):
             break
     return {"termination": reason, "agent_seconds": time.monotonic() - start,
             "shell_calls": shell_calls, "nonzero_shell_calls": nonzero,

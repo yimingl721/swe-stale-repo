@@ -10,7 +10,7 @@ from .agent import run_agent
 from .evaluate import evaluate, scored_success
 from .model import Client
 from .protocol import read_lock
-from .sandbox import DockerSandbox
+from .sandbox import sandbox_for
 from .tasks import snapshot, transfer_source, tree_hashes, treatment
 from .util import canonical, digest, dump, load, require
 
@@ -42,10 +42,10 @@ def run_attempt(record, row, lock, directory):
                 before = tree_hashes(root)
                 require(before == record["variant_trees"][row["condition"]], "Treatment differs from frozen snapshot")
                 log("treatment", {"condition": row["condition"], "tree": before})
-                with DockerSandbox(root, task["image"], config["limits"]) as sandbox:
+                with sandbox_for(root, task["image"], config["limits"], config.get("sandbox_backend", "docker")) as sandbox:
                     agent = run_agent(Client(config["model"]), sandbox, task["problem_statement"],
                                       config, row["seed"], log)
-                # Container stopped before inspecting any agent-owned files/background processes.
+                # Sandbox stopped before inspecting any agent-owned files/background processes.
                 result.update(agent)
                 try:
                     after = tree_hashes(root)
@@ -63,7 +63,8 @@ def run_attempt(record, row, lock, directory):
                 # "outside allowlist" is NOT automatically classified as unnecessary.
                 dump(directory / "candidate_tree.json", after)
                 dump(directory / "source_inventory.json", {p: (saved / p).exists() for p in task["source_paths"]})
-                scores = evaluate(task, config["limits"], task["image"], candidate=saved)
+                scores = evaluate(task, config["limits"], task["image"], candidate=saved,
+                                  backend=config.get("sandbox_backend", "docker"))
                 dump(directory / "scoring.json", scores)
                 if agent["termination"] in ("service_error", "usage_unavailable"):
                     result["status"] = "infrastructure_error"

@@ -3,9 +3,19 @@
 Research questions remain the proposal's RQ1 (repair success) and RQ2 (execution resources and failure behavior).
 Staleness is defined relative to the task's pinned revision and declared environment, not document age.
 
+## Deadline scope revision, 2026-11-21
+
+For the next-day course submission, the user selected a separate exploratory Qwen study of
+three repositories, one eligible task each, three documentation conditions and two repetitions
+(18 scheduled attempts). This is a disclosed scope revision from the planned 18-task main
+study and its 12-task resource fallback. It keeps the research questions, treatment contrast,
+paired task unit and two repetitions, but provides only three comparison units. The historical
+R2 Codex pilot and Qwen calibration remain outside these 18 attempts. Selection and exclusion
+records must be written before exploratory treatment outcomes are seen.
+
 ## Inclusion record
 
-For each candidate, retain the benchmark revision/instance, source base SHA, clean dependency image recipe,
+For each candidate, retain the benchmark revision/instance, source base SHA, clean dependency image or local environment recipe,
 test selectors, baseline/reference controls, exact changed passages, and source file allowlist.
 Keep a separate exclusions ledger with reasons such as environment failure, missing task-relevant guidance,
 unsupported test framework, ambiguous intended behavior, or document removal affecting packaging.

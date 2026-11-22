@@ -3,8 +3,8 @@
 Controlled experiments on **current vs. stale vs. absent task-relevant repository documentation**.
 First model: **`Qwen/Qwen3-Coder-30B-A3B-Instruct`**, self-hosted through vLLM.
 
-**Status:** executable first implementation, with CPU tests, optional real-Docker scoring tests, and a synthetic calibration fixture.
-No real Qwen run, selected main-study task set, or main-study findings are included.
+**Status:** executable controller with Docker and Docker-free Bubblewrap backends, CPU tests,
+and a synthetic calibration fixture. See `HANDOFF.md` for actual Gandalf run status.
 See [GitHub Actions](https://github.com/yimingl721/swe-stale-repo/actions) for actual CI execution status.
 The existing R2 Codex pilot remains a separate experiment; this repository does not reproduce its raw records.
 
@@ -13,14 +13,15 @@ The existing R2 Codex pilot remains a separate experiment; this repository does 
 - Uses a fixed minimal shell-tool agent, with the same prompt/tools/configuration in all three conditions.
 - Exports the task's exact base commit without `.git` or subsequent solution history.
 - Changes only a declared documentation bundle, including explicitly declared symlinks.
-- Executes agent shell calls in a disposable, non-root, network-disabled Docker container.
-- Keeps inference on the controller: the agent container cannot contact the model server, host files, Docker socket,
+- Executes agent shell calls in a disposable, network-disabled Bubblewrap namespace or Docker container.
+- Keeps inference on the controller: the agent workspace cannot contact the model server, host files, Docker socket,
   hidden tests, gold patches, logs, or other attempts through a harness-provided mount.
-- Scores in fresh containers using only allowlisted source files and trusted original/hidden tests.
+- Scores in fresh isolated workspaces using only allowlisted source files and trusted original/hidden tests.
   Agent test edits are recorded but never substituted for trusted scoring tests.
 - Records prompts, structured model responses, shell results, timestamps, token usage, terminations, source files,
   changed-file inventories, and separate acceptance/regression outcomes.
-- Freezes a task-level randomized schedule, artifact hashes, code hashes, image IDs, and baseline/reference controls.
+- Freezes a task-level randomized schedule, artifact hashes, code hashes, environment hashes or image IDs,
+  and baseline/reference controls.
 - Produces descriptive summaries with missingness and task-level paired success differences, plus a manual trace-review CSV.
 
 This is a **custom controlled experiment**, not an official SWE-bench leaderboard submission. The scorer currently
@@ -29,7 +30,8 @@ to test/build configuration need an explicitly reviewed extension, not a silent 
 
 ## Requirements
 
-Controller: Linux/macOS, Python >=3.9, Git, and Docker Engine (non-Windows controller assumed).
+Controller: Linux, Python >=3.9, Git, and Bubblewrap for the Docker-free backend. Docker Engine
+remains optional for the original container backend.
 GPU inference server: a working vLLM installation compatible with your CUDA/GPU environment.
 There is **no paid API dependency**. Local inference still consumes allocated GPU resources.
 
@@ -38,8 +40,8 @@ Choose GPU count/context length for the actual hardware. This repository does no
 CUDA/vLLM automatically.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv /scr/yliu/cs5213/envs/controller
+source /scr/yliu/cs5213/envs/controller/bin/activate
 pip install -e .
 python -m unittest discover -s tests -v
 stale --help
@@ -52,7 +54,7 @@ docker build -f docker/demo.Dockerfile -t stale-demo:local .
 STALE_DOCKER_INTEGRATION=1 python -m unittest discover -s tests -p 'test_docker.py' -v
 ```
 
-Core harness code has no third-party Python runtime dependencies. The Docker images used for scoring need pytest
+Core harness code has no third-party Python runtime dependencies. Task environments need pytest
 and task-specific dependencies. Dataset downloading optionally uses `pip install -e '.[data]'`.
 
 ## 1. Serve the first model
@@ -88,6 +90,18 @@ attempt as an instrumentation error because the declared completion budget canno
 
 ## 2. Run a synthetic calibration first
 
+On Gandalf, the Docker-free configuration sets `sandbox_backend` to `bubblewrap`. For this
+backend, each task's historical `image` field holds an absolute path to a dedicated local
+Python environment containing pytest and task dependencies, without the target repository.
+Put environments, model weights, logs and runs under `/scr/yliu/cs5213/`, outside this repo.
+Bubblewrap mounts system libraries, that environment and one task workspace; user, PID and
+network namespaces are fresh. The protocol hashes the environment. Memory is bounded by a
+per-process virtual-address limit and CPUs by affinity, which are weaker than Docker's
+aggregate cgroup limits. Report this distinction with results.
+
+The commands below show the optional original Docker backend. For Bubblewrap, skip image
+build and set the local environment path in the task manifest before freezing.
+
 ```bash
 docker build -f docker/demo.Dockerfile -t stale-demo:local .
 stale demo --output study/demo
@@ -116,12 +130,13 @@ You can provide `--records snapshot.jsonl` to import an already downloaded datas
 provenance. Source mirrors and the gold/acceptance patches stay outside all agent workspaces.
 Candidate records are **unapproved and incomplete** until reviewed. For every task:
 
-1. Build a clean dependency-only Docker image for the required Python version. Preinstall exact dependencies,
+1. Build a clean dependency-only local environment or Docker image for the required Python version. Preinstall exact dependencies,
    necessary console entry points and tools. Do not leave a repository copy, `.git` history, solutions, or evaluator
    artifacts anywhere inside the image. Do not bake/install a second copy of the target project into site-packages.
    Make imports resolve to `/workspace` or `/workspace/src`. The demo image illustrates the layout, not a universal
    SWE-bench environment. Official task images cannot be assumed clean for this isolation model.
-2. Set `image` to that locally built image. `freeze` resolves it to its immutable image ID.
+2. Set `image` to the local environment path for Bubblewrap, or to the locally built Docker image.
+   `freeze` records the environment hash or immutable image ID.
 3. Review the explicit `source_paths` allowlist. It is a scoring boundary, **not** an automatic definition of
    necessary/unnecessary edits. Out-of-allowlist changes are retained for manual review but not transferred.
 4. Convert/verify `acceptance_tests` and `regression_tests` as pytest paths/node IDs. Original benchmark labels can

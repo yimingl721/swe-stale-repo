@@ -9,13 +9,14 @@ import urllib.parse
 
 from .evaluate import evaluate, validate_controls
 from .model import Client, SYSTEM, TOOLS, parse_message, shell_arguments
-from .sandbox import image_id
+from .sandbox import environment_id, image_id
 from .tasks import CONDITIONS, manifest, snapshot, tree_hashes, treatment
 from .util import canonical, code_fingerprint, command, digest, dump, load, require, sha
 
 
 def validate_config(config):
     require(config["schema_version"] == 1, "Unsupported config schema")
+    require(config.get("sandbox_backend", "docker") in ("docker", "bubblewrap"), "Unknown sandbox backend")
     model, limits = config["model"], config["limits"]
     require(model["model"] == "Qwen/Qwen3-Coder-30B-A3B-Instruct", "First model is fixed to Qwen3-Coder-30B-A3B-Instruct")
     sha(model["revision"])
@@ -94,15 +95,19 @@ def freeze(manifest_path, config_path, output, phase):
     output.parent.mkdir(parents=True, exist_ok=True)
     validation_folder = output.with_suffix(".validation")
     validation_folder.mkdir()  # Keep failed preflight logs; retry with a new protocol name.
+    backend = config.get("sandbox_backend", "docker")
     records = []
     for task in tasks:
         print("Validating controls:", task["id"], flush=True)
-        pinned_image = image_id(task["image"])
+        pinned_image = image_id(task["image"]) if backend == "docker" else task["image"]
         task["image"] = pinned_image
-        controls = {"baseline": evaluate(task, config["limits"], pinned_image),
-                    "reference": evaluate(task, config["limits"], pinned_image, reference=True)}
+        if backend == "bubblewrap":
+            task["environment_sha256"] = environment_id(pinned_image)
+        controls = {"baseline": evaluate(task, config["limits"], pinned_image, backend=backend),
+                    "reference": evaluate(task, config["limits"], pinned_image, reference=True, backend=backend)}
         for condition in ("stale", "absent"):
-            controls[condition + "_baseline"] = evaluate(task, config["limits"], pinned_image, condition=condition)
+            controls[condition + "_baseline"] = evaluate(task, config["limits"], pinned_image,
+                                                          condition=condition, backend=backend)
         dump(validation_folder / (task["id"] + ".json"), controls)
         validate_controls(controls["baseline"], controls["reference"])
         for condition in ("stale", "absent"):
@@ -118,10 +123,12 @@ def freeze(manifest_path, config_path, output, phase):
                      for key in ("acceptance_patch", "reference_patch")}
         records.append({"task": task, "base_tree": base, "variant_trees": variants,
                         "artifacts": artifacts, "controls": controls})
+    runtime = (command(["docker", "version", "--format", "{{.Server.Version}}"])["stdout"].strip()
+               if backend == "docker" else command(["bwrap", "--version"])["stdout"].strip())
     payload = {"schema_version": 1, "phase": phase, "config": config,
                "harness": code_fingerprint(), "prompt": SYSTEM, "tools": TOOLS,
                "host": {"platform": platform.platform(), "python": platform.python_version(),
-                        "docker": command(["docker", "version", "--format", "{{.Server.Version}}"])["stdout"].strip()},
+                        "sandbox_backend": backend, "sandbox_runtime": runtime},
                "server_probe": server, "tasks": records,
                "plan": schedule(tasks, config["repetitions"], config["seed"])}
     payload["protocol_sha256"] = digest(canonical(payload).encode())
@@ -140,6 +147,9 @@ def read_lock(path):
     require(lock["harness"] == code_fingerprint(), "Harness changed after freeze; create a new calibration/protocol")
     validate_config(lock["config"])
     for record in lock["tasks"]:
+        if lock["config"].get("sandbox_backend", "docker") == "bubblewrap":
+            require(record["task"]["environment_sha256"] == environment_id(record["task"]["image"]),
+                    "Frozen local task environment changed")
         for key, checksum in record["artifacts"].items():
             require(digest(Path(record["task"]["scoring"][key]).read_bytes()) == checksum,
                     "Frozen scoring artifact changed: " + key)

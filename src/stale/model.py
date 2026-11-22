@@ -13,6 +13,7 @@ TOOLS = [{"type": "function", "function": {
 
 SYSTEM = """You are a software maintenance agent. Resolve the user's issue in /workspace.
 Inspect the repository and use the available shell tool to investigate, edit source, and run tests.
+The workspace has no .git history, so commands such as git checkout cannot restore files.
 Do not modify tests or test/build configuration to bypass verification. No network is available.
 No solution patch or hidden acceptance tests are available to you. Use the repository information
 you consider relevant. Do not assume a command has succeeded without observing its result.
