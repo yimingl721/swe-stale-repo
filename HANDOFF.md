@@ -689,3 +689,15 @@ The listed deployment, calibration, collection, and analysis steps are complete.
 course submission, use the 10-page PDF above; the local paper has not been submitted or
 copied to Overleaf. Any further run should receive a new protocol label and should keep
 the primary 18, post-hoc 18 + 18, Codex pilot, and calibration separate.
+
+## Overleaf synchronized: 2026-11-22 CST
+
+The Overleaf project (https://www.overleaf.com/project/6aff836e8dfc7e105d7635a3) `research.tex`
+was overwritten with an acmart (sigconf, nonacm) conversion of
+`artifacts/paper/manuscript-r3-exposure.md`, produced by `artifacts/paper/md_to_acm.py`
+(local copy `artifacts/paper/overleaf/research.tex`, SHA-256
+`299050a807e72a2d81c59b26c42263197e194dff4ed0e6894c5ed1e0864aaae0`; the editor content was
+hash-checked after upload). Overleaf compiles with 0 errors, 0 warnings, and no overfull boxes,
+8 pages in the two-column ACM layout. References are an inline `thebibliography` (ref1–ref8).
+The previous 5-page Overleaf draft remains in Overleaf's history. Other Overleaf files
+(`software.bib`, sample files) were not changed. The submission PDF/DOCX are unchanged.
