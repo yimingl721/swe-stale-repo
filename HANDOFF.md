@@ -75,7 +75,13 @@ raw directory, summary, and `extension.log`. The controller now stops an attempt
 `protocol_error` at the first invalid tool call, before appending it to conversation
 history. The 29-test suite passed with four environment-dependent skips. Freeze a new
 calibration protocol and retain the old records; do not resume or relabel them.
-The replacement detached tmux `cs5213-devstral-extension-v2` will run
+Replacement real calibration v2 is frozen with new schedule seed `20261122` and
+protocol SHA-256 `9069b07f7adb9627e8153d00ebd167c39563ca2d07b125d403900fbaf10ca869`.
+Its config, lock, raw records, and log are under
+`/scr/yliu/cs5213/artifacts/second-model-devstral/` as
+`calibration-config-v2.json`, `real-calibration-v2.lock.json`,
+`real-calibration-v2-runs/`, and `real-calibration-v2.log`. It is running in tmux
+`cs5213-devstral-calibration-v2`. Detached tmux `cs5213-devstral-extension-v2` runs
 `scripts/continue_devstral_extension.sh` (log:
 `/scr/yliu/cs5213/artifacts/second-model-devstral/extension-v2.log`). It waits for the
 six real calibration attempts, checks scored count and infrastructure errors plus
