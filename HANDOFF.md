@@ -65,6 +65,17 @@ Requests 5414 real-task calibration is frozen at
 in `second-model-devstral/real-calibration.lock.json` and is collecting six attempts
 in tmux `cs5213-devstral-calibration`; raw output is `real-calibration-runs/`, log
 `real-calibration.log`. No Devstral three-repository attempt has been run yet.
+The precollection comparison and analysis choices are in
+`docs/SECOND_MODEL_EXTENSION.md` (written before any Devstral three-repository outcome).
+Detached tmux `cs5213-devstral-extension` runs
+`scripts/continue_devstral_extension.sh` (log:
+`/scr/yliu/cs5213/artifacts/second-model-devstral/extension.log`). It waits for the
+six real calibration attempts, checks scored count and infrastructure errors plus
+the synthetic 6/6 smoke result, then freezes a new `exploratory.lock.json`, collects
+the full 18 into `exploratory-runs/`, writes `exploratory-analysis/`, and stops only
+the named Devstral model-service tmux. If a check fails, the script exits before
+main collection and leaves logs/records for review. No second-model paper result
+should be claimed until the new raw records and traces are inspected.
 
 ## Completed overnight replication checkpoint: 2026-11-21 (America/Chicago)
 
