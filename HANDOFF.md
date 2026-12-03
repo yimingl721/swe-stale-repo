@@ -720,3 +720,11 @@ the slogan-style closing sentence in the abstract and conclusion, and filler ope
 together", "What it does show", "This illustrates", "deliberately", "concrete"). Numbers, code spans,
 and citations re-checked by script: unchanged. PDF 10 pages (SHA-256 `7d9f0927...`); Overleaf
 `research.tex` re-uploaded (SHA-256 `04c1a691...`, hash-checked), 8 pages, 0 errors/warnings.
+
+## 7-minute presentation: 2026-12-03
+
+`artifacts/presentation/stale-docs-7min.pptx` (+ `.pdf` preview), built by
+`artifacts/presentation/build_deck.js` (pptxgenjs in that folder's node_modules; run with
+`NODE_PATH=$PWD/node_modules node build_deck.js`). 7 slides, ~1 min each, speaker notes with
+timing on every slide. All numbers taken from `manuscript-r3-polished.md`. Validated with the
+pptx skill's validate.py; rendered and checked visually.
