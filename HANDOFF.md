@@ -754,3 +754,16 @@ discussion and threats, submission-ready, replication package, presentation).
   (Devstral, Flask, stale guide in prompt, r1: nose error at step 5, pytest at step 6), and
   takeaways with research/practice implications, threats, and the package. `talk-script.md` has
   the notes as text; `build_deck.v1.js` is the previous 7-slide script.
+
+## Paper extended to the required 10 pages: 2026-12-09
+
+The paper requirement is 10 pages (user, 12-09). `artifacts/paper/manuscript-r4-10p.md` extends
+`manuscript-r4.md` (8 Overleaf pages) with material computed from the recorded attempts:
+Table 7 (the seven stale attempts that ran nose: call position, calls to a passing pytest, ending),
+Section 5.7 with Table 8 (endings per run; 68 normal, 15 step limit, 4 context limit, 21 protocol
+error of 108) and Table 9 (abnormal endings by condition, 12/14/14 over the six runs, and median
+prompt tokens), Section 5.8 (first shell call was a `find` on `*.py` in 54/54 Qwen3 and 12/18
+Devstral repository-only attempts; three primary Requests attempts ran `cat README.md`), a
+"Next study" paragraph in Section 6, and Table 10 (self-check against the Empirical Standards
+practices) in Section 7. Tables 1-6 keep their numbers. Overleaf `research.tex` re-uploaded
+(SHA-256 `38ccf16c...`, hash-checked): 10 pages, 0 errors, 0 warnings. This is the version to submit.
