@@ -13,8 +13,9 @@ schedule to get 20 attempts per task, condition, and model.
 own schedule seed (20261210 to 20261219). The harness, tasks, guides, prompts, limits,
 sampling settings, model revisions, and `guide_in_prompt: true` are the same as in the
 first exposure extension. The harness still requires two repetitions per schedule, so
-the larger sample comes from more schedules and no code changes. Qwen3-Coder-30B runs on
-GPU 6 and Devstral Small 1.1 on GPU 7 (GPUs 4 and 5 are in use by another user).
+the larger sample comes from more schedules and no code changes. Both models run on
+GPU 6, Qwen3-Coder-30B first and Devstral Small 1.1 after it (the GPUs used earlier are
+in use by other jobs).
 
 **Analysis (fixed now).** Per model, pooled over the ten new schedules only (the first
 exposure extension is reported separately and not pooled):
