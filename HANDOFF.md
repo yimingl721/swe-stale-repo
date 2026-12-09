@@ -728,3 +728,29 @@ and citations re-checked by script: unchanged. PDF 10 pages (SHA-256 `7d9f0927..
 `NODE_PATH=$PWD/node_modules node build_deck.js`). 7 slides, ~1 min each, speaker notes with
 timing on every slide. All numbers taken from `manuscript-r3-polished.md`. Validated with the
 pptx skill's validate.py; rendered and checked visually.
+
+## R4 rubric pass (paper, replication package, talk): 2026-12-09
+
+Checked the paper against the R4 rubric on Canvas (question/contribution, method, results,
+discussion and threats, submission-ready, replication package, presentation).
+
+- Paper: `artifacts/paper/manuscript-r4.md` adds to `manuscript-r3-polished.md` (a) a "Research
+  method" paragraph in Section 3 (controlled experiment, within-task design, independent/dependent/
+  control variables, qualitative trace coding, ACM SIGSOFT Empirical Standards as ref [9], with
+  the attributes we do not meet stated), (b) an "Implications" paragraph in Section 6 for research
+  and practice, (c) validity-type labels on the five threats paragraphs, (d) a rewritten Section 8
+  "Replication Package". No result numbers changed. Overleaf `research.tex` re-uploaded (SHA-256
+  `014d9d5b...`, hash-checked): 8 pages, 0 errors. The DOCX render of this version is 11 pages, so
+  the Overleaf PDF is the one to submit.
+- Replication package: `artifacts/replication-package/stale-docs-replication.zip` (8.6 MB): code
+  (git archive of this repo), task manifest with guide texts, protocols, all 108 raw attempts of the
+  six runs, analyses, trace-review scripts, README. `verify_tables.sh` (Python only) rebuilds the
+  success counts of all six runs and the Section 5.6 adoption/error/recovery counts; run in a clean
+  environment, output matches the paper. In the packaged copy, `review_exposure.py` reads
+  `../primary/candidates/tasks.json`. Scanned for tokens/keys/emails: none; absolute `/scr/yliu`
+  paths remain in locks and traces (kept so checksums stay valid). The GitHub repo is still private.
+- Talk: `artifacts/presentation/stale-docs-7min.pptx` is now 8 slides, about 940 words of notes
+  (7 to 7.5 min): method terms on the design slide, a new slide with a real trace excerpt
+  (Devstral, Flask, stale guide in prompt, r1: nose error at step 5, pytest at step 6), and
+  takeaways with research/practice implications, threats, and the package. `talk-script.md` has
+  the notes as text; `build_deck.v1.js` is the previous 7-slide script.
