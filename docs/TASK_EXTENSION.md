@@ -38,3 +38,11 @@ original tasks or with any earlier schedule.
 
 **Limits that remain.** All six tasks come from one repository, so the extension adds
 tasks but not repositories. The selection favours short single-file fixes.
+
+**Deviation (recorded 2026-12-10 01:40, before analysis).** Devstral took 4 to 5 minutes per Xarray
+attempt, so the planned sequential queues would have finished after 09:00. At 01:40, with Devstral
+schedules 01 and 04 in progress, the queue wrappers were replaced by two lanes per GPU
+(`lane.sh`). Each lane sends requests to the same vLLM server, so two schedules run concurrently
+on each GPU: GPU 6 runs 04 and 05, GPU 7 runs 01 then 02, plus 03. Schedules, seeds, configs, and
+the analysis are unchanged. Concurrent batching can change floating-point results, which adds to
+the GPU nondeterminism we already document.
