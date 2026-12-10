@@ -3,6 +3,30 @@
 This is the durable research context from the ChatGPT conversation. It hands over the
 project's decisions and state, not the original chat/session database or login credentials.
 
+## R5 final paper, slides, and package after the overnight studies: 2026-12-10
+
+Overnight post-hoc studies (plans `docs/EXPOSURE_SCALEUP.md`, `docs/TASK_EXTENSION.md`, both
+committed before data; deviations recorded in them) finished with 720/720 attempts scored.
+Analysis: `analysis/analyze_extensions.py` and `analysis/extra_stats.py`, outputs in
+`/scr/yliu/cs5213/artifacts/analysis-1210/`. Main result: with the guide in the prompt and 20
+attempts per cell, Flask success was current/stale/absent 6/13/12 (Qwen3, Fisher p 0.056) and
+5/9/14 (Devstral, p 0.32). On six added Xarray tasks (10 per cell), the pooled counts were
+24/32/32 and 21/27/21. Across the 18 task-model comparisons, stale was higher in 9, equal in 8,
+and lower in 1; none was significant. 107 of 240 stale attempts ran nose, and 97 then ran pytest.
+The 54 same-seed pairs in the repository-only Qwen3 runs all diverged, at shell calls 2 to 7.
+
+- Paper: `artifacts/paper/manuscript-r5-10p.md` (built from r4 by `artifacts/paper/r5/make_r5.py`
+  plus later edits). The story is now that the first gap was noise and stale guidance did no harm.
+  It adds Sections 5.9 to 5.11 (Tables 8 to 10) and two refs (Kapoor et al.; Miller), and rewrites
+  the abstract, discussion, threats, and conclusion. Overleaf `research.tex` was re-uploaded
+  (SHA-256 prefix `1860dd7b31e48010`, hash-checked in the editor). It compiles to 10 pages with
+  0 errors. The Overleaf PDF is the one to submit.
+- Slides: `artifacts/presentation/stale-docs-7min.pptx`, 10 slides with a new results slide 9.
+  `talk-script.md` has 946 words, planned for 7 min 45 s. Previous script: `build_deck.v3.js`.
+- Replication package: `artifacts/replication-package/stale-docs-replication.zip` (64 MB, 828
+  attempts). `verify_tables.sh` also checks Sections 5.9 to 5.11; a clean-copy run matched the
+  paper. The R4 zip was kept as `stale-docs-replication.r4.zip`.
+
 ## Guaranteed-exposure extension and final R3 paper: 2026-11-22 CST
 
 Because no earlier schedule exposed `TESTING.md`, a post-hoc extension appended the
