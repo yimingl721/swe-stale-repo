@@ -46,3 +46,4 @@ schedules 01 and 04 in progress, the queue wrappers were replaced by two lanes p
 on each GPU: GPU 6 runs 04 and 05, GPU 7 runs 01 then 02, plus 03. Schedules, seeds, configs, and
 the analysis are unchanged. Concurrent batching can change floating-point results, which adds to
 the GPU nondeterminism we already document.
+At 01:45 schedule 02 was moved from GPU 7 to GPU 6, where it starts after schedule 04 finishes, so both GPUs finish at about the same time.
