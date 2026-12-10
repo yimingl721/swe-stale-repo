@@ -3,6 +3,23 @@
 This is the durable research context from the ChatGPT conversation. It hands over the
 project's decisions and state, not the original chat/session database or login credentials.
 
+## R6 restructure (main result first): 2026-12-10 ~11:00
+
+User asked to lead with the large guide-in-prompt result, not the 2-per-cell run. The guide-in-prompt
+runs on the original 3 tasks are now combined (first 2-per-cell runs + scale-up = 22 per cell; this was decided after
+the scale-up, is stated in Section 3.3, and Section 5.4 shows the parts separately; `analysis/pooled_prompt.py`).
+Flask current/stale/absent: Qwen3 7/13/13 (p 0.13), Devstral 7/10/15 (p 0.54). Over all guide-in-prompt
+studies, 114 of 252 stale attempts ran nose and 103 recovered (Devstral 89 ran, 86 recovered; Qwen3 25 ran, 17 recovered).
+- Paper `artifacts/paper/manuscript-r6-10p.md` is built by `artifacts/paper/r6/make_r6.py` from r5 (+ r4 line 138).
+  New Table 1 lists the six studies. Section 5.1 is RQ1 with the guide in the prompt (Tables 4-5); 5.2 is RQ2 adoption,
+  recovery, and cost (Tables 6-7); 5.3 is the side finding that the repo guide was never read; 5.4 is the side
+  finding that 2 per cell is too few; 5.5 covers endings and scoring. Overleaf `research.tex` SHA-256 prefix
+  `3dea90eea19f7158` (hash-checked), 10 pages, 0 errors/overfull/warnings. Submit the Overleaf PDF.
+- Deck: 9 slides in the order design, main result, behavior, trace, side findings, takeaways; script
+  877 words, about 7 min 15 s. `build_deck.v4.js` is the previous order.
+- Package zip was rebuilt (64 MB): `verify_tables.sh` also prints the 22-per-cell table, and the README
+  section and table references now match R6.
+
 ## R5 final paper, slides, and package after the overnight studies: 2026-12-10
 
 Overnight post-hoc studies (plans `docs/EXPOSURE_SCALEUP.md`, `docs/TASK_EXTENSION.md`, both
