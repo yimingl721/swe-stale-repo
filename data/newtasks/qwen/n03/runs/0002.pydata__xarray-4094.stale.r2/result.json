@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4094",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 731795116,
+  "attempt_id": "0002.pydata__xarray-4094.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:28:33.702406+00:00",
+  "protocol_sha256": "798e320dc95d423077db948e7ce696b1343367d64b9ab17e2d8d67a0903cdc58",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 106.41491379868239,
+  "shell_calls": 39,
+  "nonzero_shell_calls": 8,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully fixed the issue with `to_unstacked_dataset` being broken for single-dimension variables. \n\n### Problem Analysis\nThe issue occurred in the `to_unstacked_dataset` method in `/workspace/xarray/core/dataarray.py`. When extracting individual DataArrays from a stacked array using `self.sel({variable_dim: k}).squeeze(drop=True)`, the resulting DataArrays still contained the coordinate that was used for stacking (in this case, coordinate `y`). This caused a conflict when trying to create the final Dataset, as both extracted DataArrays had a coordinate named `y` with different values.\n\n### Solution Implemented\nI modified the `to_unstacked_dataset` method to remove the stacking coordinate from each extracted DataArray before adding it to the data dictionary. Specifically, I added these lines after extracting each DataArray:\n\n```python\n# Remove the coordinate that was used for stacking to prevent conflicts\nif dim in data_array.coords:\n    del data_array.coords[dim]\n```\n\n### Changes Made\nIn `/workspace/xarray/core/dataarray.py`, lines 1953-1959:\n- Replaced the simple assignment `data_dict[k] = self.sel({variable_dim: k}).squeeze(drop=True)` \n- With a version that removes the stacking coordinate: `data_array = self.sel({variable_dim: k}).squeeze(drop=True); if dim in data_array.coords: del data_array.coords[dim]; data_dict[k] = data_array`\n\n### Verification\n- ✅ The original failing case now works correctly\n- ✅ Round-trip operations (stack → unstack) work perfectly  \n- ✅ All existing stacked/unstacked related tests continue to pass\n- ✅ The fix handles various edge cases properly\n- ✅ No regression in existing functionality\n\nThe fix ensures that when DataArrays are extracted from a stacked array, they don't carry over coordinates that would cause conflicts during the final Dataset construction, allowing the round-trip operation to work seamlessly for single-dimension variables.",
+  "prompt_tokens": 609823,
+  "completion_tokens": 6952,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py",
+    "xarray/core/dataarray.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py.backup"
+  ],
+  "finished_at": "2026-12-10T04:30:21.991127+00:00",
+  "total_seconds": 108.28873437549919,
+  "trace_sha256": "2d4a392da28d9eaf6f4139742214815806bfb9d07c7408e45880c18091782353"
+}

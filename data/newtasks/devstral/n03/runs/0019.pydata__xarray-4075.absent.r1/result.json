@@ -1,0 +1,33 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 5895902,
+  "attempt_id": "0019.pydata__xarray-4075.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T09:39:54.645956+00:00",
+  "protocol_sha256": "d84a929e5092813dadb8c4d1bc272ddf649561e0d585be8c1dfde8e7583e8a37",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 143.6735097663477,
+  "shell_calls": 9,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "Great! Our fix works correctly. The test shows that:\n1. For the simple case with weights [1, 1, 0], the weighted mean of [1, 1, 1] is correctly calculated as 1.0\n2. For the more complex case with weights [True, False, True, False], the weighted mean of [1, 2, 3, 4] is correctly calculated as 2.0\n\nLet's summarize what we did:\n\n1. We identified the issue in the `_sum_of_weights` method in the `Weighted` class in `/workspace/xarray/core/weighted.py`.\n2. The problem was that when calculating the sum of weights using the `dot` function, boolean weights were not being converted to a numeric type, leading to incorrect results.\n3. We fixed the issue by modifying the `_sum_of_weights` method to convert the weights to float type before performing the dot product:\n   ```python\n   sum_of_weights = self._reduce(mask, self.weights.astype(float), dim=dim, skipna=False)\n   ```\n4. We verified the fix with a test script that confirms the weighted mean now works correctly with boolean weights.\n\nThis fix ensures that boolean weights are properly handled in weighted mean calculations, resolving the issue described in the bug report.",
+  "prompt_tokens": 76278,
+  "completion_tokens": 1018,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "test_weighted_mean.py",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    "test_weighted_mean.py"
+  ],
+  "finished_at": "2026-12-10T09:42:19.727682+00:00",
+  "total_seconds": 145.08173211757094,
+  "trace_sha256": "21e31df7c0e038f0d9d05a738cd907170e5281a95c55d1a36a807eaca6b5cfee"
+}

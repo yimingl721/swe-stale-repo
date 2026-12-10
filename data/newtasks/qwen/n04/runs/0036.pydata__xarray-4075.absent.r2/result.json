@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 396313854,
+  "attempt_id": "0036.pydata__xarray-4075.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T06:07:15.083888+00:00",
+  "protocol_sha256": "dfafd963a3d81f5e0e3d038048e9daa06c1520fc4e05354482534f26a258e794",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 44.30167388357222,
+  "shell_calls": 24,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully fixed the bug in xarray's weighted mean calculation when boolean weights are passed. \n\n### Problem Analysis\nThe issue occurred in the `_sum_of_weights` method in `/workspace/xarray/core/weighted.py`. When boolean weights were used, the dot product operation between two boolean arrays returned a boolean value (`True`) instead of the expected integer count (e.g., `2`). This caused incorrect normalization in the weighted mean calculation.\n\n### Solution Implemented\nI modified line 145 in `/workspace/xarray/core/weighted.py` to detect boolean dtype weights and convert them to float before performing the dot product operation:\n\n**Before:**\n```python\nsum_of_weights = self._reduce(mask, self.weights, dim=dim, skipna=False)\n```\n\n**After:**\n```python\nsum_of_weights = self._reduce(mask, self.weights.astype(float) if self.weights.dtype.kind == \"b\" else self.weights, dim=dim, skipna=False)\n```\n\n### Verification\n1. **Bug Fix Validation**: The original failing case now produces the correct result:\n   - Input: `[1., 1., 1.]` with boolean weights `[True, True, False]`\n   - Expected output: `1.0` \n   - Previous buggy output: `2.0`\n   - Fixed output: `1.0` ✓\n\n2. **Regression Testing**: All existing tests continue to pass, ensuring no functionality was broken.\n\n3. **Compatibility**: The fix works correctly with all weight types:\n   - Boolean weights (the bug case)\n   - Integer weights  \n   - Float weights\n   - Mixed scenarios\n\nThe fix is minimal, targeted, and maintains backward compatibility while resolving the specific issue with boolean weights in weighted mean calculations.",
+  "prompt_tokens": 211792,
+  "completion_tokens": 3583,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py",
+    "xarray/core/weighted.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py.backup"
+  ],
+  "finished_at": "2026-12-10T06:08:00.883541+00:00",
+  "total_seconds": 45.799660795368254,
+  "trace_sha256": "88f81a51e6f31c3dd5b8f887487e8220aab2af6832c338165491b356535df4db"
+}

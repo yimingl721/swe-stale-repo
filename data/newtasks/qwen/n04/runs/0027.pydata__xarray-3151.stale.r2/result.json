@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-3151",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 73836453,
+  "attempt_id": "0027.pydata__xarray-3151.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T05:57:47.586567+00:00",
+  "protocol_sha256": "dfafd963a3d81f5e0e3d038048e9daa06c1520fc4e05354482534f26a258e794",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 58.97708640713245,
+  "shell_calls": 28,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "The fix has been successfully implemented. Here's a summary of what was accomplished:\n\n## Issue Fixed\nThe `xr.combine_by_coords` function was incorrectly raising a `ValueError` when identical coordinates were non-monotonic, violating the documented behavior that \"Non-coordinate dimensions will be ignored, as will any coordinate dimensions which do not vary between each dataset.\"\n\n## Root Cause\nIn `/workspace/xarray/core/combine.py`, the validation loop at the end of `combine_by_coords` was checking ALL dimensions in the final concatenated dataset for monotonicity, including those that were identical across datasets and therefore shouldn't require monotonic ordering.\n\n## Solution\nChanged line 503 in `/workspace/xarray/core/combine.py` from:\n```python\nfor dim in concatenated.dims:\n```\nto:\n```python\nfor dim in concat_dims:\n```\n\nThis ensures that only dimensions that were actually used for concatenation are validated for monotonicity, allowing identical coordinates (which don't participate in concatenation) to have non-monotonic ordering without causing errors.\n\n## Verification\n✅ The exact MCVE from the issue now works correctly  \n✅ All existing tests continue to pass  \n✅ Monotonic coordinates still work as expected  \n✅ Truly varying coordinates still properly require monotonic ordering  \n\nThe fix is minimal, targeted, and preserves all existing functionality while resolving the reported issue.",
+  "prompt_tokens": 299050,
+  "completion_tokens": 4768,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py",
+    "xarray/core/combine.py.bak"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py.bak"
+  ],
+  "finished_at": "2026-12-10T05:58:48.442745+00:00",
+  "total_seconds": 60.85618843883276,
+  "trace_sha256": "587761fbb215d7dcb7d705c48caf2d9400bacbd1bc5416c657269aaa8db9d9c6"
+}

@@ -1,0 +1,35 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 666771196,
+  "attempt_id": "0027.pydata__xarray-4075.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T10:14:12.837861+00:00",
+  "protocol_sha256": "0dc50bbc1115163b7379511a9562af021a422687483f8cb484cf81d7c3285587",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 225.77179617527872,
+  "shell_calls": 12,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "The fix has been successfully implemented and verified. The change ensures that boolean weights are properly handled in weighted mean calculations by converting them to float before the dot product operation. This resolves the issue reported in the bug report while maintaining compatibility with existing functionality.",
+  "prompt_tokens": 115091,
+  "completion_tokens": 1408,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "test_weighted_mean.py",
+    "test_weighted_mean_complex.py",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    "test_weighted_mean.py",
+    "test_weighted_mean_complex.py"
+  ],
+  "finished_at": "2026-12-10T10:18:00.045539+00:00",
+  "total_seconds": 227.20768409967422,
+  "trace_sha256": "979c969797e149618037504cd430ceb10304ffda9d4c413f18621917851f69ba"
+}

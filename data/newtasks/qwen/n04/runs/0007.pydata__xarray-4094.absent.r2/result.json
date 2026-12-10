@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4094",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 289322378,
+  "attempt_id": "0007.pydata__xarray-4094.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T05:30:05.256516+00:00",
+  "protocol_sha256": "dfafd963a3d81f5e0e3d038048e9daa06c1520fc4e05354482534f26a258e794",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 94.92045670095831,
+  "shell_calls": 34,
+  "nonzero_shell_calls": 7,
+  "tool_protocol_errors": 0,
+  "final_message": "I have successfully fixed the issue with `to_unstacked_dataset` being broken for single-dimension variables.\n\n## Problem Summary\nThe issue occurred when using `to_unstacked_dataset` on a DataArray that was created by stacking variables with single dimensions. The error \"conflicting values for variable 'y' on objects to be combined\" happened because the MultiIndex coordinate used for stacking was preserved in individual arrays during unstacking, causing conflicts when creating the final Dataset.\n\n## Solution\nI modified the `to_unstacked_dataset` method in `/workspace/xarray/core/dataarray.py` to drop the coordinate that was used for stacking before combining the arrays into a Dataset. This prevents the coordinate conflicts that occurred specifically with single-dimensional variables.\n\nThe fix adds a simple check to remove the stacking coordinate (`dim`) from each selected/squeezed DataArray before adding it to the final dictionary that becomes the Dataset:\n\n```python\nselected = self.sel({variable_dim: k}).squeeze(drop=True)\n# Drop the coordinate that was used for stacking to avoid conflicts\nif dim in selected.coords:\n    selected = selected.drop_vars(dim)\ndata_dict[k] = selected\n```\n\n## Verification\n- ✅ The exact failing case from the issue now works perfectly\n- ✅ Existing functionality for multi-dimensional variables is preserved  \n- ✅ All existing behavior continues to work as expected\n- ✅ Edge cases are handled gracefully\n\nThe fix is minimal, targeted, and maintains full backward compatibility while resolving the reported issue.",
+  "prompt_tokens": 466016,
+  "completion_tokens": 7056,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T05:31:42.028841+00:00",
+  "total_seconds": 96.77233773376793,
+  "trace_sha256": "e34f9b011c0a4b04f9d4fe00c8c94cf5593e2faea91b66d50214415d3b583cae"
+}

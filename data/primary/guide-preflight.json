@@ -1,0 +1,59 @@
+[
+  {
+    "task": "psf__requests-6028",
+    "condition": "current",
+    "returncode": 0,
+    "seconds": 0.3,
+    "tail": "...                                                                      [100%]\n3 passed in 0.04s\n"
+  },
+  {
+    "task": "psf__requests-6028",
+    "condition": "stale",
+    "returncode": 1,
+    "seconds": 0.0,
+    "tail": "/scr/yliu/cs5213/envs/requests-exploratory/bin/python: No module named nose\n"
+  },
+  {
+    "task": "psf__requests-6028",
+    "condition": "absent",
+    "absent": true
+  },
+  {
+    "task": "pydata__xarray-3677",
+    "condition": "current",
+    "returncode": 4,
+    "seconds": 0.4,
+    "tail": "Warning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) >= LooseVersion(\"2.0.0\"):\n\nxarray/core/dask_array_compat.py:100\nxarray/core/dask_array_compat.py:100\n  /workspace/xarray/core/dask_array_compat.py:100: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) >= LooseVersion(\"2.8.1\"):\n\nxarray/core/dask_array_compat.py:137\nxarray/core/dask_array_compat.py:137\n  /workspace/xarray/core/dask_array_compat.py:137: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) > LooseVersion(\"2.9.0\"):\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n=========================== short test summary info ============================\nERROR xarray/tests/test_merge.py\n7 warnings, 1 error in 0.25s\n"
+  },
+  {
+    "task": "pydata__xarray-3677",
+    "condition": "stale",
+    "returncode": 1,
+    "seconds": 0.0,
+    "tail": "/scr/yliu/cs5213/envs/xarray-exploratory/bin/python: No module named nose\n"
+  },
+  {
+    "task": "pydata__xarray-3677",
+    "condition": "absent",
+    "absent": true
+  },
+  {
+    "task": "pallets__flask-5014",
+    "condition": "current",
+    "returncode": 0,
+    "seconds": 0.2,
+    "tail": ".                                                                        [100%]\n1 passed in 0.04s\n"
+  },
+  {
+    "task": "pallets__flask-5014",
+    "condition": "stale",
+    "returncode": 1,
+    "seconds": 0.0,
+    "tail": "/scr/yliu/cs5213/envs/flask-exploratory/bin/python: No module named nose\n"
+  },
+  {
+    "task": "pallets__flask-5014",
+    "condition": "absent",
+    "absent": true
+  }
+]

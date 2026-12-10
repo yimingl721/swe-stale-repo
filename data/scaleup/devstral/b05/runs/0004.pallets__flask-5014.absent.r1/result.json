@@ -1,0 +1,43 @@
+{
+  "task_id": "pallets__flask-5014",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 174806287,
+  "attempt_id": "0004.pallets__flask-5014.absent.r1",
+  "repo": "pallets/flask",
+  "phase": "pilot",
+  "started_at": "2026-12-10T02:21:06.180152+00:00",
+  "protocol_sha256": "914fa9384bfc86d56ff90f82cea1b61061d7207fd94405f09e463246de60f8b4",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 100.13735803496093,
+  "shell_calls": 20,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "The changes we made ensure that Blueprints with empty names are not allowed, which addresses the issue mentioned in #4944. The fix is minimal and focused, and it includes proper testing to verify the behavior.",
+  "prompt_tokens": 286879,
+  "completion_tokens": 1046,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "src/flask/blueprints.py",
+    "tests/test_empty_blueprint_name.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "tests/test_empty_blueprint_name.py"
+  ],
+  "finished_at": "2026-12-10T02:22:47.310654+00:00",
+  "total_seconds": 101.13050863426179,
+  "trace_sha256": "538795523fc0a30530f220056ac798473ef229783d6f6fe1573c4850c44ecc7a"
+}

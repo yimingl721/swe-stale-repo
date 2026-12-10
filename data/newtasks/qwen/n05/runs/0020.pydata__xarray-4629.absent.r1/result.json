@@ -1,0 +1,30 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 634854744,
+  "attempt_id": "0020.pydata__xarray-4629.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T06:38:08.648323+00:00",
+  "protocol_sha256": "3efd4b5f4f3f0d2edaafef8c072787c7c52c5debf11b83e1df3907bbd8287167",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 44.07396763842553,
+  "shell_calls": 23,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "I have successfully fixed the issue in the xarray library where `merge(combine_attrs='override')` was not copying attributes but instead referencing them from the first object.\n\n## Problem Analysis\nThe issue was in `/workspace/xarray/core/merge.py` at line 503 in the `merge_attrs` function. When `combine_attrs='override'`, the function was returning `variable_attrs[0]` directly instead of a copy, causing modifications to the merged result's attributes to affect the source datasets.\n\n## Solution Applied\nI changed line 503 in `/workspace/xarray/core/merge.py` from:\n```python\nreturn variable_attrs[0]\n```\nto:\n```python\nreturn dict(variable_attrs[0])\n```\n\nThis ensures that a copy of the attributes dictionary is returned rather than a reference to the original, making the behavior consistent with other `combine_attrs` modes like `'no_conflicts'` and `'identical'`.\n\n## Verification\nThe fix has been thoroughly tested:\n1. Created reproduction case from the issue description\n2. Confirmed the original problem existed \n3. Applied the fix\n4. Verified the fix resolves the issue - modifying merged attributes no longer affects source datasets\n5. Ensured other `combine_attrs` modes continue to work correctly\n\nThe change is minimal, targeted, and maintains backward compatibility while fixing the core reference issue described in the bug report.",
+  "prompt_tokens": 210175,
+  "completion_tokens": 3897,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [],
+  "finished_at": "2026-12-10T06:38:54.574091+00:00",
+  "total_seconds": 45.92577928304672,
+  "trace_sha256": "95cafebadbb3e02ad682854ba51d47115e70800337fa7bba36aabf9e6e1066c8"
+}

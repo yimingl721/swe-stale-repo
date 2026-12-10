@@ -1,0 +1,30 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 661404035,
+  "attempt_id": "0013.pydata__xarray-4629.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:46:02.572444+00:00",
+  "protocol_sha256": "798e320dc95d423077db948e7ce696b1343367d64b9ab17e2d8d67a0903cdc58",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 15.166650959290564,
+  "shell_calls": 9,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! The fix has been successfully applied. I changed line 504 from `return variable_attrs[0]` to `return dict(variable_attrs[0])` which ensures that a copy of the dictionary is returned rather than a reference to the original, exactly as suggested in the bug report.\n\n## Summary\n\nI have successfully fixed the bug in xarray's `merge` function where `combine_attrs='override'` was not properly copying attributes but instead referencing them from the first object. \n\n**Problem**: When using `xr.merge(..., combine_attrs='override')`, the resulting dataset's attributes were sharing references with the source datasets, causing modifications to affect the original objects.\n\n**Root Cause**: In `/workspace/xarray/core/merge.py` at line 504, the `merge_attrs` function was returning `variable_attrs[0]` directly instead of a copy.\n\n**Fix Applied**: Changed line 504 from `return variable_attrs[0]` to `return dict(variable_attrs[0])` to ensure a proper copy is returned, matching the pattern used in the other `combine_attrs` cases (`\"no_conflicts\"` and `\"identical\"`).\n\n**Verification**: \n- The original reproduction case now works correctly - modifying merged attributes doesn't affect source datasets\n- All existing functionality for other `combine_attrs` values continues to work properly\n- The fix aligns with the documented behavior that merged attributes should be independent from source attributes\n\nThis is a minimal, targeted fix that resolves the specific issue without affecting any other functionality.",
+  "prompt_tokens": 52291,
+  "completion_tokens": 1589,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [],
+  "finished_at": "2026-12-10T04:46:19.586643+00:00",
+  "total_seconds": 17.01420972403139,
+  "trace_sha256": "6cbaf30f12e1b69d18037cd95288293179e8e6dff1bc116bc94e7c31b12c5b27"
+}

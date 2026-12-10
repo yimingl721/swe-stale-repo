@@ -1,0 +1,23 @@
+{
+  "acceptance": {
+    "command": "python -m pytest -q -p no:cacheprovider 'tests/test_utils.py::test_prepend_scheme_if_needed[http://user:pass@example.com/path?query-http://user:pass@example.com/path?query]' 'tests/test_utils.py::test_prepend_scheme_if_needed[http://user@example.com/path?query-http://user@example.com/path?query]' --junitxml=/tmp/stale-905ef30889314943a46fa8c37d5e23e6.xml",
+    "returncode": 4,
+    "timed_out": false,
+    "output": "/scr/yliu/cs5213/envs/requests-exploratory/lib/python3.10/site-packages/_pytest/config/__init__.py:324: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: ImportError: cannot import name 'parse_dict_header' from 'requests.utils' (/workspace/requests/utils.py) (from /workspace/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/workspace/tests/conftest.py'.\ntests/conftest.py:15: in <module>\n    from requests.compat import urljoin\nrequests/__init__.py:135: in <module>\n    from .models import Request, Response, PreparedRequest\nrequests/models.py:28: in <module>\n    from .auth import HTTPBasicAuth\nrequests/auth.py:22: in <module>\n    from .utils import parse_dict_header\nE   ImportError: cannot import name 'parse_dict_header' from 'requests.utils' (/workspace/requests/utils.py)\n",
+    "output_limit_reached": false,
+    "seconds": 0.19438224472105503,
+    "counts": null,
+    "passed": false
+  },
+  "regression": {
+    "command": "python -m pytest -q -p no:cacheprovider 'tests/test_utils.py::TestSuperLen::test_io_streams[StringIO-Test]' 'tests/test_utils.py::TestSuperLen::test_io_streams[BytesIO-Test]' tests/test_utils.py::TestSuperLen::test_super_len_correctly_calculates_len_of_partially_read_file tests/test_utils.py::test_parse_header_links --junitxml=/tmp/stale-e666dd054750406aa6ccf8318e3644b2.xml",
+    "returncode": 4,
+    "timed_out": false,
+    "output": "/scr/yliu/cs5213/envs/requests-exploratory/lib/python3.10/site-packages/_pytest/config/__init__.py:324: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: ImportError: cannot import name 'parse_dict_header' from 'requests.utils' (/workspace/requests/utils.py) (from /workspace/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/workspace/tests/conftest.py'.\ntests/conftest.py:15: in <module>\n    from requests.compat import urljoin\nrequests/__init__.py:135: in <module>\n    from .models import Request, Response, PreparedRequest\nrequests/models.py:28: in <module>\n    from .auth import HTTPBasicAuth\nrequests/auth.py:22: in <module>\n    from .utils import parse_dict_header\nE   ImportError: cannot import name 'parse_dict_header' from 'requests.utils' (/workspace/requests/utils.py)\n",
+    "output_limit_reached": false,
+    "seconds": 0.20587268471717834,
+    "counts": null,
+    "passed": false
+  },
+  "passed": false
+}

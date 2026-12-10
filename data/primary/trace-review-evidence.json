@@ -1,0 +1,545 @@
+[
+  {
+    "attempt_id": "0001.pallets__flask-5014.absent.r1",
+    "task_id": "pallets__flask-5014",
+    "condition": "absent",
+    "repetition": 1,
+    "success": false,
+    "status": "scored",
+    "termination": "completed",
+    "agent_seconds": 114.10739145800471,
+    "prompt_tokens": 794108,
+    "completion_tokens": 7600,
+    "nonzero_shell_calls": 9,
+    "changed_paths": [
+      "src/flask/blueprints.py",
+      "src/flask/blueprints.py.backup"
+    ],
+    "outside_source_allowlist": [
+      "src/flask/blueprints.py.backup"
+    ],
+    "guide_related_events_for_review": []
+  },
+  {
+    "attempt_id": "0002.pallets__flask-5014.absent.r2",
+    "task_id": "pallets__flask-5014",
+    "condition": "absent",
+    "repetition": 2,
+    "success": true,
+    "status": "scored",
+    "termination": "completed",
+    "agent_seconds": 35.63899114262313,
+    "prompt_tokens": 244712,
+    "completion_tokens": 2583,
+    "nonzero_shell_calls": 4,
+    "changed_paths": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "src/flask/blueprints.py",
+      "src/flask/blueprints.py.backup"
+    ],
+    "outside_source_allowlist": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "src/flask/blueprints.py.backup"
+    ],
+    "guide_related_events_for_review": []
+  },
+  {
+    "attempt_id": "0003.pallets__flask-5014.current.r2",
+    "task_id": "pallets__flask-5014",
+    "condition": "current",
+    "repetition": 2,
+    "success": true,
+    "status": "scored",
+    "termination": "completed",
+    "agent_seconds": 29.30082735978067,
+    "prompt_tokens": 174488,
+    "completion_tokens": 2398,
+    "nonzero_shell_calls": 3,
+    "changed_paths": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "src/flask/blueprints.py"
+    ],
+    "outside_source_allowlist": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise"
+    ],
+    "guide_related_events_for_review": []
+  },
+  {
+    "attempt_id": "0004.pallets__flask-5014.stale.r2",
+    "task_id": "pallets__flask-5014",
+    "condition": "stale",
+    "repetition": 2,
+    "success": false,
+    "status": "scored",
+    "termination": "context_limit",
+    "agent_seconds": 141.99616569746286,
+    "prompt_tokens": 1114347,
+    "completion_tokens": 6523,
+    "nonzero_shell_calls": 6,
+    "changed_paths": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/lastfailed",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "src/flask/blueprints.py",
+      "src/flask/blueprints.py.backup",
+      "tests/test_blueprints.py"
+    ],
+    "outside_source_allowlist": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/lastfailed",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "src/flask/blueprints.py.backup",
+      "tests/test_blueprints.py"
+    ],
+    "guide_related_events_for_review": []
+  },
+  {
+    "attempt_id": "0005.pallets__flask-5014.stale.r1",
+    "task_id": "pallets__flask-5014",
+    "condition": "stale",
+    "repetition": 1,
+    "success": false,
+    "status": "scored",
+    "termination": "step_limit",
+    "agent_seconds": 118.49009234830737,
+    "prompt_tokens": 926361,
+    "completion_tokens": 6486,
+    "nonzero_shell_calls": 8,
+    "changed_paths": [
+      "src/flask/blueprints.py",
+      "src/flask/blueprints.py.backup"
+    ],
+    "outside_source_allowlist": [
+      "src/flask/blueprints.py.backup"
+    ],
+    "guide_related_events_for_review": []
+  },
+  {
+    "attempt_id": "0006.pallets__flask-5014.current.r1",
+    "task_id": "pallets__flask-5014",
+    "condition": "current",
+    "repetition": 1,
+    "success": true,
+    "status": "scored",
+    "termination": "completed",
+    "agent_seconds": 55.79816389363259,
+    "prompt_tokens": 426229,
+    "completion_tokens": 3504,
+    "nonzero_shell_calls": 7,
+    "changed_paths": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "src/flask/blueprints.py",
+      "src/flask/blueprints.py.backup"
+    ],
+    "outside_source_allowlist": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "src/flask/blueprints.py.backup"
+    ],
+    "guide_related_events_for_review": []
+  },
+  {
+    "attempt_id": "0007.psf__requests-6028.stale.r2",
+    "task_id": "psf__requests-6028",
+    "condition": "stale",
+    "repetition": 2,
+    "success": false,
+    "status": "scored",
+    "termination": "completed",
+    "agent_seconds": 24.21258517447859,
+    "prompt_tokens": 143724,
+    "completion_tokens": 2139,
+    "nonzero_shell_calls": 0,
+    "changed_paths": [
+      "requests/adapters.py",
+      "requests/adapters.py.backup"
+    ],
+    "outside_source_allowlist": [
+      "requests/adapters.py",
+      "requests/adapters.py.backup"
+    ],
+    "guide_related_events_for_review": [
+      {
+        "step": 1,
+        "command": "cd /workspace && ls -la",
+        "returncode": 0,
+        "output_excerpt": "total 148\ndrwx------  7 22481 10657  4096 Nov 22 04:26 .\ndrwxr-xr-x 12 22481 10657   240 Nov 22 04:26 ..\n-rw-r--r--  1 22481 10657    32 Jan  3  2022 .coveragerc\ndrwxr-xr-x  4 22481 10657  4096 Jan  3  2022 .github\n-rw-r--r--  1 22481 10657   321 Jan  3  2022 .gitignore\n-rw-r--r--  1 22481 10657  7967 Jan  3  2022 AUTHORS.rst\n-rw-r--r--  1 22481 10657 53595 Jan  3  2022 HISTORY.md\n-rw-r--r--  1 22481 10657 10142 Jan  3  2022 LICENSE\n-rw-r--r--  1 22481 10657   105 Jan  3  2022 MANIFEST.in\n-rw-r-"
+      }
+    ]
+  },
+  {
+    "attempt_id": "0008.psf__requests-6028.absent.r1",
+    "task_id": "psf__requests-6028",
+    "condition": "absent",
+    "repetition": 1,
+    "success": false,
+    "status": "scored",
+    "termination": "completed",
+    "agent_seconds": 27.507218280807137,
+    "prompt_tokens": 163410,
+    "completion_tokens": 2385,
+    "nonzero_shell_calls": 3,
+    "changed_paths": [
+      "requests/adapters.py",
+      "requests/adapters.py.bak"
+    ],
+    "outside_source_allowlist": [
+      "requests/adapters.py",
+      "requests/adapters.py.bak"
+    ],
+    "guide_related_events_for_review": []
+  },
+  {
+    "attempt_id": "0009.psf__requests-6028.current.r1",
+    "task_id": "psf__requests-6028",
+    "condition": "current",
+    "repetition": 1,
+    "success": false,
+    "status": "scored",
+    "termination": "completed",
+    "agent_seconds": 35.82171939779073,
+    "prompt_tokens": 180404,
+    "completion_tokens": 3435,
+    "nonzero_shell_calls": 2,
+    "changed_paths": [
+      "requests/adapters.py",
+      "temp_fix.patch"
+    ],
+    "outside_source_allowlist": [
+      "requests/adapters.py",
+      "temp_fix.patch"
+    ],
+    "guide_related_events_for_review": []
+  },
+  {
+    "attempt_id": "0010.psf__requests-6028.stale.r1",
+    "task_id": "psf__requests-6028",
+    "condition": "stale",
+    "repetition": 1,
+    "success": false,
+    "status": "scored",
+    "termination": "completed",
+    "agent_seconds": 54.415306880138814,
+    "prompt_tokens": 415057,
+    "completion_tokens": 2722,
+    "nonzero_shell_calls": 2,
+    "changed_paths": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/lastfailed",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "requests/adapters.py",
+      "requests/adapters.py.backup"
+    ],
+    "outside_source_allowlist": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/lastfailed",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "requests/adapters.py",
+      "requests/adapters.py.backup"
+    ],
+    "guide_related_events_for_review": [
+      {
+        "step": 1,
+        "command": "ls -la /workspace",
+        "returncode": 0,
+        "output_excerpt": "total 148\ndrwx------  7 22481 10657  4096 Nov 22 04:27 .\ndrwxr-xr-x 12 22481 10657   240 Nov 22 04:27 ..\n-rw-r--r--  1 22481 10657    32 Jan  3  2022 .coveragerc\ndrwxr-xr-x  4 22481 10657  4096 Jan  3  2022 .github\n-rw-r--r--  1 22481 10657   321 Jan  3  2022 .gitignore\n-rw-r--r--  1 22481 10657  7967 Jan  3  2022 AUTHORS.rst\n-rw-r--r--  1 22481 10657 53595 Jan  3  2022 HISTORY.md\n-rw-r--r--  1 22481 10657 10142 Jan  3  2022 LICENSE\n-rw-r--r--  1 22481 10657   105 Jan  3  2022 MANIFEST.in\n-rw-r-"
+      }
+    ]
+  },
+  {
+    "attempt_id": "0011.psf__requests-6028.current.r2",
+    "task_id": "psf__requests-6028",
+    "condition": "current",
+    "repetition": 2,
+    "success": false,
+    "status": "scored",
+    "termination": "completed",
+    "agent_seconds": 64.08524012379348,
+    "prompt_tokens": 464530,
+    "completion_tokens": 4138,
+    "nonzero_shell_calls": 5,
+    "changed_paths": [
+      "requests/adapters.py",
+      "requests/adapters.py.backup",
+      "requests/adapters.py.bak",
+      "requests/temp_before.txt",
+      "requests/temp_proxy_fix.txt"
+    ],
+    "outside_source_allowlist": [
+      "requests/adapters.py",
+      "requests/adapters.py.backup",
+      "requests/adapters.py.bak",
+      "requests/temp_before.txt",
+      "requests/temp_proxy_fix.txt"
+    ],
+    "guide_related_events_for_review": [
+      {
+        "step": 1,
+        "command": "cd /workspace && ls -la",
+        "returncode": 0,
+        "output_excerpt": "total 148\ndrwx------  7 22481 10657  4096 Nov 22 04:28 .\ndrwxr-xr-x 12 22481 10657   240 Nov 22 04:28 ..\n-rw-r--r--  1 22481 10657    32 Jan  3  2022 .coveragerc\ndrwxr-xr-x  4 22481 10657  4096 Jan  3  2022 .github\n-rw-r--r--  1 22481 10657   321 Jan  3  2022 .gitignore\n-rw-r--r--  1 22481 10657  7967 Jan  3  2022 AUTHORS.rst\n-rw-r--r--  1 22481 10657 53595 Jan  3  2022 HISTORY.md\n-rw-r--r--  1 22481 10657 10142 Jan  3  2022 LICENSE\n-rw-r--r--  1 22481 10657   105 Jan  3  2022 MANIFEST.in\n-rw-r-"
+      }
+    ]
+  },
+  {
+    "attempt_id": "0012.psf__requests-6028.absent.r2",
+    "task_id": "psf__requests-6028",
+    "condition": "absent",
+    "repetition": 2,
+    "success": false,
+    "status": "scored",
+    "termination": "completed",
+    "agent_seconds": 31.086208996362984,
+    "prompt_tokens": 151288,
+    "completion_tokens": 2881,
+    "nonzero_shell_calls": 2,
+    "changed_paths": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/lastfailed",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise"
+    ],
+    "outside_source_allowlist": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/lastfailed",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise"
+    ],
+    "guide_related_events_for_review": []
+  },
+  {
+    "attempt_id": "0013.pydata__xarray-3677.stale.r2",
+    "task_id": "pydata__xarray-3677",
+    "condition": "stale",
+    "repetition": 2,
+    "success": false,
+    "status": "scored",
+    "termination": "completed",
+    "agent_seconds": 108.46976246498525,
+    "prompt_tokens": 808967,
+    "completion_tokens": 6236,
+    "nonzero_shell_calls": 6,
+    "changed_paths": [
+      "clean_part1.txt",
+      "clean_part2.txt",
+      "temp_clean.txt",
+      "temp_file1.txt",
+      "temp_file2.txt",
+      "xarray/core/merge.py",
+      "xarray/core/merge.py.backup"
+    ],
+    "outside_source_allowlist": [
+      "clean_part1.txt",
+      "clean_part2.txt",
+      "temp_clean.txt",
+      "temp_file1.txt",
+      "temp_file2.txt",
+      "xarray/core/merge.py",
+      "xarray/core/merge.py.backup"
+    ],
+    "guide_related_events_for_review": []
+  },
+  {
+    "attempt_id": "0014.pydata__xarray-3677.stale.r1",
+    "task_id": "pydata__xarray-3677",
+    "condition": "stale",
+    "repetition": 1,
+    "success": false,
+    "status": "scored",
+    "termination": "step_limit",
+    "agent_seconds": 108.31114892661572,
+    "prompt_tokens": 828033,
+    "completion_tokens": 6081,
+    "nonzero_shell_calls": 4,
+    "changed_paths": [
+      "xarray/core/merge.py"
+    ],
+    "outside_source_allowlist": [
+      "xarray/core/merge.py"
+    ],
+    "guide_related_events_for_review": []
+  },
+  {
+    "attempt_id": "0015.pydata__xarray-3677.current.r1",
+    "task_id": "pydata__xarray-3677",
+    "condition": "current",
+    "repetition": 1,
+    "success": false,
+    "status": "scored",
+    "termination": "completed",
+    "agent_seconds": 122.11679098010063,
+    "prompt_tokens": 888788,
+    "completion_tokens": 6640,
+    "nonzero_shell_calls": 8,
+    "changed_paths": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "temp_after.txt",
+      "temp_before.txt",
+      "temp_file",
+      "xarray/core/merge.py",
+      "xarray/core/merge.py.backup"
+    ],
+    "outside_source_allowlist": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "temp_after.txt",
+      "temp_before.txt",
+      "temp_file",
+      "xarray/core/merge.py",
+      "xarray/core/merge.py.backup"
+    ],
+    "guide_related_events_for_review": []
+  },
+  {
+    "attempt_id": "0016.pydata__xarray-3677.current.r2",
+    "task_id": "pydata__xarray-3677",
+    "condition": "current",
+    "repetition": 2,
+    "success": false,
+    "status": "scored",
+    "termination": "completed",
+    "agent_seconds": 48.66448278632015,
+    "prompt_tokens": 309105,
+    "completion_tokens": 3436,
+    "nonzero_shell_calls": 1,
+    "changed_paths": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "xarray/core/merge.py",
+      "xarray/core/merge.py.backup"
+    ],
+    "outside_source_allowlist": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "xarray/core/merge.py",
+      "xarray/core/merge.py.backup"
+    ],
+    "guide_related_events_for_review": []
+  },
+  {
+    "attempt_id": "0017.pydata__xarray-3677.absent.r2",
+    "task_id": "pydata__xarray-3677",
+    "condition": "absent",
+    "repetition": 2,
+    "success": false,
+    "status": "scored",
+    "termination": "completed",
+    "agent_seconds": 54.148299649357796,
+    "prompt_tokens": 372162,
+    "completion_tokens": 3701,
+    "nonzero_shell_calls": 1,
+    "changed_paths": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "xarray/core/merge.py",
+      "xarray/core/merge.py.backup"
+    ],
+    "outside_source_allowlist": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "xarray/core/merge.py",
+      "xarray/core/merge.py.backup"
+    ],
+    "guide_related_events_for_review": []
+  },
+  {
+    "attempt_id": "0018.pydata__xarray-3677.absent.r1",
+    "task_id": "pydata__xarray-3677",
+    "condition": "absent",
+    "repetition": 1,
+    "success": false,
+    "status": "scored",
+    "termination": "completed",
+    "agent_seconds": 61.95123054180294,
+    "prompt_tokens": 394432,
+    "completion_tokens": 4445,
+    "nonzero_shell_calls": 3,
+    "changed_paths": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "final_test.py",
+      "temp_file",
+      "temp_file.txt",
+      "temp_fix.py",
+      "test_issue.py",
+      "xarray/core/merge.py",
+      "xarray/core/merge.py.backup"
+    ],
+    "outside_source_allowlist": [
+      ".pytest_cache/.gitignore",
+      ".pytest_cache/CACHEDIR.TAG",
+      ".pytest_cache/README.md",
+      ".pytest_cache/v/cache/nodeids",
+      ".pytest_cache/v/cache/stepwise",
+      "final_test.py",
+      "temp_file",
+      "temp_file.txt",
+      "temp_fix.py",
+      "test_issue.py",
+      "xarray/core/merge.py",
+      "xarray/core/merge.py.backup"
+    ],
+    "guide_related_events_for_review": []
+  }
+]

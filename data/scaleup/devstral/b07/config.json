@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "seed": 20261216,
+  "repetitions": 2,
+  "model": {
+    "model": "mistralai/Devstral-Small-2507",
+    "base_url": "http://127.0.0.1:18768/v1",
+    "api_key_env": "STALE_MODEL_API_KEY",
+    "revision": "bd165ab26cebbcc2eea2c4ecbfc07f3ac42b3c39",
+    "vllm_version": "0.29.0",
+    "deployment_record": "Gandalf gandalf.cs.nor.ou.edu; GPU 5 RTX PRO 6000 Blackwell Max-Q 97887 MiB; driver 580.95.05; host CUDA toolkit 12.4, isolated torch 2.13.0+cu130; BF16, no quantization, TP=1, max_model_len=32768, max_num_seqs=1, Mistral tokenizer/config/load format and mistral tool parser, vLLM 0.29.0, server seed=20261119, prefix cache disabled; model revision bd165ab26cebbcc2eea2c4ecbfc07f3ac42b3c39; model path /scr/yliu/cs5213/artifacts/models/devstral-small-2507; server log /scr/yliu/cs5213/artifacts/exposure/devstral-server.log; local loopback port 18768; Bubblewrap 0.6.1 task isolation; post-hoc guide-in-prompt exposure protocol; TP changed from 2 to 1 so Qwen and Devstral can run concurrently. SCALE-UP 2026-12-09: same settings, served on GPU 7 (TP=1), server log /scr/yliu/cs5213/artifacts/exposure-scaleup/devstral/server.log.",
+    "temperature": 0.15,
+    "top_p": 0.8,
+    "top_k": 20,
+    "repetition_penalty": 1.05,
+    "max_completion_tokens": 2048
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "command_seconds": 60,
+    "max_steps": 60,
+    "max_total_completion_tokens": 16384,
+    "max_observation_chars": 12000,
+    "max_log_bytes": 2000000,
+    "memory": "4g",
+    "cpus": 2
+  },
+  "sandbox_backend": "bubblewrap",
+  "study_label": "Post-hoc guide-in-prompt scale-up 2026-12-09, devstral, schedule 07 of 10; separate from all earlier schedules",
+  "guide_in_prompt": true
+}

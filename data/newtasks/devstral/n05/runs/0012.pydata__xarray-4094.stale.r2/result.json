@@ -1,0 +1,35 @@
+{
+  "task_id": "pydata__xarray-4094",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 589445729,
+  "attempt_id": "0012.pydata__xarray-4094.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T09:15:52.936031+00:00",
+  "protocol_sha256": "0dc50bbc1115163b7379511a9562af021a422687483f8cb484cf81d7c3285587",
+  "success": false,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 366.32991660386324,
+  "shell_calls": 20,
+  "nonzero_shell_calls": 3,
+  "tool_protocol_errors": 0,
+  "final_message": "The changes look good. We've successfully fixed the issue with `to_unstacked_dataset` for single-dimension variables. Here's a summary of what we did:\n\n1. We identified the issue in the `to_unstacked_dataset` method where it was not properly handling the coordinates when unstacking a DataArray that was created from single-dimension variables.\n\n2. We modified the method to:\n   - Select the variable and drop the stacked dimension\n   - Remove any coordinates that are part of the MultiIndex but not part of the original variable\n   - Add the cleaned variable to the data dictionary\n\n3. We tested our fix with the original test case (single-dimension variables) and confirmed that it works correctly.\n\nThe fix allows users to stack and unstack datasets with single-dimension variables without encountering the \"conflicting values for variable\" error, which was the original issue reported.",
+  "prompt_tokens": 182071,
+  "completion_tokens": 4749,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "fix_to_unstacked_dataset.py",
+    "xarray/core/dataarray.py",
+    "xarray/core/dataarray.py.bak"
+  ],
+  "outside_source_allowlist": [
+    "fix_to_unstacked_dataset.py",
+    "xarray/core/dataarray.py.bak"
+  ],
+  "finished_at": "2026-12-10T09:22:01.291218+00:00",
+  "total_seconds": 368.35520310979337,
+  "trace_sha256": "b26242da72e94b295c8f241d235c28620c9c840896400d7ff948d866ce527cd1"
+}

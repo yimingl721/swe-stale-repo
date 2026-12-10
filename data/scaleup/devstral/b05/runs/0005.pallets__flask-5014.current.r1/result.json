@@ -1,0 +1,43 @@
+{
+  "task_id": "pallets__flask-5014",
+  "condition": "current",
+  "repetition": 1,
+  "seed": 174806287,
+  "attempt_id": "0005.pallets__flask-5014.current.r1",
+  "repo": "pallets/flask",
+  "phase": "pilot",
+  "started_at": "2026-12-10T02:22:47.311158+00:00",
+  "protocol_sha256": "914fa9384bfc86d56ff90f82cea1b61061d7207fd94405f09e463246de60f8b4",
+  "success": false,
+  "status": "scored",
+  "termination": "protocol_error",
+  "agent_seconds": 125.60917733982205,
+  "shell_calls": 12,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 1,
+  "final_message": "",
+  "prompt_tokens": 133519,
+  "completion_tokens": 2721,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "src/flask/blueprints.py",
+    "tests/test_empty_blueprint_name.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "tests/test_empty_blueprint_name.py"
+  ],
+  "finished_at": "2026-12-10T02:24:53.916465+00:00",
+  "total_seconds": 126.60531404521316,
+  "trace_sha256": "82cc8f0ab512dc63be411a3666141cc19b21e6f6c198456733d95cf6cc5e3db6"
+}

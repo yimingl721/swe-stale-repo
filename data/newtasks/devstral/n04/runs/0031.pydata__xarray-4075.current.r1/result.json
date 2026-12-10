@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "current",
+  "repetition": 1,
+  "seed": 173412912,
+  "attempt_id": "0031.pydata__xarray-4075.current.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T09:42:43.635250+00:00",
+  "protocol_sha256": "c9f8054d39e91bd89790f6d06508cbe2d6253a1ba14ee5965bf506a74bb474a7",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 101.26898119505495,
+  "shell_calls": 7,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "Great! The fix works correctly. Here's a summary of what we did:\n\n1. We identified the issue in the `_sum_of_weights` method where boolean weights were not being properly converted to numeric values before the dot product operation.\n\n2. We modified the `_sum_of_weights` method to explicitly convert boolean weights to float using `self.weights.astype(float)` before performing the dot product.\n\n3. We created a new test file `test_weighted_bool.py` to specifically test boolean weights with various scenarios:\n   - Mixed weights (some True, some False)\n   - All False weights (should return NaN)\n   - Mixed weights with equal True values (should return the correct mean)\n\n4. All tests pass, confirming that our fix resolves the issue with boolean weights in weighted mean calculations.\n\nThe fix ensures that boolean weights are properly handled by converting them to float values before the dot product operation, which prevents the incorrect boolean arithmetic that was causing the wrong results.",
+  "prompt_tokens": 51530,
+  "completion_tokens": 834,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py",
+    "xarray/tests/test_weighted_bool.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/tests/test_weighted_bool.py"
+  ],
+  "finished_at": "2026-12-10T09:44:26.336396+00:00",
+  "total_seconds": 102.70115256495774,
+  "trace_sha256": "0e95b564d405ae2669bf3d4cfa410b9c4bc2e59ddf5db0be3ea12c11402730a0"
+}

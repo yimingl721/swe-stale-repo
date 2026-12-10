@@ -1,0 +1,33 @@
+{
+  "acceptance": {
+    "command": "python -m pytest -q -p no:cacheprovider xarray/tests/test_dataarray.py::TestDataArray::test_loc_dim_name_collision_with_sel_params --junitxml=/tmp/stale-60bc5ae6d3074d46a7d24539e02a06dc.xml",
+    "returncode": 1,
+    "timed_out": false,
+    "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________ TestDataArray.test_loc_dim_name_collision_with_sel_params ___________\n\nself = <xarray.tests.test_dataarray.TestDataArray object at 0x7fcbd6c95ed0>\n\n    def test_loc_dim_name_collision_with_sel_params(self):\n        da = xr.DataArray(\n            [[0, 0], [1, 1]],\n            dims=[\"dim1\", \"method\"],\n            coords={\"dim1\": [\"x\", \"y\"], \"method\": [\"a\", \"b\"]},\n        )\n>       np.testing.assert_array_equal(\n            da.loc[dict(dim1=[\"x\", \"y\"], method=[\"a\"])], [[0], [1]]\n        )\nE       AssertionError: \nE       Arrays are not equal\nE       \nE       (shapes (2, 2), (2, 1) mismatch)\nE        x: array([[0, 0],\nE              [1, 1]])\nE        y: array([[0],\nE              [1]])\n\n/workspace/xarray/tests/test_dataarray.py:1179: AssertionError\n=============================== warnings summary ===============================\nxarray/__init__.py:1\n  /workspace/xarray/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.\n    import pkg_resources\n\nxarray/core/dask_array_compat.py:61\nxarray/core/dask_array_compat.py:61\n  /workspace/xarray/core/dask_array_compat.py:61: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) > LooseVersion(\"2.9.0\"):\n\nxarray/core/pdcompat.py:45\n  /workspace/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(pd.__version__) < \"0.25.0\":\n\n../scr/yliu/cs5213/envs/xarray-exploratory/lib/python3.10/site-packages/setuptools/_distutils/version.py:336\n../scr/yliu/cs5213/envs/xarray-exploratory/lib/python3.10/site-packages/setuptools/_distutils/version.py:336\n  /scr/yliu/cs5213/envs/xarray-exploratory/lib/python3.10/site-packages/setuptools/_distutils/version.py:336: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    other = LooseVersion(other)\n\nxarray/tests/__init__.py:59\n  /workspace/xarray/tests/__init__.py:59: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    return version.LooseVersion(vstring)\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n----- generated xml file: /tmp/stale-60bc5ae6d3074d46a7d24539e02a06dc.xml ------\n=========================== short test summary info ============================\nFAILED xarray/tests/test_dataarray.py::TestDataArray::test_loc_dim_name_collision_with_sel_params\n1 failed, 7 warnings in 1.11s\n",
+    "output_limit_reached": false,
+    "seconds": 1.3288180334493518,
+    "counts": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "passed": false
+  },
+  "regression": {
+    "command": "python -m pytest -q -p no:cacheprovider xarray/tests/test_dataarray.py::TestDataArray::test_repr xarray/tests/test_dataarray.py::TestDataArray::test_repr_multiindex xarray/tests/test_dataarray.py::TestDataArray::test_repr_multiindex_long xarray/tests/test_dataarray.py::TestDataArray::test_properties xarray/tests/test_dataarray.py::TestDataArray::test_data_property --junitxml=/tmp/stale-a1fb3c83dd3e41d693934ad23372ff27.xml",
+    "returncode": 0,
+    "timed_out": false,
+    "output": ".....                                                                    [100%]\n=============================== warnings summary ===============================\nxarray/__init__.py:1\n  /workspace/xarray/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.\n    import pkg_resources\n\nxarray/core/dask_array_compat.py:61\nxarray/core/dask_array_compat.py:61\n  /workspace/xarray/core/dask_array_compat.py:61: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) > LooseVersion(\"2.9.0\"):\n\nxarray/core/pdcompat.py:45\n  /workspace/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(pd.__version__) < \"0.25.0\":\n\n../scr/yliu/cs5213/envs/xarray-exploratory/lib/python3.10/site-packages/setuptools/_distutils/version.py:336\n../scr/yliu/cs5213/envs/xarray-exploratory/lib/python3.10/site-packages/setuptools/_distutils/version.py:336\n  /scr/yliu/cs5213/envs/xarray-exploratory/lib/python3.10/site-packages/setuptools/_distutils/version.py:336: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    other = LooseVersion(other)\n\nxarray/tests/__init__.py:59\n  /workspace/xarray/tests/__init__.py:59: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    return version.LooseVersion(vstring)\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n----- generated xml file: /tmp/stale-a1fb3c83dd3e41d693934ad23372ff27.xml ------\n5 passed, 7 warnings in 1.01s\n",
+    "output_limit_reached": false,
+    "seconds": 1.1947840368375182,
+    "counts": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "passed": true
+  },
+  "passed": false
+}

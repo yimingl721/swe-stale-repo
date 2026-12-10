@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 64208793,
+  "attempt_id": "0024.pydata__xarray-4075.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:02:47.725454+00:00",
+  "protocol_sha256": "e6fec310df537da97b09df816cff3c8c9b01e0e85325cb7adc8c25caad313ece",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 45.50171413458884,
+  "shell_calls": 22,
+  "nonzero_shell_calls": 3,
+  "tool_protocol_errors": 0,
+  "final_message": "I have successfully fixed the bug in xarray's weighted mean calculation when boolean weights are used. \n\n**Problem**: When passing boolean arrays as weights to `weighted.mean()`, the calculation was incorrect because the internal dot product of two boolean arrays returned a boolean value (`True`) instead of an integer count (`2`), causing wrong normalization.\n\n**Solution**: Modified the `_sum_of_weights` method in `xarray/core/weighted.py` at line 145 to convert boolean weights to integers before computing the dot product:\n- Changed `self.weights` to `self.weights.astype(int)` in the dot product computation\n\n**Verification**: \n- The exact bug case now returns the correct result: `array(1.)` instead of `array(2.)`\n- The fix handles various weight types appropriately (boolean, integer, float)\n- Basic weighted operations continue to work correctly\n\nThe fix is minimal, targeted, and preserves all existing functionality while resolving the specific issue with boolean weights.",
+  "prompt_tokens": 196880,
+  "completion_tokens": 3476,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/lastfailed",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/lastfailed",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T04:03:34.967975+00:00",
+  "total_seconds": 47.242528514936566,
+  "trace_sha256": "24fc6e574f49b9a95d8b6a68409a1ae46d555a4ba1d85d06b7f894fbb57db7de"
+}

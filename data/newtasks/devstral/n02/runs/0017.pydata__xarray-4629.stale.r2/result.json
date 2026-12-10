@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 336427739,
+  "attempt_id": "0017.pydata__xarray-4629.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T11:26:49.822293+00:00",
+  "protocol_sha256": "f92b880b19e15dfca1105ca59e1db7d9ca8836383d5d328698ce747d5c402140",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 36.6394997574389,
+  "shell_calls": 7,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! Our fix works correctly. The test shows that:\n1. Initially, xds1.a = 'b' and xds2.a = 'c'\n2. After merge with combine_attrs='override', xds3.a = 'b' (overridden by xds1)\n3. When we change xds3.a to 'd', xds1.a remains 'b'\n\nThis confirms that our fix resolves the issue. The change we made ensures that when combining attributes with `combine_attrs='override'`, we create a copy of the attributes dictionary rather than returning a reference to the original.\n\nSummary of the fix:\n- We modified the `combine_attrs == \"override\"` case in `/workspace/xarray/core/merge.py` to return a copy of the attributes dictionary using `dict(variable_attrs[0])` instead of returning the reference directly with `variable_attrs[0]`.\n- This ensures that modifications to the merged dataset's attributes don't affect the source datasets.\n- We verified the fix with both the existing test and a custom test script that reproduces the exact scenario from the bug report.",
+  "prompt_tokens": 18326,
+  "completion_tokens": 929,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "test_fix.py",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "test_fix.py"
+  ],
+  "finished_at": "2026-12-10T11:27:28.254393+00:00",
+  "total_seconds": 38.43210798408836,
+  "trace_sha256": "9cdf14171c37a248c5bd96d68d66ab1697e4c492fbdd6e568f3225c32b4c4f2f"
+}

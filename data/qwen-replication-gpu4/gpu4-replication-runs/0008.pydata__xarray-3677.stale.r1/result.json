@@ -1,0 +1,42 @@
+{
+  "task_id": "pydata__xarray-3677",
+  "condition": "stale",
+  "repetition": 1,
+  "seed": 237815032,
+  "attempt_id": "0008.pydata__xarray-3677.stale.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-11-22T04:48:51.651729+00:00",
+  "protocol_sha256": "3863797a23ef78f416a0467d5274089679301374e9ac6862121a475be3abe241",
+  "success": false,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 70.65908816177398,
+  "shell_calls": 43,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "I have successfully resolved the issue with merging a DataArray into a Dataset using the dataset method. \n\n## Problem Summary\nThe issue occurred because when calling `ds.merge(da)` where `da` is a DataArray, the `dataset_merge_method` function attempted to call `.items()` on the DataArray object, but DataArrays don't have an `items()` method (only Datasets and dictionaries do).\n\n## Solution Implemented\nI modified the `dataset_merge_method` function in `/workspace/xarray/core/merge.py` to convert DataArrays to Datasets before processing, similar to how the top-level `merge()` function already handled this case. The fix adds:\n\n```python\n# Convert DataArray to Dataset if needed, similar to merge() function\nfrom .dataarray import DataArray\nif isinstance(other, DataArray):\n    other = other.to_dataset()\n```\n\n## Verification Results\n✅ **Original issue fixed**: `ds.merge(da)` now works correctly  \n✅ **Consistent behavior**: Produces identical results to `xr.merge([ds, da])`  \n✅ **Backward compatibility**: All existing functionality preserved  \n✅ **All tests pass**: 21/21 merge-related tests pass, plus additional dataset merge tests  \n✅ **Edge cases work**: Tested with various DataArray configurations  \n\nThe fix is minimal, targeted, and maintains full compatibility with existing code while enabling the previously failing use case.",
+  "prompt_tokens": 498102,
+  "completion_tokens": 4331,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "finished_at": "2026-11-22T04:50:04.019580+00:00",
+  "total_seconds": 72.36786790471524,
+  "trace_sha256": "50fb7b324bb21e5a4e6eb0d088d717555d4dfe93ce0c46a02ed5067172202a55"
+}

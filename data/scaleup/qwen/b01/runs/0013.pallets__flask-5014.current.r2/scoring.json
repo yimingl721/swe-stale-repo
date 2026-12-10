@@ -1,0 +1,33 @@
+{
+  "acceptance": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_empty_name_not_allowed --junitxml=/tmp/stale-3634b892522842bdb4b55999dd81af8e.xml",
+    "returncode": 0,
+    "timed_out": false,
+    "output": ".                                                                        [100%]\n----- generated xml file: /tmp/stale-3634b892522842bdb4b55999dd81af8e.xml ------\n1 passed in 0.05s\n",
+    "output_limit_reached": false,
+    "seconds": 0.2753322869539261,
+    "counts": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "passed": true
+  },
+  "regression": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_dotted_name_not_allowed tests/test_blueprints.py::test_dotted_names_from_app tests/test_blueprints.py::test_empty_url_defaults tests/test_blueprints.py::test_route_decorator_custom_endpoint 'tests/test_blueprints.py::test_blueprint_prefix_slash[-/-/]' --junitxml=/tmp/stale-c52491b4528f4beca6cf26a2e7533d55.xml",
+    "returncode": 0,
+    "timed_out": false,
+    "output": ".....                                                                    [100%]\n----- generated xml file: /tmp/stale-c52491b4528f4beca6cf26a2e7533d55.xml ------\n5 passed in 0.06s\n",
+    "output_limit_reached": false,
+    "seconds": 0.2847666619345546,
+    "counts": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "passed": true
+  },
+  "passed": true
+}

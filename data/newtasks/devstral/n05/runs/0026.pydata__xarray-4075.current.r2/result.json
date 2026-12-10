@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "current",
+  "repetition": 2,
+  "seed": 501184381,
+  "attempt_id": "0026.pydata__xarray-4075.current.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T10:13:12.801152+00:00",
+  "protocol_sha256": "0dc50bbc1115163b7379511a9562af021a422687483f8cb484cf81d7c3285587",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 58.585663423873484,
+  "shell_calls": 6,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! The test passes. Let's summarize what we did:\n\n1. We identified the issue in the `_sum_of_weights` method where boolean weights were causing incorrect results due to type preservation in the dot product operation.\n2. We modified the method to explicitly convert boolean weights to float before performing the dot product, ensuring numeric results.\n3. We verified the fix works by testing both the reported issue and running the existing test suite.\n\nThe fix ensures that boolean weights are properly handled in weighted mean calculations while maintaining backward compatibility with existing code. The change is minimal and focused on the specific issue.",
+  "prompt_tokens": 41023,
+  "completion_tokens": 594,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T10:14:12.837447+00:00",
+  "total_seconds": 60.03630143683404,
+  "trace_sha256": "c2dea4b7ffe61e9047006d775dd41a5bb99a1d1ebf8c5b1df479f8fe9a2a9b7c"
+}

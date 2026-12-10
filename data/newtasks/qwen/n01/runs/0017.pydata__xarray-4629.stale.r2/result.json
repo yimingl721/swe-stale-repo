@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 923099866,
+  "attempt_id": "0017.pydata__xarray-4629.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T03:03:29.032727+00:00",
+  "protocol_sha256": "9e9c72652ec507708372fe7f6982f73bdb6b4b569bcf6dad172a0f68342f41ea",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 20.691085974685848,
+  "shell_calls": 12,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully fixed the bug in the `merge` function where `combine_attrs='override'` was incorrectly referencing attributes from the first object instead of copying them.\n\n### Problem Analysis\nThe issue was in `/workspace/xarray/core/merge.py` in the `merge_attrs` function at line 503. When `combine_attrs == \"override\"`, the code was returning `variable_attrs[0]` directly, which created a reference to the original dictionary rather than a copy. This meant that modifications to the merged object's attributes would affect the original source objects.\n\n### Solution\nI changed line 503 from:\n```python\nreturn variable_attrs[0]\n```\nto:\n```python\nreturn dict(variable_attrs[0])\n```\n\nThis ensures that a copy of the attributes dictionary is returned, making it independent from the source objects.\n\n### Verification\n1. **Reproduced the bug**: Confirmed that the original code exhibited the problematic behavior where changing merged attributes affected source objects\n2. **Applied the fix**: Made the minimal change to return a dictionary copy instead of a reference\n3. **Verified the fix**: Confirmed that after the fix, modifying merged attributes no longer affects the source objects\n4. **Ran all tests**: All 32 merge-related tests pass, ensuring no regressions were introduced\n5. **Tested edge cases**: Specifically ran all attribute-related tests (10 tests) and they all pass\n\nThe fix is minimal, targeted, and consistent with how other combine_attrs modes (`\"no_conflicts\"` and `\"identical\"`) handle attribute copying, maintaining the expected behavior while fixing the reference issue.",
+  "prompt_tokens": 83338,
+  "completion_tokens": 1781,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T03:03:51.647478+00:00",
+  "total_seconds": 22.614765517413616,
+  "trace_sha256": "a2311ca3b74cf6655d847bdc13c21c32cb3e5b5ac0530b34074de756e3fc41f3"
+}

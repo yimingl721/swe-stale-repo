@@ -1,0 +1,43 @@
+{
+  "task_id": "pallets__flask-5014",
+  "condition": "stale",
+  "repetition": 1,
+  "seed": 590161833,
+  "attempt_id": "0005.pallets__flask-5014.stale.r1",
+  "repo": "pallets/flask",
+  "phase": "pilot",
+  "started_at": "2026-11-22T16:58:07.121068+00:00",
+  "protocol_sha256": "d71b5561a4ecbdb1b0b0ee036be2fee471401594412760ccbea469cea2597844",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 60.23459408991039,
+  "shell_calls": 13,
+  "nonzero_shell_calls": 3,
+  "tool_protocol_errors": 0,
+  "final_message": "I've implemented the required validation for non-empty Blueprint names. The changes include:\n\n1. Adding a check in the Blueprint class's `__init__` method to raise a ValueError if an empty name is provided.\n2. Verifying that the implementation works correctly by running tests.\n\nNow, attempting to create a Blueprint with an empty name will raise a ValueError with the message \"Blueprint name cannot be empty\", which addresses the issue described in the requirements. All existing tests continue to pass, ensuring that the change doesn't break any existing functionality.",
+  "prompt_tokens": 133160,
+  "completion_tokens": 893,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/lastfailed",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "src/flask/blueprints.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/lastfailed",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-11-22T16:59:08.213115+00:00",
+  "total_seconds": 61.09205799177289,
+  "trace_sha256": "53ab68bceac54ab453cf9c68515a672d1d596a9b605b4722c12bdc54cabdec02"
+}

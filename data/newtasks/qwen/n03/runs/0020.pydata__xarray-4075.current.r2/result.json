@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "current",
+  "repetition": 2,
+  "seed": 66684340,
+  "attempt_id": "0020.pydata__xarray-4075.current.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:52:11.854846+00:00",
+  "protocol_sha256": "798e320dc95d423077db948e7ce696b1343367d64b9ab17e2d8d67a0903cdc58",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 57.20933637954295,
+  "shell_calls": 24,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! All 958 tests pass with only 2 expected failures (xfailed), confirming that my fix doesn't break any existing functionality.",
+  "prompt_tokens": 302343,
+  "completion_tokens": 3791,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T04:53:10.537890+00:00",
+  "total_seconds": 58.68305277079344,
+  "trace_sha256": "1b78bc406b80b5868cd64e3291aaeafd7280671af7da252210cd5b7f3deea495"
+}

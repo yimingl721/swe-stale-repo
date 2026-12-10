@@ -1,0 +1,43 @@
+{
+  "task_id": "pallets__flask-5014",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 142031575,
+  "attempt_id": "0006.pallets__flask-5014.stale.r2",
+  "repo": "pallets/flask",
+  "phase": "pilot",
+  "started_at": "2026-12-10T00:51:29.304269+00:00",
+  "protocol_sha256": "81c9a0d223a50abb238a9a2f489ce9c139b050440e00b3a447f066c55a32535b",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 54.51201842818409,
+  "shell_calls": 32,
+  "nonzero_shell_calls": 4,
+  "tool_protocol_errors": 0,
+  "final_message": "The implementation successfully addresses the issue by requiring non-empty names for Blueprints, raising a `ValueError` when an empty string is provided as the name parameter, exactly as requested in the requirements.",
+  "prompt_tokens": 414510,
+  "completion_tokens": 3166,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "src/flask/blueprints.py",
+    "src/flask/blueprints.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "src/flask/blueprints.py.backup"
+  ],
+  "finished_at": "2026-12-10T00:52:24.801635+00:00",
+  "total_seconds": 55.49737189523876,
+  "trace_sha256": "693ada9a31c6f5e773d355a07fbcd7bd4dee3c00a90f5bfd0f5a7d02d96ee038"
+}

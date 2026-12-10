@@ -1,0 +1,42 @@
+{
+  "task_id": "psf__requests-6028",
+  "condition": "stale",
+  "repetition": 1,
+  "seed": 97216319,
+  "attempt_id": "0011.psf__requests-6028.stale.r1",
+  "repo": "psf/requests",
+  "phase": "pilot",
+  "started_at": "2026-12-10T03:33:54.816266+00:00",
+  "protocol_sha256": "7af580c9f705109c3a23bb53cd5351ca8562f011e933d4060bdc9600852391f2",
+  "success": false,
+  "status": "scored",
+  "termination": "protocol_error",
+  "agent_seconds": 196.66117971669883,
+  "shell_calls": 26,
+  "nonzero_shell_calls": 4,
+  "tool_protocol_errors": 1,
+  "final_message": "",
+  "prompt_tokens": 338578,
+  "completion_tokens": 3376,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "requests/auth.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "requests/auth.py.backup"
+  ],
+  "finished_at": "2026-12-10T03:37:12.391117+00:00",
+  "total_seconds": 197.57485638465732,
+  "trace_sha256": "6a27720304cf6ec9511d06511443bfe567d7e14f44c5085a0575a7b905433fe4"
+}

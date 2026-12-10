@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "current",
+  "repetition": 2,
+  "seed": 1067845710,
+  "attempt_id": "0035.pydata__xarray-4075.current.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T10:55:02.581444+00:00",
+  "protocol_sha256": "92889c77956a6357a4e0928ccb61ac434f3d9b65aa665e3d6ee680eb61cff7f0",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 100.48144849017262,
+  "shell_calls": 7,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "Great! The fix works correctly. Here's a summary of what we did:\n\n1. We identified the issue in the `_sum_of_weights` method where boolean weights were not being properly handled in the dot product operation.\n2. We modified the code to explicitly convert boolean weights to float before performing the dot product:\n```python\nsum_of_weights = self._reduce(mask, self.weights.astype(float), dim=dim, skipna=False)\n```\n3. We verified the fix by:\n   - Running the existing test case\n   - Creating and running additional test cases specifically for boolean weights\n\nThe fix ensures that boolean weights are properly handled in the weighted mean calculation, producing the correct results. The change is minimal and maintains backward compatibility while fixing the issue described in the bug report.",
+  "prompt_tokens": 50963,
+  "completion_tokens": 820,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "test_boolean_weights.py",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "test_boolean_weights.py"
+  ],
+  "finished_at": "2026-12-10T10:56:44.480081+00:00",
+  "total_seconds": 101.89864474441856,
+  "trace_sha256": "cea2a5e04996b86e8e16904976e43d617b39bd1232010e9dbe4762d2ba4bfad4"
+}

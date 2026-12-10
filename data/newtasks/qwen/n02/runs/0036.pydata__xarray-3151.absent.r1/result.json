@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-3151",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 820538059,
+  "attempt_id": "0036.pydata__xarray-3151.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:24:31.215700+00:00",
+  "protocol_sha256": "e6fec310df537da97b09df816cff3c8c9b01e0e85325cb7adc8c25caad313ece",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 57.447242349386215,
+  "shell_calls": 32,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully fixed the issue where `xr.combine_by_coords` was raising a ValueError when identical coordinates were non-monotonic.\n\n### Problem Analysis\nThe issue was in `/workspace/xarray/core/combine.py` in the `combine_by_coords` function. When processing datasets with identical coordinate values across datasets (like `yCoord = ['a', 'c', 'b']`), the function was:\n1. Correctly identifying that these coordinates don't vary between datasets and excluding them from concatenation\n2. But then incorrectly validating ALL dimensions in the final result for monotonicity, including those that shouldn't be checked\n\n### Solution\nI modified the validation logic in lines 503-509 of `/workspace/xarray/core/combine.py` to only check monotonicity for dimensions that were actually used in concatenation (`concat_dims`), rather than checking all dimensions in the concatenated result.\n\n**Before:**\n```python\n# Check the overall coordinates are monotonically increasing\nfor dim in concatenated.dims:\n    if dim in concatenated:\n        indexes = concatenated.indexes.get(dim)\n        if not (indexes.is_monotonic_increasing or indexes.is_monotonic_decreasing):\n            raise ValueError(\"Resulting object does not have monotonic global indexes along dimension {}\"\n                           .format(dim))\n```\n\n**After:**\n```python\n# Check the overall coordinates are monotonically increasing\n# Only check dimensions that were actually concatenated along\nfor dim in concat_dims:\n    if dim in concatenated:\n        indexes = concatenated.indexes.get(dim)\n        if not (indexes.is_monotonic_increasing or indexes.is_monotonic_decreasing):\n            raise ValueError(\"Resulting object does not have monotonic global indexes along dimension {}\"\n                           .format(dim))\n```\n\n### Verification\n1. ✅ The exact MCVE from the issue now works correctly\n2. ✅ Existing functionality with monotonic coordinates still works  \n3. ✅ All existing tests in `tests/test_combine.py` continue to pass\n4. ✅ The fix aligns with the documented behavior that \"Non-coordinate dimensions will be ignored, as will any coordinate dimensions which do not vary between each dataset\"\n\nThe fix ensures that only dimensions that are actually concatenated along are validated for monotonicity, which matches the documented behavior and resolves the issue where identical (non-varying) coordinates were incorrectly required to be monotonic.",
+  "prompt_tokens": 304600,
+  "completion_tokens": 4643,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py",
+    "xarray/core/combine.py.bak"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py.bak"
+  ],
+  "finished_at": "2026-12-10T04:25:30.460216+00:00",
+  "total_seconds": 59.244524931535125,
+  "trace_sha256": "d81838ed6df64db062b80855d8bbd1cfdc3fba4c8ba28badcd53fa34a0cef6eb"
+}

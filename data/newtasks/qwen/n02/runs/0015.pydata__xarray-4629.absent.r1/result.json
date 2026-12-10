@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 252785230,
+  "attempt_id": "0015.pydata__xarray-4629.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T03:54:16.442211+00:00",
+  "protocol_sha256": "e6fec310df537da97b09df816cff3c8c9b01e0e85325cb7adc8c25caad313ece",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 37.36495991516858,
+  "shell_calls": 22,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "I have successfully resolved the issue with `merge(combine_attrs='override')` not properly copying attributes. \n\n**Problem**: The merge function was returning a direct reference to the first dataset's attributes dictionary instead of a copy, causing modifications to affect the original source datasets.\n\n**Solution**: Modified line 504 in `/workspace/xarray/core/merge.py` to return a copy of the dictionary:\n- Changed `return variable_attrs[0]` to `return dict(variable_attrs[0])`\n\n**Verification**: \n- The exact test case from the bug report now works correctly\n- Original datasets remain unaffected when modifying merged dataset attributes\n- All 32 existing merge tests continue to pass\n- Other combine_attrs modes ('drop', 'no_conflicts', 'identical') work correctly\n\nThe fix ensures consistent behavior across all combine_attrs options by making sure the merged dataset gets its own copy of attributes rather than sharing references with source datasets.",
+  "prompt_tokens": 178107,
+  "completion_tokens": 3324,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T03:54:55.681845+00:00",
+  "total_seconds": 39.239641385152936,
+  "trace_sha256": "e0faa4e2c0d82578c3c1af3b1b4500421101701aa73f4a6a0c7ef36db849738d"
+}

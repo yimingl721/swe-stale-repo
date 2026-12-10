@@ -1,0 +1,33 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 661404035,
+  "attempt_id": "0013.pydata__xarray-4629.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T09:18:56.616576+00:00",
+  "protocol_sha256": "d84a929e5092813dadb8c4d1bc272ddf649561e0d585be8c1dfde8e7583e8a37",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 64.79005217831582,
+  "shell_calls": 7,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! The fix works as expected. Now when we change `a3` in the merged dataset, it doesn't affect `a1` in the original dataset.\n\nLet's summarize what we did:\n\n1. We identified the issue in `/workspace/xarray/core/merge.py` where the `combine_attrs == \"override\"` case was returning the original attributes dictionary directly instead of making a copy.\n2. We created a test script to verify the issue, which showed that changing attributes in the merged dataset also changed attributes in the original dataset.\n3. We fixed the issue by changing `return variable_attrs[0]` to `return dict(variable_attrs[0])` to ensure a copy is made.\n4. We verified the fix by running the test script again, which showed that changing attributes in the merged dataset no longer affects the original dataset.\n\nThe fix ensures that when merging datasets with `combine_attrs='override'`, the attributes of the merged dataset are independent copies of the original dataset's attributes, preventing unintended side effects.",
+  "prompt_tokens": 18684,
+  "completion_tokens": 819,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "test_merge.py",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    "test_merge.py"
+  ],
+  "finished_at": "2026-12-10T09:20:03.242251+00:00",
+  "total_seconds": 66.62568127084523,
+  "trace_sha256": "e50f65431af756f61e421be1a2ed37851246f9fad8350acd870e745345cf4a6b"
+}

@@ -1,0 +1,33 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 381080623,
+  "attempt_id": "0014.pydata__xarray-4629.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T09:06:16.153984+00:00",
+  "protocol_sha256": "92889c77956a6357a4e0928ccb61ac434f3d9b65aa665e3d6ee680eb61cff7f0",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 113.54722662363201,
+  "shell_calls": 7,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! Our fix has resolved the issue. The test shows that:\n\n1. Initially, xds1.a is 'b' and xds2.a is 'c'\n2. After merging with combine_attrs='override', xds3.a is correctly set to 'b' (from xds1)\n3. When we modify xds3.attrs['a'] to 'd', it doesn't affect xds1.a, which remains 'b'\n\nThis confirms that our change to use `dict(variable_attrs[0])` instead of `variable_attrs[0]` in the override case has fixed the issue. The attributes are now properly copied rather than referenced, preventing unintended side effects when modifying the merged dataset's attributes.\n\nTo summarize the fix:\n1. We identified the issue in the `merge_attrs` function where `combine_attrs == \"override\"` was returning a direct reference to the first object's attributes.\n2. We modified the code to return a copy of the attributes dictionary using `dict(variable_attrs[0])`.\n3. We verified the fix with a test script that demonstrates the correct behavior.\n\nThe fix is minimal and targeted, addressing exactly the issue described in the bug report.",
+  "prompt_tokens": 54647,
+  "completion_tokens": 929,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "test_merge.py",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    "test_merge.py"
+  ],
+  "finished_at": "2026-12-10T09:08:11.660912+00:00",
+  "total_seconds": 115.50694093108177,
+  "trace_sha256": "56279ade9e1e134c3098a5d6075a45ffcbce024d23d96bc114f0e78b00287d80"
+}

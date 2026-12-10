@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "stale",
+  "repetition": 1,
+  "seed": 987567991,
+  "attempt_id": "0017.pydata__xarray-4629.stale.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T05:42:39.965414+00:00",
+  "protocol_sha256": "dfafd963a3d81f5e0e3d038048e9daa06c1520fc4e05354482534f26a258e794",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 20.73524801339954,
+  "shell_calls": 14,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "The fix has been successfully implemented. Here's a summary of what was done:\n\n## Issue\nThe `merge` function with `combine_attrs='override'` was incorrectly referencing the original attributes dictionary instead of copying it, causing modifications to the merged result to affect the source datasets.\n\n## Root Cause\nIn `/workspace/xarray/core/merge.py` line 504, the code was returning `variable_attrs[0]` directly instead of a copy.\n\n## Fix Applied\nChanged line 504 from:\n```python\nreturn variable_attrs[0]\n```\nto:\n```python\nreturn dict(variable_attrs[0])\n```\n\nThis makes it consistent with other `combine_attrs` modes like `\"no_conflicts\"` and ensures a proper copy is returned.\n\n## Verification\n1. Reproduced the original bug where modifying merged attributes affected source datasets\n2. Applied the minimal fix \n3. Verified the fix resolves the issue - merged attributes can now be modified independently\n4. Ran all 32 existing merge tests - all pass\n\nThe fix is minimal, targeted, and maintains full backward compatibility while resolving the core issue described in the bug report.",
+  "prompt_tokens": 78387,
+  "completion_tokens": 1905,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T05:43:02.538492+00:00",
+  "total_seconds": 22.57308466359973,
+  "trace_sha256": "4b8b36489a8cf1b40972e61683f25d932d122633d545b5d02df173d7321ffb5c"
+}

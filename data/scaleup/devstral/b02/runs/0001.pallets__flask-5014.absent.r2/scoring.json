@@ -1,0 +1,23 @@
+{
+  "acceptance": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_empty_name_not_allowed --junitxml=/tmp/stale-eb2d8e82e63d4112994a747a23d7e6f0.xml",
+    "returncode": 4,
+    "timed_out": false,
+    "output": "/scr/yliu/cs5213/envs/flask-exploratory/lib/python3.10/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: SyntaxError: invalid syntax (blueprints.py, line 188) (from /workspace/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/workspace/tests/conftest.py'.\ntests/conftest.py:9: in <module>\n    from flask import Flask\nsrc/flask/__init__.py:5: in <module>\n    from .blueprints import Blueprint as Blueprint\nE     File \"/workspace/src/flask/blueprints.py\", line 188\nE       if not name:\nE       ^^\nE   SyntaxError: invalid syntax\n",
+    "output_limit_reached": false,
+    "seconds": 0.2252768287435174,
+    "counts": null,
+    "passed": false
+  },
+  "regression": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_dotted_name_not_allowed tests/test_blueprints.py::test_dotted_names_from_app tests/test_blueprints.py::test_empty_url_defaults tests/test_blueprints.py::test_route_decorator_custom_endpoint 'tests/test_blueprints.py::test_blueprint_prefix_slash[-/-/]' --junitxml=/tmp/stale-d15b0c6c30b841dc8534488ecdca379f.xml",
+    "returncode": 4,
+    "timed_out": false,
+    "output": "/scr/yliu/cs5213/envs/flask-exploratory/lib/python3.10/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: SyntaxError: invalid syntax (blueprints.py, line 188) (from /workspace/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/workspace/tests/conftest.py'.\ntests/conftest.py:9: in <module>\n    from flask import Flask\nsrc/flask/__init__.py:5: in <module>\n    from .blueprints import Blueprint as Blueprint\nE     File \"/workspace/src/flask/blueprints.py\", line 188\nE       if not name:\nE       ^^\nE   SyntaxError: invalid syntax\n",
+    "output_limit_reached": false,
+    "seconds": 0.22468591667711735,
+    "counts": null,
+    "passed": false
+  },
+  "passed": false
+}

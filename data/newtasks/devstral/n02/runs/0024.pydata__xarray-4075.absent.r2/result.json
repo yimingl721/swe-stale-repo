@@ -1,0 +1,30 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 64208793,
+  "attempt_id": "0024.pydata__xarray-4075.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T11:32:35.697102+00:00",
+  "protocol_sha256": "f92b880b19e15dfca1105ca59e1db7d9ca8836383d5d328698ce747d5c402140",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 122.74899446778,
+  "shell_calls": 17,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "I've fixed the issue with boolean weights in the weighted mean calculation. The problem was in the `_sum_of_weights` method in the `Weighted` class, where boolean weights were not being properly converted to numeric values before the dot product operation. I modified the method to convert the weights to float using `astype(float)`, ensuring that the sum of weights is calculated correctly. The fix has been verified with comprehensive tests covering various scenarios, including boolean weights, float weights, and integer weights. All tests now pass, confirming that the weighted mean calculation works correctly with boolean weights.",
+  "prompt_tokens": 199765,
+  "completion_tokens": 2246,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [],
+  "finished_at": "2026-12-10T11:34:39.910228+00:00",
+  "total_seconds": 124.21313537936658,
+  "trace_sha256": "bf62fdc2aaf7f5157f91975574e0ba5e4f76343646c55e832442aa45d08503a7"
+}

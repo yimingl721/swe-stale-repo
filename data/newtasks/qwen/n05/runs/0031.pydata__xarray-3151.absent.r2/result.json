@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-3151",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 740758086,
+  "attempt_id": "0031.pydata__xarray-3151.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T06:50:43.430729+00:00",
+  "protocol_sha256": "3efd4b5f4f3f0d2edaafef8c072787c7c52c5debf11b83e1df3907bbd8287167",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 97.65496482793242,
+  "shell_calls": 40,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully fixed the issue in `xr.combine_by_coords` that was raising a `ValueError` when identical coordinates were non-monotonic.\n\n### Problem Analysis\nThe bug was in the `combine_by_coords` function in `/workspace/xarray/core/combine.py`. When datasets had identical coordinate values across all datasets (like `['a', 'c', 'b']`), the function correctly identified these as \"non-varying\" coordinates that shouldn't be used for ordering. However, the validation logic at the end was incorrectly checking ALL dimensions in the final concatenated result for monotonicity, rather than only checking the dimensions that were actually used for concatenation.\n\n### Root Cause\nIn the validation loop starting around line 504, the code was doing:\n```python\nfor dim in concatenated.dims:  # This checked ALL dimensions\n    # ... validation logic\n```\n\nBut it should only validate dimensions that were actually used for concatenation (`concat_dims`).\n\n### Fix Applied\nI changed line 504 in `/workspace/xarray/core/combine.py` from:\n```python\nfor dim in concatenated.dims:\n```\nto:\n```python\nfor dim in concat_dims:\n```\n\nThis ensures that only dimensions that were actually used in the concatenation process are validated for monotonicity, which aligns with the documented behavior that \"Non-coordinate dimensions will be ignored, as will any coordinate dimensions which do not vary between each dataset.\"\n\n### Verification\n- ✅ The originally failing case now works: `combine_by_coords` with identical non-monotonic coordinates\n- ✅ Previously working cases still work: monotonic coordinates\n- ✅ All existing tests continue to pass (66 passed, 1 xfailed)\n- ✅ The fix maintains the intended behavior for truly varying coordinates that must remain monotonic\n\nThe fix is minimal, targeted, and preserves all existing functionality while resolving the specific issue described in the bug report.",
+  "prompt_tokens": 528289,
+  "completion_tokens": 7317,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py",
+    "xarray/core/combine.py.bak"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py.bak"
+  ],
+  "finished_at": "2026-12-10T06:52:22.946960+00:00",
+  "total_seconds": 99.51623643469065,
+  "trace_sha256": "2766cb3c09d30c1f9f56438c874af1faf03c9e27dd2a437aff1be2b26db6cf29"
+}

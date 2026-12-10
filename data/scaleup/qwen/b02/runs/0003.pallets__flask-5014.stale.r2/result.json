@@ -1,0 +1,43 @@
+{
+  "task_id": "pallets__flask-5014",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 270859505,
+  "attempt_id": "0003.pallets__flask-5014.stale.r2",
+  "repo": "pallets/flask",
+  "phase": "pilot",
+  "started_at": "2026-12-09T23:08:51.007310+00:00",
+  "protocol_sha256": "42da65c2c179701338ca7ef0b9eea9c5c412e8024bcab0baaaea10f6acb888de",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 92.04205256327987,
+  "shell_calls": 42,
+  "nonzero_shell_calls": 8,
+  "tool_protocol_errors": 0,
+  "final_message": "All 59 blueprint tests pass, confirming that the fix works correctly and doesn't introduce any regressions.",
+  "prompt_tokens": 699850,
+  "completion_tokens": 4708,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "src/flask/blueprints.py",
+    "src/flask/blueprints.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "src/flask/blueprints.py.backup"
+  ],
+  "finished_at": "2026-12-09T23:10:24.094223+00:00",
+  "total_seconds": 93.08692153170705,
+  "trace_sha256": "a4a477e04e358fb4a438ee9ad2bebef33ecc85878ddfd3f029772cabc47ed95f"
+}

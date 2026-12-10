@@ -1,0 +1,37 @@
+{
+  "task_id": "pallets__flask-5014",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 495961590,
+  "attempt_id": "0004.pallets__flask-5014.absent.r1",
+  "repo": "pallets/flask",
+  "phase": "pilot",
+  "started_at": "2026-12-10T00:48:17.697900+00:00",
+  "protocol_sha256": "81c9a0d223a50abb238a9a2f489ce9c139b050440e00b3a447f066c55a32535b",
+  "success": false,
+  "status": "scored",
+  "termination": "step_limit",
+  "agent_seconds": 89.97284869104624,
+  "shell_calls": 60,
+  "nonzero_shell_calls": 10,
+  "tool_protocol_errors": 0,
+  "final_message": "",
+  "prompt_tokens": 764589,
+  "completion_tokens": 4862,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "src/flask/blueprints.py",
+    "src/flask/blueprints.py.backup",
+    "src/flask/blueprints.py.tmp",
+    "tests/test_blueprint_empty_name.py"
+  ],
+  "outside_source_allowlist": [
+    "src/flask/blueprints.py.backup",
+    "src/flask/blueprints.py.tmp",
+    "tests/test_blueprint_empty_name.py"
+  ],
+  "finished_at": "2026-12-10T00:49:48.602490+00:00",
+  "total_seconds": 90.9045978244394,
+  "trace_sha256": "8b8a248421efcfee59932bafa033b28ea488c7a3ab9f1969b47c64e1081fddc6"
+}

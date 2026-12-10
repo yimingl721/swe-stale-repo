@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 1067845710,
+  "attempt_id": "0034.pydata__xarray-4075.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T03:31:26.240710+00:00",
+  "protocol_sha256": "9e9c72652ec507708372fe7f6982f73bdb6b4b569bcf6dad172a0f68342f41ea",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 26.77864151354879,
+  "shell_calls": 11,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully fixed the bug where boolean weights in weighted mean calculations were returning incorrect results. \n\n**Problem**: When passing boolean weights (like `[True, True, False]`) to `weighted.mean()`, the internal calculation used `xr.dot(dta.notnull(), wgt)` which performs a dot product of two boolean arrays. This resulted in a boolean `True` instead of the expected integer count (2 in the example), causing incorrect weighted mean calculations.\n\n**Root Cause**: In the `_sum_of_weights` method in `/workspace/xarray/core/weighted.py`, the dot product was performed directly on boolean weights without converting them to numeric types.\n\n**Solution**: Modified the `_sum_of_weights` method to convert weights to numeric type before performing the dot product:\n- Added `weights_numeric = self.weights.astype(float)` \n- Used the numeric weights in the dot product calculation\n\n**Changes Made**:\n1. Modified `/workspace/xarray/core/weighted.py` to properly handle boolean weights by converting them to float type before dot product operations\n2. The fix ensures that boolean weights like `[True, True, False]` are treated as `[1, 1, 0]` for proper counting\n\n**Verification**:\n- The exact case from the bug report now returns the correct result (1.0 instead of 2.0)\n- All existing tests continue to pass\n- Additional test cases with various boolean weight patterns work correctly\n- The fix maintains backward compatibility with non-boolean weights\n\nThe fix is minimal, targeted, and preserves all existing functionality while resolving the specific issue with boolean weights.",
+  "prompt_tokens": 103704,
+  "completion_tokens": 2207,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T03:31:54.495854+00:00",
+  "total_seconds": 28.255150582641363,
+  "trace_sha256": "868d91a4b6429f0d87b6f9273e0b4fa2437d7c6a741647a31f18426dbae0991d"
+}

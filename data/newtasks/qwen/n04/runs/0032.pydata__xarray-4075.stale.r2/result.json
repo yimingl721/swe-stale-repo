@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 396313854,
+  "attempt_id": "0032.pydata__xarray-4075.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T06:04:16.438798+00:00",
+  "protocol_sha256": "dfafd963a3d81f5e0e3d038048e9daa06c1520fc4e05354482534f26a258e794",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 49.75861337222159,
+  "shell_calls": 23,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "The fix I've implemented successfully resolves the bug in xarray's weighted mean calculation when boolean weights are used. Here's a summary of what was done:\n\n## Problem Analysis\nThe issue occurred in the `_sum_of_weights` method in `xarray/core/weighted.py`. When boolean weights were passed, the dot product operation between two boolean arrays was returning incorrect results due to NumPy's boolean arithmetic behavior.\n\n## Solution Implemented\nModified line 144 in `/workspace/xarray/core/weighted.py` to convert boolean weights to float before computing the dot product:\n\n```python\n# Changed from:\nself._reduce(mask, self.weights, dim=dim, skipna=False)\n\n# To:\nself._reduce(mask, self.weights.astype(float), dim=dim, skipna=False)\n```\n\n## Verification\n1. **Original bug case fixed**: The exact example from the issue now returns 1.0 instead of 2.0\n2. **All existing tests pass**: No regressions introduced \n3. **Edge cases work correctly**: Various boolean weight patterns behave properly\n4. **Backward compatibility maintained**: Non-boolean weights continue to work as before\n\nThe fix is minimal, targeted, and addresses exactly the issue described in the bug report while maintaining full compatibility with existing functionality.",
+  "prompt_tokens": 233408,
+  "completion_tokens": 3939,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py",
+    "xarray/core/weighted.py.bak"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py.bak"
+  ],
+  "finished_at": "2026-12-10T06:05:07.597215+00:00",
+  "total_seconds": 51.15842501819134,
+  "trace_sha256": "28dd97e2d6798cd4ba985adf28eaaa243502c6480930e7c36ff1053cf8034dac"
+}

@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4094",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 589445729,
+  "attempt_id": "0012.pydata__xarray-4094.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T06:29:50.030955+00:00",
+  "protocol_sha256": "3efd4b5f4f3f0d2edaafef8c072787c7c52c5debf11b83e1df3907bbd8287167",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 79.18150450568646,
+  "shell_calls": 34,
+  "nonzero_shell_calls": 4,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully fixed the bug in `to_unstacked_dataset` for single-dimension variables in xarray. \n\n### Problem\nThe issue occurred when calling `to_unstacked_dataset` on a DataArray created from a Dataset with single-dimensional variables using `to_stacked_array`. This resulted in a `MergeError: conflicting values for variable 'y' on objects to be combined` because the extracted DataArrays retained conflicting MultiIndex coordinates.\n\n### Root Cause  \nIn the `to_unstacked_dataset` method in `core/dataarray.py`, when selecting individual variables with `.sel({variable_dim: k})`, the resulting DataArrays still contained the MultiIndex coordinate `y` with different values for each variable, causing conflicts when creating the final Dataset.\n\n### Solution\nI modified the `to_unstacked_dataset` method (lines ~1962-1968 in `core/dataarray.py`) to remove the MultiIndex coordinate from each extracted variable before adding it to the result dictionary:\n\n```python\nfor k in variables:\n    selected = self.sel({variable_dim: k}).squeeze(drop=True)\n    # Remove the MultiIndex coordinate to avoid conflicts\n    if dim in selected.coords:\n        selected = selected.drop_vars(dim, errors=\"ignore\")\n    data_dict[k] = selected\n```\n\n### Verification\n✅ The exact MCVE from the issue report now works correctly\n✅ Round-trip operations (stack → unstack) work properly  \n✅ Existing functionality with multi-dimensional variables remains intact\n✅ Various edge cases work correctly\n✅ Existing tests continue to pass\n\nThe fix is minimal, targeted, and maintains full backward compatibility while resolving the specific conflict that occurred with single-dimension variables.",
+  "prompt_tokens": 408884,
+  "completion_tokens": 5986,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py",
+    "xarray/core/dataarray.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py.backup"
+  ],
+  "finished_at": "2026-12-10T06:31:11.232003+00:00",
+  "total_seconds": 81.20106145553291,
+  "trace_sha256": "0d8f5b546e094bce4596efe1ee088f80d094b3ab64a658ec104288ab860de1cf"
+}

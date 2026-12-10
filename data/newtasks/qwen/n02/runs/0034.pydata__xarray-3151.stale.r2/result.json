@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-3151",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 430599567,
+  "attempt_id": "0034.pydata__xarray-3151.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:21:56.044638+00:00",
+  "protocol_sha256": "e6fec310df537da97b09df816cff3c8c9b01e0e85325cb7adc8c25caad313ece",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 50.918515025638044,
+  "shell_calls": 23,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully fixed the issue in `xr.combine_by_coords` that was raising a ValueError when identical coordinates were non-monotonic.\n\n### Problem Analysis\nThe issue was in `/workspace/xarray/core/combine.py` in the `combine_by_coords` function. The function was incorrectly validating **all** dimensions in the final concatenated dataset for monotonicity, including dimensions that were identical across datasets (and therefore should have been ignored according to the documentation).\n\n### Root Cause\nIn the `_infer_concat_order_from_coords` function:\n- Dimensions with identical coordinate values across datasets were correctly identified as \"bystander\" dimensions and excluded from `concat_dims` \n- However, in the final validation step, the code was checking ALL dimensions in `concatenated.dims` for monotonicity instead of only those in `concat_dims`\n\n### Solution\nI changed line 504 in `/workspace/xarray/core/combine.py` from:\n```python\nfor dim in concatenated.dims:\n```\nto:\n```python\nfor dim in concat_dims:\n```\n\nThis ensures that only dimensions that were actually used in the concatenation process are validated for monotonicity.\n\n### Verification\n1. ✅ The original failing case now works: `yCoord = ['a', 'c', 'b']` no longer raises an error\n2. ✅ Existing functionality is preserved: monotonic coordinates still work correctly  \n3. ✅ Error handling is maintained: truly non-monotonic varying coordinates still properly raise errors\n4. ✅ All existing tests pass, confirming no regression\n\nThe fix is minimal, targeted, and aligns with the documented behavior that \"Non-coordinate dimensions will be ignored, as will any coordinate dimensions which do not vary between each dataset.\"",
+  "prompt_tokens": 235479,
+  "completion_tokens": 4226,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T04:22:48.928414+00:00",
+  "total_seconds": 52.88378256838769,
+  "trace_sha256": "7289a39c50a5952582d8bbfcaee9177e7836a77d74e914b8f1b4830f43052228"
+}

@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 66684340,
+  "attempt_id": "0023.pydata__xarray-4075.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T09:55:01.726553+00:00",
+  "protocol_sha256": "d84a929e5092813dadb8c4d1bc272ddf649561e0d585be8c1dfde8e7583e8a37",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 70.8278123550117,
+  "shell_calls": 9,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "The fix has been successfully implemented and verified. The key change was converting boolean weights to float before performing the dot product operation in the `_sum_of_weights` method. This ensures that the weighted mean calculation works correctly with boolean weights, producing the expected result of 1.0 in the test case instead of the incorrect 2.0. All tests pass, confirming that the fix works without introducing any regressions.",
+  "prompt_tokens": 78218,
+  "completion_tokens": 827,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T09:56:13.980406+00:00",
+  "total_seconds": 72.25386139005423,
+  "trace_sha256": "b3fee64639207f0feafe294748b5fcee886dcc2496130b58ac0bde95a971528a"
+}

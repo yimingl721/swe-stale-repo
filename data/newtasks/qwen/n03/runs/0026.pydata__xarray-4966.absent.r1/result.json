@@ -1,0 +1,35 @@
+{
+  "task_id": "pydata__xarray-4966",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 634023237,
+  "attempt_id": "0026.pydata__xarray-4966.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:57:50.015078+00:00",
+  "protocol_sha256": "798e320dc95d423077db948e7ce696b1343367d64b9ab17e2d8d67a0903cdc58",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 59.807421137578785,
+  "shell_calls": 36,
+  "nonzero_shell_calls": 4,
+  "tool_protocol_errors": 0,
+  "final_message": "Excellent! The fix is syntactically correct. Now let me summarize what I've done to resolve the issue:\n\n## Summary\n\nI have successfully implemented a fix for handling signed bytes from OPeNDAP via pydap in xarray. \n\n### Problem Analysis\nThe issue was that OPeNDAP servers use a \"hack\" where they add `_Unsigned=false` to unsigned byte variables to indicate they should be interpreted as signed bytes. However, xarray only handled the standard NetCDF convention of `_Unsigned=true` for converting signed to unsigned integers, but ignored the OPeNDAP-specific `_Unsigned=false` case.\n\n### Solution Implemented\nI modified `/workspace/xarray/coding/variables.py` in the `UnsignedIntegerCoder.decode()` method to add support for the OPeNDAP hack:\n\n- When `data.dtype.kind == \"u\"` (unsigned integer data) AND `unsigned == \"false\"` (the OPeNDAP convention), \n- Convert the data to signed integers using `data.astype(signed_dtype)`\n- Properly handle `_FillValue` conversion when present\n\n### Key Changes Made\nAdded the following logic to the decode method:\n```python\nelif data.dtype.kind == \"u\" and unsigned == \"false\":\n    # Handle OPeNDAP hack: _Unsigned=false means unsigned bytes should be treated as signed\n    signed_dtype = np.dtype(\"i%s\" % data.dtype.itemsize)\n    data = data.astype(signed_dtype)\n    if \"_FillValue\" in attrs:\n        new_fill = signed_dtype.type(attrs[\"_FillValue\"])\n        attrs[\"_FillValue\"] = new_fill\n```\n\nThis ensures that when reading data from OPeNDAP servers that use the `_Unsigned=false` convention, the unsigned bytes will be correctly interpreted as signed bytes, matching the behavior expected from the standard NetCDF convention and resolving the discrepancy between `engine=\"netcdf4\"` and `engine=\"pydap\"`.\n\nThe fix is minimal, targeted, and maintains backward compatibility while solving the specific issue described in the problem statement.",
+  "prompt_tokens": 318002,
+  "completion_tokens": 5201,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "temp_fix.py",
+    "xarray/coding/variables.py",
+    "xarray/coding/variables.py.backup"
+  ],
+  "outside_source_allowlist": [
+    "temp_fix.py",
+    "xarray/coding/variables.py.backup"
+  ],
+  "finished_at": "2026-12-10T04:58:51.266180+00:00",
+  "total_seconds": 61.251115267165005,
+  "trace_sha256": "25205817918fb0f317155144fd75475678d65bb259e5e8aa14c396ab97ec117f"
+}

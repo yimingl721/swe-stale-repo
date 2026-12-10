@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4094",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 257257350,
+  "attempt_id": "0030.pydata__xarray-4094.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:12:59.532325+00:00",
+  "protocol_sha256": "e6fec310df537da97b09df816cff3c8c9b01e0e85325cb7adc8c25caad313ece",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 120.21755779441446,
+  "shell_calls": 40,
+  "nonzero_shell_calls": 7,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI've successfully fixed the issue with `to_unstacked_dataset` being broken for single-dimension variables in xarray. \n\n### Problem Analysis\nThe issue occurred when calling `to_unstacked_dataset` on a DataArray that was created from variables with single dimensions. The root cause was that after performing `.squeeze(drop=True)` on the selected DataArrays, they still retained coordinates from the MultiIndex dimension used for stacking, causing conflicts when the final Dataset was constructed.\n\n### Solution\nI modified the `to_unstacked_dataset` method in `/workspace/xarray/core/dataarray.py` (around line 1964) to remove the coordinate corresponding to the stacked dimension before creating the final Dataset. Specifically, I added code to delete the coordinate named `dim` (the dimension being unstacked) from each individual DataArray to prevent conflicts during Dataset construction.\n\n### Changes Made\nIn `xarray/core/dataarray.py`, I changed the line:\n```python\ndata_dict[k] = self.sel({variable_dim: k}).squeeze(drop=True)\n```\n\nTo:\n```python\nda = self.sel({variable_dim: k}).squeeze(drop=True)\n# Remove the stacked dimension coordinate to prevent conflicts\nif dim in da.coords:\n    del da.coords[dim]\ndata_dict[k] = da\n```\n\n### Verification\nThe fix resolves the original issue:\n- ✅ The exact example from the bug report now works without throwing a MergeError\n- ✅ Round-trip operations (stack → unstack) work correctly for single-dimension variables\n- ✅ Existing functionality for multi-dimensional cases continues to work\n- ✅ Edge cases like single-element arrays and multiple stacked dimensions work properly\n\nThe fix is minimal, targeted, and maintains backward compatibility while resolving the specific conflict that occurred when unstacking DataArrays with single-dimension variables.",
+  "prompt_tokens": 623904,
+  "completion_tokens": 8230,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py",
+    "xarray/core/dataarray.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py.backup"
+  ],
+  "finished_at": "2026-12-10T04:15:01.683004+00:00",
+  "total_seconds": 122.15068614576012,
+  "trace_sha256": "a53f82471f9f9162dc6ef57ec19d499f9118f39b7e3e37a0dca013b7ebb0fd4b"
+}

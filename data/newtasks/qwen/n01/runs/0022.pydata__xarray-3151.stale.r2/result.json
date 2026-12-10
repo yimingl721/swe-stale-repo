@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-3151",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 500053180,
+  "attempt_id": "0022.pydata__xarray-3151.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T03:10:15.826563+00:00",
+  "protocol_sha256": "9e9c72652ec507708372fe7f6982f73bdb6b4b569bcf6dad172a0f68342f41ea",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 80.54244098439813,
+  "shell_calls": 35,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! My fix successfully resolves the issue. Let me summarize what I did:\n\n## Summary\n\nI identified and fixed the bug in `xr.combine_by_coords` that was raising a `ValueError` when identical coordinates were non-monotonic. \n\n### Problem Analysis\nThe issue occurred because:\n1. When `combine_by_coords` processes datasets with identical coordinates across them (like `yCoord = ['a', 'c', 'b']` in both datasets), those coordinates are correctly identified as \"bystander\" dimensions that don't vary between datasets\n2. However, the validation logic at the end of `combine_by_coords` was checking ALL dimensions in the final result for monotonicity, including these bystander dimensions  \n3. Since the bystander dimensions had non-monotonic coordinates, the validation failed incorrectly\n\n### Solution\nI modified the validation logic in `/workspace/xarray/core/combine.py` (lines 503-513) to only validate dimensions that were actually used for concatenation (`concat_dims`), rather than all dimensions in the final concatenated dataset.\n\n**Before (problematic code):**\n```python\n# Check the overall coordinates are monotonically increasing\nfor dim in concatenated.dims:\n    if dim in concatenated:\n        indexes = concatenated.indexes.get(dim)\n        if not (indexes.is_monotonic_increasing\n                or indexes.is_monotonic_decreasing):\n            raise ValueError(\"Resulting object does not have monotonic\"\n                             \" global indexes along dimension {}\"\n                             .format(dim))\n```\n\n**After (fixed code):**\n```python\n# Check the overall coordinates are monotonically increasing\n# Only validate dimensions that were actually used for concatenation\nfor dim in concat_dims:\n    if dim in concatenated:\n        indexes = concatenated.indexes.get(dim)\n        if not (indexes.is_monotonic_increasing\n                or indexes.is_monotonic_decreasing):\n            raise ValueError(\"Resulting object does not have monotonic\"\n                             \" global indexes along dimension {}\"\n                             .format(dim))\n```\n\n### Verification\n- ✅ The original failing case now works: `yCoord = ['a', 'c', 'b']` \n- ✅ Existing functionality remains intact: monotonic coordinates still work\n- ✅ All existing tests pass\n- ✅ The fix aligns with the documented behavior that \"Non-coordinate dimensions will be ignored, as will any coordinate dimensions which do not vary between each dataset\"\n\nThis fix ensures that only dimensions that are actually part of the concatenation process are validated for monotonicity, which is the correct behavior according to the documentation.",
+  "prompt_tokens": 458373,
+  "completion_tokens": 5866,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py",
+    "xarray/core/combine.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py.backup"
+  ],
+  "finished_at": "2026-12-10T03:11:38.171710+00:00",
+  "total_seconds": 82.34515386261046,
+  "trace_sha256": "ba9a888ba5a4ac3449d5a87815ece5b4ffcbf98550f7d1724ac15c967922689b"
+}

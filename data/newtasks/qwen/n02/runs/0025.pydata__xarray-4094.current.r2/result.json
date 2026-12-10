@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4094",
+  "condition": "current",
+  "repetition": 2,
+  "seed": 172878657,
+  "attempt_id": "0025.pydata__xarray-4094.current.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:03:34.969291+00:00",
+  "protocol_sha256": "e6fec310df537da97b09df816cff3c8c9b01e0e85325cb7adc8c25caad313ece",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 96.75874382257462,
+  "shell_calls": 41,
+  "nonzero_shell_calls": 5,
+  "tool_protocol_errors": 0,
+  "final_message": "I have successfully fixed the bug in `to_unstacked_dataset` for single-dimension variables in xarray.\n\n## Problem Summary\nThe issue occurred when calling `to_unstacked_dataset` on a DataArray that was created by stacking variables with single dimensions. The method failed with a `MergeError: conflicting values for variable 'y' on objects to be combined` because the extracted DataArrays retained the stacking coordinate with different values, causing conflicts when creating a Dataset.\n\n## Solution Implemented\nI modified the `to_unstacked_dataset` method in `/workspace/xarray/core/dataarray.py` (lines 1955-1963) to remove the stacking coordinate before creating the Dataset:\n\n```python\n# pull variables out of datarray\ndata_dict = {}\nfor k in variables:\n    selected = self.sel({variable_dim: k}).squeeze(drop=True)\n    # Remove the stacking coordinate to avoid conflicts\n    if dim in selected.coords:\n        selected = selected.drop_vars(dim)\n    data_dict[k] = selected\n```\n\n## Verification Results\n✅ **Fixed the reported issue**: The exact code from the bug report now works correctly  \n✅ **Preserved existing functionality**: All existing tests continue to pass  \n✅ **Roundtrip consistency**: Dataset → Stacked Array → Unstacked Dataset maintains data integrity  \n✅ **Multiple test cases**: Verified with single-dimension, mixed-dimension, and complex scenarios  \n\nThe fix is minimal, targeted, and backward-compatible while resolving the specific issue with single-dimension variables in stacked arrays. The roundtrip operation now works as expected, allowing users to stack and unstack variables with single dimensions seamlessly.",
+  "prompt_tokens": 613345,
+  "completion_tokens": 5616,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T04:05:13.540822+00:00",
+  "total_seconds": 98.57153841294348,
+  "trace_sha256": "2f05afdfd363bc78a486976fed6dfa05f850ec9f5ddf1037f6723235c2036b4e"
+}

@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4094",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 257257350,
+  "attempt_id": "0030.pydata__xarray-4094.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T12:16:23.365809+00:00",
+  "protocol_sha256": "f92b880b19e15dfca1105ca59e1db7d9ca8836383d5d328698ce747d5c402140",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 196.70112282782793,
+  "shell_calls": 18,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "Great! Our fix works for both simple and complex cases. Let's summarize what we did:\n\n1. We identified the issue in the `to_unstacked_dataset` method of the `DataArray` class, where it was not properly handling single-dimension variables.\n\n2. We fixed the issue by:\n   - Adding a check to drop the variable dimension if it's not in the original dimensions\n   - Removing the stacked dimension from the coordinates to prevent conflicts when merging the variables\n\n3. We tested our fix with both simple and complex examples, and confirmed that the roundtrip works correctly.\n\nHere's a summary of the changes we made:\n\n1. We modified the `to_unstacked_dataset` method in `/workspace/xarray/core/dataarray.py` to handle single-dimension variables correctly.\n2. The key changes were:\n   - Adding a check to drop the variable dimension if it's not in the original dimensions\n   - Removing the stacked dimension from the coordinates to prevent conflicts when merging the variables\n\nThese changes ensure that the `to_unstacked_dataset` method works correctly for both single-dimension and multi-dimension variables, allowing for a proper roundtrip between stacked and unstacked datasets.",
+  "prompt_tokens": 172353,
+  "completion_tokens": 4553,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "fix_to_unstacked_dataset.patch",
+    "fix_unstack.py",
+    "temp_file.py",
+    "test_complex.py",
+    "test_fix.py",
+    "test_unstack.py",
+    "xarray/core/dataarray.py"
+  ],
+  "outside_source_allowlist": [
+    "fix_to_unstacked_dataset.patch",
+    "fix_unstack.py",
+    "temp_file.py",
+    "test_complex.py",
+    "test_fix.py",
+    "test_unstack.py"
+  ],
+  "finished_at": "2026-12-10T12:19:41.993381+00:00",
+  "total_seconds": 198.62757825944573,
+  "trace_sha256": "5c789c76985aeaf4ac25a4644e989f566b9308c15a89334d118ad2647af1546d"
+}

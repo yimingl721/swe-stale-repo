@@ -1,0 +1,42 @@
+{
+  "task_id": "pydata__xarray-4094",
+  "condition": "current",
+  "repetition": 2,
+  "seed": 568823202,
+  "attempt_id": "0006.pydata__xarray-4094.current.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T08:23:20.996982+00:00",
+  "protocol_sha256": "92889c77956a6357a4e0928ccb61ac434f3d9b65aa665e3d6ee680eb61cff7f0",
+  "success": false,
+  "status": "scored",
+  "termination": "wall_timeout",
+  "agent_seconds": 600.040170555003,
+  "shell_calls": 30,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "",
+  "prompt_tokens": 395297,
+  "completion_tokens": 8989,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "compare_datasets.py",
+    "fix_to_unstacked_dataset.py",
+    "fix_to_unstacked_dataset_final.py",
+    "reproduce_issue.py",
+    "xarray/core/dataarray.py.bak",
+    "xarray/core/dataarray.py.new"
+  ],
+  "outside_source_allowlist": [
+    "compare_datasets.py",
+    "fix_to_unstacked_dataset.py",
+    "fix_to_unstacked_dataset_final.py",
+    "reproduce_issue.py",
+    "xarray/core/dataarray.py.bak",
+    "xarray/core/dataarray.py.new"
+  ],
+  "finished_at": "2026-12-10T08:33:23.253698+00:00",
+  "total_seconds": 602.2567228116095,
+  "trace_sha256": "d07b3d6409f01498e5802795607a1530867107682761e7b5925b65c625b44fc6"
+}

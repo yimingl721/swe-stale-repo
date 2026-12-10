@@ -1,0 +1,33 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 634854744,
+  "attempt_id": "0020.pydata__xarray-4629.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T09:59:17.945017+00:00",
+  "protocol_sha256": "0dc50bbc1115163b7379511a9562af021a422687483f8cb484cf81d7c3285587",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 75.39895350020379,
+  "shell_calls": 7,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! Our fix works as expected. The test shows that:\n\n1. Initially, xds1.a is 'b' and xds2.a is 'c'\n2. After merging with combine_attrs='override', xds3.a is correctly set to 'b' (from xds1)\n3. When we change xds3.a to 'd', it doesn't affect xds1.a or xds2.a\n4. All assertions pass, confirming our fix works correctly\n\nTo summarize the fix:\n1. We identified the issue in the `merge_attrs` function where `combine_attrs == \"override\"` was returning a direct reference to the first object's attributes dictionary.\n2. We modified the code to return a copy of the dictionary using `dict(variable_attrs[0])` instead.\n3. We created and ran a test that verifies the fix works correctly, ensuring that changes to the merged dataset's attributes don't affect the source datasets.\n\nThe fix is minimal and focused on the specific issue reported, maintaining the expected behavior of the merge function while preventing unintended side effects.",
+  "prompt_tokens": 55061,
+  "completion_tokens": 1004,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "test_merge_fix.py",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    "test_merge_fix.py"
+  ],
+  "finished_at": "2026-12-10T10:00:35.283110+00:00",
+  "total_seconds": 77.33810054603964,
+  "trace_sha256": "6dc8885eab270afb09f3f02feb3715f84bb47bc271dd39ab00cb041ab8710568"
+}

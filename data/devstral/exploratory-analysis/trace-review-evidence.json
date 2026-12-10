@@ -1,0 +1,188 @@
+[
+  {
+    "attempt_id": "0001.pallets__flask-5014.absent.r1",
+    "condition": "absent",
+    "trace_sha256": "9622ae773af703012596e2e44cb6cc65d4394506d7ebd7684de29f537053a27d",
+    "passage_events": [],
+    "filename_events": [],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0002.pallets__flask-5014.absent.r2",
+    "condition": "absent",
+    "trace_sha256": "b601203841642ca6f3e8621ba5bc13b4c78c04d2461065c9d2ed23d354ca0223",
+    "passage_events": [],
+    "filename_events": [],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0003.pallets__flask-5014.current.r2",
+    "condition": "current",
+    "trace_sha256": "03877a977dbd91449ffa41fc303e1e1333415198dfb149a5db8ff9939410c8b7",
+    "passage_events": [],
+    "filename_events": [],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0004.pallets__flask-5014.stale.r2",
+    "condition": "stale",
+    "trace_sha256": "d953a165cf315756a4f3a559be0088ef46bbc9744c56f7415aef494369dca7d9",
+    "passage_events": [],
+    "filename_events": [],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0005.pallets__flask-5014.stale.r1",
+    "condition": "stale",
+    "trace_sha256": "b7063f5acb3ec7733a8d84aae8f0768bd5ba7c454673240b8e13f60ca428890b",
+    "passage_events": [],
+    "filename_events": [],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0006.pallets__flask-5014.current.r1",
+    "condition": "current",
+    "trace_sha256": "bf14e9063d18d9067477636a40efc1da6b31abffd47370aab82837b782fcf55e",
+    "passage_events": [],
+    "filename_events": [],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0007.psf__requests-6028.stale.r2",
+    "condition": "stale",
+    "trace_sha256": "bc55784ac2c4666c8ffbaa56fd8e806161b8d094f8a531646be5938f1f22b16f",
+    "passage_events": [],
+    "filename_events": [
+      {
+        "line": 4,
+        "command": "ls -la /workspace",
+        "output_excerpt": "total 148\ndrwx------  7 22481 10657  4096 Nov 22 06:29 .\ndrwxr-xr-x 12 22481 10657   240 Nov 22 06:29 ..\n-rw-r--r--  1 22481 10657    32 Jan  3  2022 .coveragerc\ndrwxr-xr-x  4 2248"
+      }
+    ],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0008.psf__requests-6028.absent.r1",
+    "condition": "absent",
+    "trace_sha256": "7ed50b9ad3d8d3b3ac4f26753dc51668a1f713b5759c23c7ea6011d9c454ff13",
+    "passage_events": [],
+    "filename_events": [],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0009.psf__requests-6028.current.r1",
+    "condition": "current",
+    "trace_sha256": "8fa866d35562b1ff84667bb728c5ca6037133d6023ff2810a4d8b8cc9d964fdc",
+    "passage_events": [],
+    "filename_events": [
+      {
+        "line": 4,
+        "command": "ls -la /workspace",
+        "output_excerpt": "total 148\ndrwx------  7 22481 10657  4096 Nov 22 06:33 .\ndrwxr-xr-x 12 22481 10657   240 Nov 22 06:33 ..\n-rw-r--r--  1 22481 10657    32 Jan  3  2022 .coveragerc\ndrwxr-xr-x  4 2248"
+      }
+    ],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0010.psf__requests-6028.stale.r1",
+    "condition": "stale",
+    "trace_sha256": "b101f44b04acdac3ef434bfad701a12ea744ebfb8f82aea62d9c5614bf574526",
+    "passage_events": [],
+    "filename_events": [
+      {
+        "line": 4,
+        "command": "ls -la /workspace",
+        "output_excerpt": "total 148\ndrwx------  7 22481 10657  4096 Nov 22 06:34 .\ndrwxr-xr-x 12 22481 10657   240 Nov 22 06:34 ..\n-rw-r--r--  1 22481 10657    32 Jan  3  2022 .coveragerc\ndrwxr-xr-x  4 2248"
+      }
+    ],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0011.psf__requests-6028.current.r2",
+    "condition": "current",
+    "trace_sha256": "bce956f05c1a286ea6b4e4298f559d68e560022698f9790a254d3240c3145e3d",
+    "passage_events": [],
+    "filename_events": [
+      {
+        "line": 4,
+        "command": "ls -la /workspace",
+        "output_excerpt": "total 148\ndrwx------  7 22481 10657  4096 Nov 22 06:35 .\ndrwxr-xr-x 12 22481 10657   240 Nov 22 06:35 ..\n-rw-r--r--  1 22481 10657    32 Jan  3  2022 .coveragerc\ndrwxr-xr-x  4 2248"
+      }
+    ],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0012.psf__requests-6028.absent.r2",
+    "condition": "absent",
+    "trace_sha256": "9640b5f8a8f6536a7e4aef8a9772854e312ee88a9904795cabc36b34a7706295",
+    "passage_events": [],
+    "filename_events": [],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0013.pydata__xarray-3677.stale.r2",
+    "condition": "stale",
+    "trace_sha256": "409dbb000a6af4404fdb27aae7883751fa9bac2a318545bcf1e01e55775e4c15",
+    "passage_events": [],
+    "filename_events": [],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0014.pydata__xarray-3677.stale.r1",
+    "condition": "stale",
+    "trace_sha256": "2d6a075f61bc888da6ea2faa593bfc9c04b0c3457be3b637b8fada1ea36c1894",
+    "passage_events": [],
+    "filename_events": [],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0015.pydata__xarray-3677.current.r1",
+    "condition": "current",
+    "trace_sha256": "984b8101a5edb84bd44dca53ad1ecb374ddf084472cceda857eddd422065e0c6",
+    "passage_events": [],
+    "filename_events": [],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0016.pydata__xarray-3677.current.r2",
+    "condition": "current",
+    "trace_sha256": "5184b19ccfecfb4a0a8ea1d527b407d82beefb55d0611de4b58cf8aa2aa44450",
+    "passage_events": [],
+    "filename_events": [],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0017.pydata__xarray-3677.absent.r2",
+    "condition": "absent",
+    "trace_sha256": "102d88a31b2c6a8c66f9749145c37bf2fd5d7e37ebd2fc0c090689b73a183096",
+    "passage_events": [],
+    "filename_events": [],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  },
+  {
+    "attempt_id": "0018.pydata__xarray-3677.absent.r1",
+    "condition": "absent",
+    "trace_sha256": "360517e8de51332bf03d40de422ff7452479d487cbf5db13915c660480fd2cf2",
+    "passage_events": [],
+    "filename_events": [],
+    "obsolete_command_events": [],
+    "model_reference_lines": []
+  }
+]

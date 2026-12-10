@@ -1,0 +1,42 @@
+{
+  "task_id": "pydata__xarray-3677",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 674247492,
+  "attempt_id": "0010.pydata__xarray-3677.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T01:19:25.537634+00:00",
+  "protocol_sha256": "79b2937da2d851a99623a8ee5726a2b0fa3393b22325534301d2ab1a0d76cf0d",
+  "success": false,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 86.71019475441426,
+  "shell_calls": 47,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "I have successfully resolved the issue with merging a DataArray into a Dataset using the dataset method.\n\n## Problem Summary\nThe issue was in the `dataset_merge_method` function in `xarray/core/merge.py`. When calling `ds.merge(da)` where `da` is a DataArray, the function attempted to call `other.items()` directly on the DataArray object, but DataArrays don't have an `items()` method - only Datasets and dictionaries do.\n\n## Solution Implemented\nI added the necessary conversion logic to the `dataset_merge_method` function:\n\n1. **Added local import**: `from .dataarray import DataArray` to make the class available for type checking\n2. **Added DataArray conversion**: Logic to detect when `other` is a DataArray and convert it to a Dataset using `other.to_dataset()` before processing\n\n## Changes Made\nIn `/workspace/xarray/core/merge.py`, I inserted the following code at lines 812-817:\n```python\nfrom .dataarray import DataArray\n\n# Convert DataArray to Dataset if needed\nif isinstance(other, DataArray):\n    other = other.to_dataset()\n#\n```\n\n## Verification\n- ✅ The originally failing case now works: `ds.merge(da)` where `da` is a DataArray\n- ✅ Results are equivalent to the working `xr.merge([ds, da])` approach\n- ✅ All existing tests pass (21/21 tests in test_merge.py)\n- ✅ Edge cases work correctly (multiple DataArrays, coordinates, etc.)\n\nThe fix follows established patterns in the codebase and maintains full backward compatibility while resolving the specific AttributeError that occurred when merging DataArrays with Datasets using the dataset method.",
+  "prompt_tokens": 568971,
+  "completion_tokens": 5418,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "finished_at": "2026-12-10T01:20:54.097211+00:00",
+  "total_seconds": 88.55958466976881,
+  "trace_sha256": "b21a80d8604108b2bf3d468c1b599579a23df849663b9dcd33fe6b3565441261"
+}

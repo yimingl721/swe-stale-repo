@@ -1,0 +1,32 @@
+{
+  "task_id": "psf__requests-6028",
+  "condition": "current",
+  "repetition": 1,
+  "seed": 709453398,
+  "attempt_id": "0009.psf__requests-6028.current.r1",
+  "repo": "psf/requests",
+  "phase": "pilot",
+  "started_at": "2026-11-22T06:33:08.177235+00:00",
+  "protocol_sha256": "f3622902357c85e39991181e0d51a13b5c9e1bf2b62ceb87dd27d13a6460d444",
+  "success": false,
+  "status": "scored",
+  "termination": "protocol_error",
+  "agent_seconds": 83.88928701914847,
+  "shell_calls": 19,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 1,
+  "final_message": "",
+  "prompt_tokens": 189051,
+  "completion_tokens": 3163,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "requests/adapters.py.bak"
+  ],
+  "outside_source_allowlist": [
+    "requests/adapters.py.bak"
+  ],
+  "finished_at": "2026-11-22T06:34:32.738994+00:00",
+  "total_seconds": 84.56176815368235,
+  "trace_sha256": "8fa866d35562b1ff84667bb728c5ca6037133d6023ff2810a4d8b8cc9d964fdc"
+}

@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "current",
+  "repetition": 2,
+  "seed": 78509905,
+  "attempt_id": "0016.pydata__xarray-4629.current.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T05:42:14.843939+00:00",
+  "protocol_sha256": "dfafd963a3d81f5e0e3d038048e9daa06c1520fc4e05354482534f26a258e794",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 23.33682845532894,
+  "shell_calls": 14,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "To summarize the changes made:\n\n1. **Problem Identified**: In `/workspace/xarray/core/merge.py` line 504, the `merge_attrs` function was returning a direct reference to the first dataset's attributes dictionary when `combine_attrs='override'`, causing modifications to affect the source datasets.\n\n2. **Fix Applied**: Changed `return variable_attrs[0]` to `return dict(variable_attrs[0])` to ensure a copy is returned instead of a reference.\n\n3. **Verification Completed**:\n   - Reproduced the original bug \n   - Applied the minimal fix\n   - Verified the fix resolves the issue\n   - Ran all existing merge tests to ensure no regression\n   - Confirmed the behavior now matches the expected pattern used in other combine_attrs cases\n\nThe fix is minimal, targeted, and maintains consistency with the existing codebase patterns where `dict()` is used to create copies of dictionaries in similar situations.",
+  "prompt_tokens": 99694,
+  "completion_tokens": 2025,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T05:42:39.964946+00:00",
+  "total_seconds": 25.12101488560438,
+  "trace_sha256": "1dc676e7cfc41df3246dafb803ba04740bd0c4ae8f68a2f1d6917936aa1ba6ed"
+}

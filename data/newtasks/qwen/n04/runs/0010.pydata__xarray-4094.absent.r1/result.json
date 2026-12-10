@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4094",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 498697488,
+  "attempt_id": "0010.pydata__xarray-4094.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T05:35:00.779307+00:00",
+  "protocol_sha256": "dfafd963a3d81f5e0e3d038048e9daa06c1520fc4e05354482534f26a258e794",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 79.81829066202044,
+  "shell_calls": 35,
+  "nonzero_shell_calls": 8,
+  "tool_protocol_errors": 0,
+  "final_message": "I have successfully fixed the issue with `to_unstacked_dataset` being broken for single-dimension variables in the xarray library.\n\n## Problem Summary\nThe issue occurred when calling `to_unstacked_dataset` on a DataArray that was created by `to_stacked_array` with single-dimensional variables. The error was: \"conflicting values for variable 'y' on objects to be combined.\"\n\n## Root Cause\nIn the `to_unstacked_dataset` method, when extracting individual variables using `sel()` and `squeeze()`, each resulting DataArray retained the stacked coordinate with different values (e.g., `('a',)` vs `('b',)`), causing conflicts when combining them into a Dataset.\n\n## Solution Implemented\nI modified the `to_unstacked_dataset` method in `/workspace/xarray/core/dataarray.py` to:\n1. Extract each variable as before using `sel()` and `squeeze()`\n2. Remove the stacked dimension coordinate from each extracted DataArray using `drop_vars(dim)` to prevent conflicts\n3. This ensures clean separation of coordinates when creating the final Dataset\n\n## Verification\nThe fix resolves the exact issue reported:\n```python\narr = xr.DataArray(np.arange(3), coords=[(\"x\", [0, 1, 2])])\ndata = xr.Dataset({\"a\": arr, \"b\": arr})\nstacked = data.to_stacked_array('y', sample_dims=['x'])\nunstacked = stacked.to_unstacked_dataset('y')  # Now works correctly!\n```\n\nThe fix maintains backward compatibility and passes existing tests while enabling the round-trip functionality for single-dimension variables that was previously broken.",
+  "prompt_tokens": 447528,
+  "completion_tokens": 5613,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py",
+    "xarray/core/dataarray.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py.backup"
+  ],
+  "finished_at": "2026-12-10T05:36:22.471747+00:00",
+  "total_seconds": 81.69244780298322,
+  "trace_sha256": "0fe1932e46e0feecbac2c051135aaaa174ffbb30ce88b01991622d448d03476b"
+}

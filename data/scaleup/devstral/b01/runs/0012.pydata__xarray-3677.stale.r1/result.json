@@ -1,0 +1,42 @@
+{
+  "task_id": "pydata__xarray-3677",
+  "condition": "stale",
+  "repetition": 1,
+  "seed": 355168704,
+  "attempt_id": "0012.pydata__xarray-3677.stale.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-09T23:19:44.431730+00:00",
+  "protocol_sha256": "0e50f01fd5e02834ceca02742b1e78c50777155573ae544f524afadbd91dba96",
+  "success": false,
+  "status": "scored",
+  "termination": "context_limit",
+  "agent_seconds": 268.7071689302102,
+  "shell_calls": 35,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "",
+  "prompt_tokens": 727924,
+  "completion_tokens": 2799,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "debug_merge.py",
+    "fix_coerce_pandas.py",
+    "fix_dataset_merge.py",
+    "fix_merge.py",
+    "test_merge_bug/test_merge_bug.py",
+    "xarray/core/merge.py.bak"
+  ],
+  "outside_source_allowlist": [
+    "debug_merge.py",
+    "fix_coerce_pandas.py",
+    "fix_dataset_merge.py",
+    "fix_merge.py",
+    "test_merge_bug/test_merge_bug.py",
+    "xarray/core/merge.py.bak"
+  ],
+  "finished_at": "2026-12-09T23:24:14.867494+00:00",
+  "total_seconds": 270.4357709158212,
+  "trace_sha256": "d390d67da05db9cc7cc1288ab021830721ed98b2445d97eee41c5b1e268130bd"
+}

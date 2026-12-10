@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 381080623,
+  "attempt_id": "0014.pydata__xarray-4629.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T03:02:09.873475+00:00",
+  "protocol_sha256": "9e9c72652ec507708372fe7f6982f73bdb6b4b569bcf6dad172a0f68342f41ea",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 29.54762019496411,
+  "shell_calls": 16,
+  "nonzero_shell_calls": 3,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully fixed the bug in xarray's `merge` function where `combine_attrs='override'` was incorrectly sharing references to the original attributes dictionaries instead of creating copies.\n\n### Problem\nWhen using `xr.merge()` with `combine_attrs='override'`, attribute changes in the merged result were incorrectly reflected in the source datasets, because the function was returning a direct reference to the original dictionary instead of a copy.\n\n### Solution\nI made a minimal, targeted fix in `/workspace/xarray/core/merge.py` at line 504:\n\n**Changed from:**\n```python\nreturn variable_attrs[0]\n```\n\n**Changed to:**\n```python\nreturn dict(variable_attrs[0])\n```\n\nThis ensures that a copy of the dictionary is returned rather than a reference, making the behavior consistent with other `combine_attrs` options.\n\n### Verification\n1. ✅ Reproduced the original bug exactly as described\n2. ✅ Applied the minimal fix \n3. ✅ Verified the fix resolves the issue - source datasets are no longer affected when modifying merged attributes\n4. ✅ All existing merge tests (32 tests) continue to pass, ensuring no regressions\n\nThe fix is now ready and maintains full backward compatibility while resolving the reference sharing issue.",
+  "prompt_tokens": 124514,
+  "completion_tokens": 2414,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T03:02:41.524278+00:00",
+  "total_seconds": 31.650810308754444,
+  "trace_sha256": "ea998e190b5804a14b8eb137eacda39046e7d0ae9a17651c42b032cf8004d4c8"
+}

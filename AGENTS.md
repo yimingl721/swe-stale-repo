@@ -1,6 +1,6 @@
 # Instructions for the research controller
 
-Read `HANDOFF.md`, `README.md`, and `docs/EXPERIMENT.md` before continuing this project.
+Read `HANDOFF.md`, `README.md`, `docs/CONTROLLER.md`, and `docs/EXPERIMENT.md` before continuing this project.
 This file governs development of the experiment harness. Do not copy it, the handoff,
 gold patches, scoring artifacts, or controller logs into an evaluated task workspace.
 

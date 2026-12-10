@@ -1,0 +1,33 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 336427739,
+  "attempt_id": "0016.pydata__xarray-4629.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T11:26:01.419348+00:00",
+  "protocol_sha256": "f92b880b19e15dfca1105ca59e1db7d9ca8836383d5d328698ce747d5c402140",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 46.64078622125089,
+  "shell_calls": 7,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! Our fix has resolved the issue. The test shows that:\n1. Initially, xds1.a is 'b' and xds2.a is 'c'\n2. After merging with combine_attrs='override', xds3.a is correctly set to 'b' (from xds1)\n3. When we change xds3.a to 'd', it doesn't affect xds1.a, which remains 'b'\n\nThis confirms that our change to use `dict(variable_attrs[0])` instead of `variable_attrs[0]` in the override case creates a proper copy of the attributes dictionary, preventing unintended modifications to the original dataset's attributes.\n\nTo summarize the fix:\n1. We identified the issue in the `merge_attrs` function where the `combine_attrs == \"override\"` case was returning a reference to the original attributes dictionary instead of a copy.\n2. We modified the code to return `dict(variable_attrs[0])` instead of `variable_attrs[0]`, ensuring a copy is made.\n3. We verified the fix with a test that demonstrates the correct behavior.\n\nThe fix is minimal and focused on the specific issue reported, maintaining the expected behavior of the merge function while preventing unintended side effects.",
+  "prompt_tokens": 54911,
+  "completion_tokens": 1003,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "test_merge_fix.py",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    "test_merge_fix.py"
+  ],
+  "finished_at": "2026-12-10T11:26:49.821818+00:00",
+  "total_seconds": 48.40247571002692,
+  "trace_sha256": "e04760b9f3438ec20df4efcd7c70dc5b3fb48d78586be59476c6f247f9aebf71"
+}

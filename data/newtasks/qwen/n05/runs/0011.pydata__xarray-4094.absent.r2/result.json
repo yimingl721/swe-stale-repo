@@ -1,0 +1,32 @@
+{
+  "task_id": "pydata__xarray-4094",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 589445729,
+  "attempt_id": "0011.pydata__xarray-4094.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T06:28:18.430599+00:00",
+  "protocol_sha256": "3efd4b5f4f3f0d2edaafef8c072787c7c52c5debf11b83e1df3907bbd8287167",
+  "success": false,
+  "status": "scored",
+  "termination": "context_limit",
+  "agent_seconds": 89.4258599029854,
+  "shell_calls": 31,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "",
+  "prompt_tokens": 436716,
+  "completion_tokens": 6579,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "xarray/core/dataarray.py.backup"
+  ],
+  "outside_source_allowlist": [
+    "xarray/core/dataarray.py.backup"
+  ],
+  "finished_at": "2026-12-10T06:29:50.030370+00:00",
+  "total_seconds": 91.59978054650128,
+  "trace_sha256": "381d352145e57635f614f5e8a5c3e8dce2e5965d0221c65a5cf300cfba919753"
+}

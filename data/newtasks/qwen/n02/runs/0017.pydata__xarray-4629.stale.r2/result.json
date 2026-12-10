@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 336427739,
+  "attempt_id": "0017.pydata__xarray-4629.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T03:55:17.147991+00:00",
+  "protocol_sha256": "e6fec310df537da97b09df816cff3c8c9b01e0e85325cb7adc8c25caad313ece",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 29.04304592870176,
+  "shell_calls": 20,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully fixed the bug in xarray's `merge` function where `combine_attrs='override'` was not properly copying attributes but instead referencing them from the first object.\n\n### Problem Analysis\nThe issue was in `/workspace/xarray/core/merge.py` at line 505. When `combine_attrs='override'`, the code was returning `variable_attrs[0]` directly instead of creating a copy with `dict(variable_attrs[0])`. This caused all merged datasets to share the same attribute dictionary reference, so modifications to one would affect the others.\n\n### Fix Applied\nI changed line 505 in `/workspace/xarray/core/merge.py` from:\n```python\nreturn variable_attrs[0]\n```\nto:\n```python\nreturn dict(variable_attrs[0])\n```\n\nThis ensures that when `combine_attrs='override'` is used, the attributes are properly copied rather than shared, making each dataset's attributes independent.\n\n### Verification\n1. **Reproduced the original bug**: Confirmed that before the fix, modifying merged attributes affected the source datasets\n2. **Applied the fix**: Made the minimal necessary change to copy the dictionary\n3. **Verified the fix works**: After the fix, modifying merged attributes no longer affects source datasets\n4. **Ran existing tests**: All merge-related tests continue to pass, ensuring no regression\n\nThe fix is minimal, targeted, and follows the same pattern already used in other `combine_attrs` cases like `no_conflicts`, ensuring consistency across the codebase.",
+  "prompt_tokens": 99195,
+  "completion_tokens": 2750,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py",
+    "xarray/core/merge.py.bak"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py.bak"
+  ],
+  "finished_at": "2026-12-10T03:55:48.118547+00:00",
+  "total_seconds": 30.97056271787733,
+  "trace_sha256": "133a70a18e4ec5101924588e8a5919c7869285cd3036b1a3a618e24300fa5d42"
+}

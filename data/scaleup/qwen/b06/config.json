@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "seed": 20261215,
+  "repetitions": 2,
+  "model": {
+    "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "base_url": "http://127.0.0.1:18765/v1",
+    "api_key_env": "STALE_MODEL_API_KEY",
+    "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+    "vllm_version": "0.29.0",
+    "deployment_record": "Gandalf gandalf.cs.nor.ou.edu; GPU 4 RTX PRO 6000 Blackwell Max-Q 97887 MiB; driver 580.95.05; host CUDA toolkit 12.4, isolated torch 2.13.0+cu130; BF16, no quantization, TP=1, max_model_len=32768, max_num_seqs=1, qwen3_xml tool parser, Triton MoE backend, VLLM_USE_FLASHINFER_SAMPLER=0 (native sampler), server seed=20261119, prefix cache disabled; model and tokenizer revision b2cff646eb4bb1d68355c01b18ae02e7cf42d120; model path /scr/yliu/cs5213/artifacts/models/qwen3-coder-30b-a3b-instruct; server log /scr/yliu/cs5213/artifacts/exposure/qwen-server.log; local loopback port 18765; Bubblewrap 0.6.1 task isolation. Separate exploratory protocol: 60-step cap chosen after independent requests calibration found five 40-step terminations; all other limits retained. GPU 5 serves a concurrent Devstral exposure schedule. SCALE-UP 2026-12-09: same settings, served on GPU 6 (TP=1), server log /scr/yliu/cs5213/artifacts/exposure-scaleup/qwen/server.log.",
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "repetition_penalty": 1.05,
+    "max_completion_tokens": 2048
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "command_seconds": 60,
+    "max_steps": 60,
+    "max_total_completion_tokens": 16384,
+    "max_observation_chars": 12000,
+    "max_log_bytes": 2000000,
+    "memory": "4g",
+    "cpus": 2
+  },
+  "sandbox_backend": "bubblewrap",
+  "study_label": "Post-hoc guide-in-prompt scale-up 2026-12-09, qwen, schedule 06 of 10; separate from all earlier schedules",
+  "guide_in_prompt": true
+}

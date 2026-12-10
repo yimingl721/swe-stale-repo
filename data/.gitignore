@@ -1,0 +1,4 @@
+# Raw attempts are part of the replication package; override the repo-wide ignore rules.
+!runs/
+!*-runs/
+!*.lock.json

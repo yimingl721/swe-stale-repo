@@ -1,0 +1,33 @@
+{
+  "acceptance": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_empty_name_not_allowed --junitxml=/tmp/stale-36d5856826bc4da19c129f8fe1346726.xml",
+    "returncode": 0,
+    "timed_out": false,
+    "output": ".                                                                        [100%]\n----- generated xml file: /tmp/stale-36d5856826bc4da19c129f8fe1346726.xml ------\n1 passed in 0.05s\n",
+    "output_limit_reached": false,
+    "seconds": 0.3050568150356412,
+    "counts": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "passed": true
+  },
+  "regression": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_dotted_name_not_allowed tests/test_blueprints.py::test_dotted_names_from_app tests/test_blueprints.py::test_empty_url_defaults tests/test_blueprints.py::test_route_decorator_custom_endpoint 'tests/test_blueprints.py::test_blueprint_prefix_slash[-/-/]' --junitxml=/tmp/stale-fd7e697765ea4938b4e18151804fbb79.xml",
+    "returncode": 1,
+    "timed_out": false,
+    "output": ".FFFF                                                                    [100%]\n=================================== FAILURES ===================================\n__________________________ test_dotted_names_from_app __________________________\n\napp = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>\n\n    def test_dotted_names_from_app(app, client):\n        test = flask.Blueprint(\"test\", __name__)\n    \n        @app.route(\"/\")\n        def app_index():\n            return flask.url_for(\"test.index\")\n    \n>       @test.route(\"/test/\")\n\ntests/test_blueprints.py:271: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/flask/scaffold.py:48: in wrapper_func\n    self._check_setup_finished(f_name)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <Blueprint 'test'>, f_name = 'route'\n\n    def _check_setup_finished(self, f_name: str) -> None:\n>       raise NotImplementedError\nE       NotImplementedError\n\nsrc/flask/scaffold.py:228: NotImplementedError\n___________________________ test_empty_url_defaults ____________________________\n\napp = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>\n\n    def test_empty_url_defaults(app, client):\n        bp = flask.Blueprint(\"bp\", __name__)\n    \n>       @bp.route(\"/\", defaults={\"page\": 1})\n\ntests/test_blueprints.py:284: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/flask/scaffold.py:48: in wrapper_func\n    self._check_setup_finished(f_name)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <Blueprint 'bp'>, f_name = 'route'\n\n    def _check_setup_finished(self, f_name: str) -> None:\n>       raise NotImplementedError\nE       NotImplementedError\n\nsrc/flask/scaffold.py:228: NotImplementedError\n_____________________ test_route_decorator_custom_endpoint _____________________\n\napp = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>\n\n    def test_route_decorator_custom_endpoint(app, client):\n        bp = flask.Blueprint(\"bp\", __name__)\n    \n>       @bp.route(\"/foo\")\n\ntests/test_blueprints.py:298: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/flask/scaffold.py:48: in wrapper_func\n    self._check_setup_finished(f_name)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <Blueprint 'bp'>, f_name = 'route'\n\n    def _check_setup_finished(self, f_name: str) -> None:\n>       raise NotImplementedError\nE       NotImplementedError\n\nsrc/flask/scaffold.py:228: NotImplementedError\n______________________ test_blueprint_prefix_slash[-/-/] _______________________\n\napp = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>\nprefix = '', rule = '/', url = '/'\n\n    @pytest.mark.parametrize(\n        (\"prefix\", \"rule\", \"url\"),\n        (\n            (\"\", \"/\", \"/\"),\n            (\"/\", \"\", \"/\"),\n            (\"/\", \"/\", \"/\"),\n            (\"/foo\", \"\", \"/foo\"),\n            (\"/foo/\", \"\", \"/foo/\"),\n            (\"\", \"/bar\", \"/bar\"),\n            (\"/foo/\", \"/bar\", \"/foo/bar\"),\n            (\"/foo/\", \"bar\", \"/foo/bar\"),\n            (\"/foo\", \"/bar\", \"/foo/bar\"),\n            (\"/foo/\", \"//bar\", \"/foo/bar\"),\n            (\"/foo//\", \"/bar\", \"/foo/bar\"),\n        ),\n    )\n    def test_blueprint_prefix_slash(app, client, prefix, rule, url):\n        bp = flask.Blueprint(\"test\", __name__, url_prefix=prefix)\n    \n>       @bp.route(rule)\n\ntests/test_blueprints.py:123: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/flask/scaffold.py:48: in wrapper_func\n    self._check_setup_finished(f_name)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <Blueprint 'test'>, f_name = 'route'\n\n    def _check_setup_finished(self, f_name: str) -> None:\n>       raise NotImplementedError\nE       NotImplementedError\n\nsrc/flask/scaffold.py:228: NotImplementedError\n----- generated xml file: /tmp/stale-fd7e697765ea4938b4e18151804fbb79.xml ------\n=========================== short test summary info ============================\nFAILED tests/test_blueprints.py::test_dotted_names_from_app - NotImplementedE...\nFAILED tests/test_blueprints.py::test_empty_url_defaults - NotImplementedError\nFAILED tests/test_blueprints.py::test_route_decorator_custom_endpoint - NotIm...\nFAILED tests/test_blueprints.py::test_blueprint_prefix_slash[-/-/] - NotImple...\n4 failed, 1 passed in 0.10s\n",
+    "output_limit_reached": false,
+    "seconds": 0.3248280147090554,
+    "counts": {
+      "tests": 5,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0
+    },
+    "passed": false
+  },
+  "passed": false
+}

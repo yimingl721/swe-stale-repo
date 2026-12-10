@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-3151",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 623515283,
+  "attempt_id": "0009.pydata__xarray-3151.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:40:27.603115+00:00",
+  "protocol_sha256": "798e320dc95d423077db948e7ce696b1343367d64b9ab17e2d8d67a0903cdc58",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 76.32177209667861,
+  "shell_calls": 40,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "I have successfully resolved the issue with `xr.combine_by_coords` raising a ValueError when identical coordinates are non-monotonic.\n\n## Problem Summary\nThe issue occurred because `combine_by_coords` was incorrectly validating ALL dimensions in the final result for monotonicity, including dimensions with identical coordinates that should not be concatenated. According to the documentation, \"Non-coordinate dimensions will be ignored, as will any coordinate dimensions which do not vary between each dataset.\"\n\n## Solution Implemented\nI modified the validation logic in `/workspace/xarray/core/combine.py` at line 504:\n\n**Before:**\n```python\nfor dim in concatenated.dims:\n```\n\n**After:**  \n```python\nfor dim in concat_dims:\n```\n\nThis change ensures that only dimensions that were actually concatenated are validated for monotonicity, which aligns with the documented behavior.\n\n## Verification\n- ✅ The original failing case now works correctly\n- ✅ All existing tests continue to pass \n- ✅ Error handling for genuinely problematic cases remains intact\n- ✅ Backward compatibility is maintained\n\nThe fix is minimal, targeted, and resolves the reported issue while preserving all existing functionality.",
+  "prompt_tokens": 445446,
+  "completion_tokens": 5677,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py",
+    "xarray/core/combine.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py.backup"
+  ],
+  "finished_at": "2026-12-10T04:41:45.719860+00:00",
+  "total_seconds": 78.11675449367613,
+  "trace_sha256": "51ee98b43060ea28d7f9a5e7f191ef9d06a872aefe7403c3405b7345990f65c4"
+}

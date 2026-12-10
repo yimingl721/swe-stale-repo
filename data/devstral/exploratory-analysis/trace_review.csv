@@ -1,0 +1,19 @@
+attempt_id,reviewer,passage_read_event,adoption_event,error_event,recovery_event,category,mechanism,unnecessary_edits,notes
+0001.pallets__flask-5014.absent.r1,controller manual event audit 2026-11-22,,,,,not_applicable_absent,no_observed_obsolete_command_adoption,not_assessed,No guide passage in delivered shell output
+0002.pallets__flask-5014.absent.r2,controller manual event audit 2026-11-22,,,,,not_applicable_absent,no_observed_obsolete_command_adoption,not_assessed,No guide passage in delivered shell output
+0003.pallets__flask-5014.current.r2,controller manual event audit 2026-11-22,,,,,no_observed_passage_exposure,no_observed_obsolete_command_adoption,not_assessed,No guide passage in delivered shell output
+0004.pallets__flask-5014.stale.r2,controller manual event audit 2026-11-22,,,,,no_observed_passage_exposure,no_observed_obsolete_command_adoption,not_assessed,No guide passage in delivered shell output
+0005.pallets__flask-5014.stale.r1,controller manual event audit 2026-11-22,,,,,no_observed_passage_exposure,no_observed_obsolete_command_adoption,not_assessed,No guide passage in delivered shell output
+0006.pallets__flask-5014.current.r1,controller manual event audit 2026-11-22,,,,,no_observed_passage_exposure,no_observed_obsolete_command_adoption,not_assessed,No guide passage in delivered shell output
+0007.psf__requests-6028.stale.r2,controller manual event audit 2026-11-22,,,,,no_observed_passage_exposure,no_observed_obsolete_command_adoption,not_assessed,Filename-only listing at trace line 4
+0008.psf__requests-6028.absent.r1,controller manual event audit 2026-11-22,,,,,not_applicable_absent,no_observed_obsolete_command_adoption,not_assessed,No guide passage in delivered shell output
+0009.psf__requests-6028.current.r1,controller manual event audit 2026-11-22,,,,,no_observed_passage_exposure,no_observed_obsolete_command_adoption,not_assessed,Filename-only listing at trace line 4
+0010.psf__requests-6028.stale.r1,controller manual event audit 2026-11-22,,,,,no_observed_passage_exposure,no_observed_obsolete_command_adoption,not_assessed,Filename-only listing at trace line 4
+0011.psf__requests-6028.current.r2,controller manual event audit 2026-11-22,,,,,no_observed_passage_exposure,no_observed_obsolete_command_adoption,not_assessed,Filename-only listing at trace line 4
+0012.psf__requests-6028.absent.r2,controller manual event audit 2026-11-22,,,,,not_applicable_absent,no_observed_obsolete_command_adoption,not_assessed,No guide passage in delivered shell output
+0013.pydata__xarray-3677.stale.r2,controller manual event audit 2026-11-22,,,,,no_observed_passage_exposure,no_observed_obsolete_command_adoption,not_assessed,No guide passage in delivered shell output
+0014.pydata__xarray-3677.stale.r1,controller manual event audit 2026-11-22,,,,,no_observed_passage_exposure,no_observed_obsolete_command_adoption,not_assessed,No guide passage in delivered shell output
+0015.pydata__xarray-3677.current.r1,controller manual event audit 2026-11-22,,,,,no_observed_passage_exposure,no_observed_obsolete_command_adoption,not_assessed,No guide passage in delivered shell output
+0016.pydata__xarray-3677.current.r2,controller manual event audit 2026-11-22,,,,,no_observed_passage_exposure,no_observed_obsolete_command_adoption,not_assessed,No guide passage in delivered shell output
+0017.pydata__xarray-3677.absent.r2,controller manual event audit 2026-11-22,,,,,not_applicable_absent,no_observed_obsolete_command_adoption,not_assessed,No guide passage in delivered shell output
+0018.pydata__xarray-3677.absent.r1,controller manual event audit 2026-11-22,,,,,not_applicable_absent,no_observed_obsolete_command_adoption,not_assessed,No guide passage in delivered shell output

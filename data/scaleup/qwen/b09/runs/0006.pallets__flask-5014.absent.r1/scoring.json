@@ -1,0 +1,33 @@
+{
+  "acceptance": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_empty_name_not_allowed --junitxml=/tmp/stale-c76baab254ff4f06ae465e2354ca6a51.xml",
+    "returncode": 1,
+    "timed_out": false,
+    "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________ test_empty_name_not_allowed __________________________\n\napp = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>\n\n    def test_empty_name_not_allowed(app, client):\n>       with pytest.raises(ValueError):\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntests/test_blueprints.py:260: Failed\n----- generated xml file: /tmp/stale-c76baab254ff4f06ae465e2354ca6a51.xml ------\n=========================== short test summary info ============================\nFAILED tests/test_blueprints.py::test_empty_name_not_allowed - Failed: DID NO...\n1 failed in 0.06s\n",
+    "output_limit_reached": false,
+    "seconds": 0.28480830043554306,
+    "counts": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "passed": false
+  },
+  "regression": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_dotted_name_not_allowed tests/test_blueprints.py::test_dotted_names_from_app tests/test_blueprints.py::test_empty_url_defaults tests/test_blueprints.py::test_route_decorator_custom_endpoint 'tests/test_blueprints.py::test_blueprint_prefix_slash[-/-/]' --junitxml=/tmp/stale-a9345a3422734b54a7efdb7a2fc09540.xml",
+    "returncode": 0,
+    "timed_out": false,
+    "output": ".....                                                                    [100%]\n----- generated xml file: /tmp/stale-a9345a3422734b54a7efdb7a2fc09540.xml ------\n5 passed in 0.06s\n",
+    "output_limit_reached": false,
+    "seconds": 0.2850121473893523,
+    "counts": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "passed": true
+  },
+  "passed": false
+}

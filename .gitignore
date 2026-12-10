@@ -8,3 +8,4 @@ runs/
 study/
 *.lock.json
 !configs/*.example.json
+verify-output/

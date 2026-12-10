@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-3151",
+  "condition": "current",
+  "repetition": 2,
+  "seed": 73836453,
+  "attempt_id": "0029.pydata__xarray-3151.current.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T09:35:24.992842+00:00",
+  "protocol_sha256": "c9f8054d39e91bd89790f6d06508cbe2d6253a1ba14ee5965bf506a74bb474a7",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 240.6955135622993,
+  "shell_calls": 14,
+  "nonzero_shell_calls": 3,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! The test passes. Let's summarize what we did:\n\n1. We identified that the issue was in the `combine_by_coords` function where it was requiring monotonicity for all coordinate dimensions, even those that didn't vary between datasets.\n\n2. We modified the code to:\n   - Skip the monotonicity check for coordinate dimensions that don't vary between datasets\n   - Only check monotonicity for dimensions that actually vary between datasets\n\n3. We tested our fix with both:\n   - The provided example case that was failing\n   - The existing test suite to ensure we didn't break anything\n\nThe fix is minimal and focused on the specific issue: allowing non-monotonic coordinates when they are identical across all datasets. This matches the documented behavior that states \"Non-coordinate dimensions will be ignored, as will any coordinate dimensions which do not vary between each dataset.\"\n\nThe fix is now complete and working as expected. Would you like me to explain any part of the solution in more detail?",
+  "prompt_tokens": 150573,
+  "completion_tokens": 1982,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "fix_combine.py",
+    "xarray/core/combine.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "fix_combine.py"
+  ],
+  "finished_at": "2026-12-10T09:39:27.417831+00:00",
+  "total_seconds": 242.42499555367976,
+  "trace_sha256": "a39044e26d8b6af89e454b0535243a7273e87df003d0b62a56831c8e488285e6"
+}

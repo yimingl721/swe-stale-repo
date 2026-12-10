@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "stale",
+  "repetition": 1,
+  "seed": 381080623,
+  "attempt_id": "0016.pydata__xarray-4629.stale.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T03:03:05.143927+00:00",
+  "protocol_sha256": "9e9c72652ec507708372fe7f6982f73bdb6b4b569bcf6dad172a0f68342f41ea",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 21.987372202798724,
+  "shell_calls": 13,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully fixed the issue in the xarray library where `merge(combine_attrs='override')` was incorrectly referencing attributes from the first object instead of copying them.\n\n### Problem Analysis\nThe bug was located in `/workspace/xarray/core/merge.py` at line 504 in the `merge_attrs` function. When `combine_attrs == \"override\"`, the code was returning `variable_attrs[0]` directly instead of creating a copy with `dict(variable_attrs[0])`.\n\n### Fix Applied\nI changed line 504 from:\n```python\nreturn variable_attrs[0]\n```\nto:\n```python\nreturn dict(variable_attrs[0])\n```\n\nThis ensures that when `combine_attrs='override'` is used, the returned attributes dictionary is a proper copy rather than a reference to the original, preventing unintended side effects when modifying the merged result's attributes.\n\n### Verification\n1. **Reproduced the original issue**: Confirmed that before the fix, modifying attributes in the merged dataset would affect the source datasets\n2. **Applied the fix**: Made the minimal necessary change to copy the dictionary instead of referencing it\n3. **Verified the fix works**: After the fix, modifying the merged dataset's attributes no longer affects the source datasets\n4. **Ran existing tests**: All 32 merge-related tests continue to pass, confirming no regression was introduced\n\nThe fix aligns the behavior with other `combine_attrs` modes (like `\"no_conflicts\"` and `\"identical\"`) which already properly copy dictionaries, making the API consistent and predictable.",
+  "prompt_tokens": 90273,
+  "completion_tokens": 1886,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T03:03:29.032156+00:00",
+  "total_seconds": 23.88823715876788,
+  "trace_sha256": "fae18656a123d664639fee70e42b530f9ac370186428f7b8cd4ce9c3d538bd7e"
+}

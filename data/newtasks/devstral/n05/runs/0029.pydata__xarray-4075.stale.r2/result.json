@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 501184381,
+  "attempt_id": "0029.pydata__xarray-4075.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T10:19:51.123251+00:00",
+  "protocol_sha256": "0dc50bbc1115163b7379511a9562af021a422687483f8cb484cf81d7c3285587",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 123.28532598167658,
+  "shell_calls": 9,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "All tests pass successfully! The fix we implemented resolves the issue with boolean weights in the weighted mean calculation. Here's a summary of what we did:\n\n1. We identified that the issue was in the `_sum_of_weights` method of the `Weighted` class in `/workspace/xarray/core/weighted.py`.\n2. The problem occurred because when using boolean weights, the dot product operation between the mask and weights returned a boolean result instead of a numeric value.\n3. We fixed the issue by converting the boolean weights to float before performing the dot product operation:\n   ```python\n   sum_of_weights = self._reduce(mask, self.weights.astype(float), dim=dim, skipna=False)\n   ```\n4. We verified the fix by testing both the specific case mentioned in the bug report and running the full test suite.\n\nThe fix ensures that boolean weights are properly handled in weighted mean calculations while maintaining backward compatibility with existing numeric weight types. The solution is minimal and focused on the specific issue without requiring changes to other parts of the codebase.",
+  "prompt_tokens": 71025,
+  "completion_tokens": 838,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T10:21:55.845605+00:00",
+  "total_seconds": 124.72236012853682,
+  "trace_sha256": "3492b41ebd4508db54971ee2bce531f625e152c7efe5cbf18b2a45cbc75cc8f5"
+}

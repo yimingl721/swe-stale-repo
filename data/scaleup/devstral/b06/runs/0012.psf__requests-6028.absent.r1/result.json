@@ -1,0 +1,36 @@
+{
+  "task_id": "psf__requests-6028",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 97216319,
+  "attempt_id": "0012.psf__requests-6028.absent.r1",
+  "repo": "psf/requests",
+  "phase": "pilot",
+  "started_at": "2026-12-10T03:37:12.391545+00:00",
+  "protocol_sha256": "7af580c9f705109c3a23bb53cd5351ca8562f011e933d4060bdc9600852391f2",
+  "success": false,
+  "status": "scored",
+  "termination": "protocol_error",
+  "agent_seconds": 191.02144997753203,
+  "shell_calls": 22,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 1,
+  "final_message": "",
+  "prompt_tokens": 187826,
+  "completion_tokens": 4300,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "requests/auth.py",
+    "test_fix.py",
+    "test_proxy.py"
+  ],
+  "outside_source_allowlist": [
+    "requests/auth.py",
+    "test_fix.py",
+    "test_proxy.py"
+  ],
+  "finished_at": "2026-12-10T03:40:24.337482+00:00",
+  "total_seconds": 191.94594175275415,
+  "trace_sha256": "8e0b67b6c93ba4bfc92188a1db90a69baf7a4991eb25f221770926cdac5583b2"
+}

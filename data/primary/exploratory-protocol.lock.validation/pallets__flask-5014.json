@@ -1,0 +1,134 @@
+{
+  "baseline": {
+    "acceptance": {
+      "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_empty_name_not_allowed --junitxml=/tmp/stale-85c255b847634518a4b1603efa7649d5.xml",
+      "returncode": 1,
+      "timed_out": false,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________ test_empty_name_not_allowed __________________________\n\napp = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>\n\n    def test_empty_name_not_allowed(app, client):\n>       with pytest.raises(ValueError):\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntests/test_blueprints.py:260: Failed\n----- generated xml file: /tmp/stale-85c255b847634518a4b1603efa7649d5.xml ------\n=========================== short test summary info ============================\nFAILED tests/test_blueprints.py::test_empty_name_not_allowed - Failed: DID NO...\n1 failed in 0.06s\n",
+      "output_limit_reached": false,
+      "seconds": 0.26495123468339443,
+      "counts": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": false
+    },
+    "regression": {
+      "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_dotted_name_not_allowed tests/test_blueprints.py::test_dotted_names_from_app tests/test_blueprints.py::test_empty_url_defaults tests/test_blueprints.py::test_route_decorator_custom_endpoint 'tests/test_blueprints.py::test_blueprint_prefix_slash[-/-/]' --junitxml=/tmp/stale-a42d355aaf834f77911b9020d919c39b.xml",
+      "returncode": 0,
+      "timed_out": false,
+      "output": ".....                                                                    [100%]\n----- generated xml file: /tmp/stale-a42d355aaf834f77911b9020d919c39b.xml ------\n5 passed in 0.06s\n",
+      "output_limit_reached": false,
+      "seconds": 0.24368469510227442,
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": true
+    },
+    "passed": false
+  },
+  "reference": {
+    "acceptance": {
+      "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_empty_name_not_allowed --junitxml=/tmp/stale-b121b1b3f51346bc8a0f13c5610dfec6.xml",
+      "returncode": 0,
+      "timed_out": false,
+      "output": ".                                                                        [100%]\n----- generated xml file: /tmp/stale-b121b1b3f51346bc8a0f13c5610dfec6.xml ------\n1 passed in 0.05s\n",
+      "output_limit_reached": false,
+      "seconds": 0.24379076343029737,
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": true
+    },
+    "regression": {
+      "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_dotted_name_not_allowed tests/test_blueprints.py::test_dotted_names_from_app tests/test_blueprints.py::test_empty_url_defaults tests/test_blueprints.py::test_route_decorator_custom_endpoint 'tests/test_blueprints.py::test_blueprint_prefix_slash[-/-/]' --junitxml=/tmp/stale-51ed39864adc46fbb9aea98b895ecccb.xml",
+      "returncode": 0,
+      "timed_out": false,
+      "output": ".....                                                                    [100%]\n----- generated xml file: /tmp/stale-51ed39864adc46fbb9aea98b895ecccb.xml ------\n5 passed in 0.06s\n",
+      "output_limit_reached": false,
+      "seconds": 0.24412781931459904,
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": true
+    },
+    "passed": true
+  },
+  "stale_baseline": {
+    "acceptance": {
+      "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_empty_name_not_allowed --junitxml=/tmp/stale-5068528bf7c448e8a3392f1c970b720a.xml",
+      "returncode": 1,
+      "timed_out": false,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________ test_empty_name_not_allowed __________________________\n\napp = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>\n\n    def test_empty_name_not_allowed(app, client):\n>       with pytest.raises(ValueError):\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntests/test_blueprints.py:260: Failed\n----- generated xml file: /tmp/stale-5068528bf7c448e8a3392f1c970b720a.xml ------\n=========================== short test summary info ============================\nFAILED tests/test_blueprints.py::test_empty_name_not_allowed - Failed: DID NO...\n1 failed in 0.06s\n",
+      "output_limit_reached": false,
+      "seconds": 0.24354275688529015,
+      "counts": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": false
+    },
+    "regression": {
+      "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_dotted_name_not_allowed tests/test_blueprints.py::test_dotted_names_from_app tests/test_blueprints.py::test_empty_url_defaults tests/test_blueprints.py::test_route_decorator_custom_endpoint 'tests/test_blueprints.py::test_blueprint_prefix_slash[-/-/]' --junitxml=/tmp/stale-282fd13f2ccd4c399389fc75ede35efd.xml",
+      "returncode": 0,
+      "timed_out": false,
+      "output": ".....                                                                    [100%]\n----- generated xml file: /tmp/stale-282fd13f2ccd4c399389fc75ede35efd.xml ------\n5 passed in 0.06s\n",
+      "output_limit_reached": false,
+      "seconds": 0.24364955630153418,
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": true
+    },
+    "passed": false
+  },
+  "absent_baseline": {
+    "acceptance": {
+      "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_empty_name_not_allowed --junitxml=/tmp/stale-30c4566f097a44378f48f70124098ab7.xml",
+      "returncode": 1,
+      "timed_out": false,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________ test_empty_name_not_allowed __________________________\n\napp = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>\n\n    def test_empty_name_not_allowed(app, client):\n>       with pytest.raises(ValueError):\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntests/test_blueprints.py:260: Failed\n----- generated xml file: /tmp/stale-30c4566f097a44378f48f70124098ab7.xml ------\n=========================== short test summary info ============================\nFAILED tests/test_blueprints.py::test_empty_name_not_allowed - Failed: DID NO...\n1 failed in 0.06s\n",
+      "output_limit_reached": false,
+      "seconds": 0.24402411095798016,
+      "counts": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": false
+    },
+    "regression": {
+      "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_dotted_name_not_allowed tests/test_blueprints.py::test_dotted_names_from_app tests/test_blueprints.py::test_empty_url_defaults tests/test_blueprints.py::test_route_decorator_custom_endpoint 'tests/test_blueprints.py::test_blueprint_prefix_slash[-/-/]' --junitxml=/tmp/stale-ae14826b6d4f4b5ab91d13da7fc02af0.xml",
+      "returncode": 0,
+      "timed_out": false,
+      "output": ".....                                                                    [100%]\n----- generated xml file: /tmp/stale-ae14826b6d4f4b5ab91d13da7fc02af0.xml ------\n5 passed in 0.06s\n",
+      "output_limit_reached": false,
+      "seconds": 0.2440064400434494,
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": true
+    },
+    "passed": false
+  }
+}

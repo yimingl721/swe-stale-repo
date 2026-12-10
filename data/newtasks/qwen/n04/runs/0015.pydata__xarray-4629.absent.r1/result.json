@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 987567991,
+  "attempt_id": "0015.pydata__xarray-4629.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T05:41:39.508384+00:00",
+  "protocol_sha256": "dfafd963a3d81f5e0e3d038048e9daa06c1520fc4e05354482534f26a258e794",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 33.54765286669135,
+  "shell_calls": 22,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI successfully identified and fixed the bug in xarray's `merge` function where `combine_attrs='override'` was not properly copying attributes but instead creating references to the original attributes dictionary.\n\n### Problem Analysis\nThe issue was in `/workspace/xarray/core/merge.py` at line 504 in the `merge_attrs` function. When `combine_attrs == \"override\"`, the code was returning `variable_attrs[0]` directly instead of `dict(variable_attrs[0])`, causing the merged result to reference the same dictionary object as the first source dataset's attributes.\n\n### Fix Applied\nI changed line 504 from:\n```python\nreturn variable_attrs[0]\n```\nto:\n```python\nreturn dict(variable_attrs[0])\n```\n\nThis ensures that when `combine_attrs='override'` is used, the attributes are properly copied rather than referenced, allowing modifications to the merged result's attributes without affecting the source datasets.\n\n### Verification\n1. **Reproduced the original issue**: Confirmed that before the fix, modifying `xds3.attrs['a']` would also change `xds1.attrs['a']`\n2. **Verified the fix**: After the fix, modifying `xds3.attrs['a']` no longer affects `xds1.attrs['a']` \n3. **Regression testing**: Ran all existing merge-related tests to ensure no functionality was broken\n4. **Behavior preservation**: The override behavior still correctly uses attributes from the first dataset as intended\n\nThe fix is minimal, targeted, and maintains backward compatibility while resolving the attribute reference issue described in the bug report.",
+  "prompt_tokens": 188357,
+  "completion_tokens": 2594,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T05:42:14.843453+00:00",
+  "total_seconds": 35.33507760241628,
+  "trace_sha256": "c272a16410fda182dff618f234e22e07246590391d8b39554670f41c838b8c20"
+}

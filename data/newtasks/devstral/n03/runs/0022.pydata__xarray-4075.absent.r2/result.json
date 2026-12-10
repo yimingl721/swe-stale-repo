@@ -1,0 +1,37 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 66684340,
+  "attempt_id": "0022.pydata__xarray-4075.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T09:45:34.936667+00:00",
+  "protocol_sha256": "d84a929e5092813dadb8c4d1bc272ddf649561e0d585be8c1dfde8e7583e8a37",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 565.3270359039307,
+  "shell_calls": 27,
+  "nonzero_shell_calls": 3,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! The fix works as expected. The weighted mean now correctly returns `1.` when using boolean weights `[1, 1, 0]` with data `[1., 1., 1.]`.\n\nTo summarize the changes made:\n1. We modified the `_sum_of_weights` method in `/workspace/xarray/core/weighted.py` to convert boolean weights to float64 before calculating the sum of weights.\n2. This ensures that the dot product operation returns a numeric value rather than a boolean, which fixes the issue with weighted mean calculations using boolean weights.\n\nThe fix is minimal and focused on the specific issue, and our comprehensive tests verify that it works correctly for various scenarios.",
+  "prompt_tokens": 347753,
+  "completion_tokens": 3445,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "debug_mixed_weights.py",
+    "test_weighted_mean.py",
+    "test_weighted_mean_comprehensive.py",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    "debug_mixed_weights.py",
+    "test_weighted_mean.py",
+    "test_weighted_mean_comprehensive.py"
+  ],
+  "finished_at": "2026-12-10T09:55:01.726061+00:00",
+  "total_seconds": 566.7894011568278,
+  "trace_sha256": "a9e1c565b859cbb41d9849464ac318f3d2791567212e69398fc29c912f8e4b0d"
+}

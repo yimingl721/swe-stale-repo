@@ -1,0 +1,35 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 1067845710,
+  "attempt_id": "0034.pydata__xarray-4075.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T10:51:25.222814+00:00",
+  "protocol_sha256": "92889c77956a6357a4e0928ccb61ac434f3d9b65aa665e3d6ee680eb61cff7f0",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 215.95802306290716,
+  "shell_calls": 15,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "The fix is working correctly. The weighted mean now returns the expected value of 1.0 when using boolean weights.",
+  "prompt_tokens": 167547,
+  "completion_tokens": 2426,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "test_weighted_mean.py",
+    "test_weighted_mean_comprehensive.py",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    "test_weighted_mean.py",
+    "test_weighted_mean_comprehensive.py"
+  ],
+  "finished_at": "2026-12-10T10:55:02.580992+00:00",
+  "total_seconds": 217.3581845127046,
+  "trace_sha256": "224ca9299644a086d4e39ed1ca89ab5cc64d68eac736b1260a5d2a3b9a964ccf"
+}

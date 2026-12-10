@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 64208793,
+  "attempt_id": "0023.pydata__xarray-4075.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T11:31:55.886994+00:00",
+  "protocol_sha256": "f92b880b19e15dfca1105ca59e1db7d9ca8836383d5d328698ce747d5c402140",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 38.29319734685123,
+  "shell_calls": 7,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "The tests are passing successfully. Let's summarize what we did:\n\n1. We identified the issue in the `_sum_of_weights` method where boolean weights were causing incorrect results due to boolean arithmetic in the dot product operation.\n\n2. We fixed the issue by modifying the `_sum_of_weights` method to convert boolean weights to float before performing the dot product:\n```python\nsum_of_weights = self._reduce(mask, self.weights.astype(float), dim=dim, skipna=False)\n```\n\n3. We verified the fix works by testing with the example from the bug report, which now correctly returns 1.0 instead of 2.0.\n\n4. We ran the full test suite for the weighted module to ensure our change didn't break any existing functionality, and all tests passed.\n\nThe fix ensures that boolean weights are properly handled by converting them to float before the dot product operation, which maintains the correct numerical behavior for weighted calculations. This is a minimal and targeted fix that addresses the specific issue without affecting other parts of the codebase.",
+  "prompt_tokens": 52593,
+  "completion_tokens": 722,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T11:32:35.696588+00:00",
+  "total_seconds": 39.80959948897362,
+  "trace_sha256": "7f98cd832569600be70ea0b6b98688190b242f37230a907054c5b01631d2a3d1"
+}

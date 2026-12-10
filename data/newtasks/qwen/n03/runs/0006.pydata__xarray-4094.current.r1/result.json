@@ -1,0 +1,42 @@
+{
+  "task_id": "pydata__xarray-4094",
+  "condition": "current",
+  "repetition": 1,
+  "seed": 59167319,
+  "attempt_id": "0006.pydata__xarray-4094.current.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:36:05.630225+00:00",
+  "protocol_sha256": "798e320dc95d423077db948e7ce696b1343367d64b9ab17e2d8d67a0903cdc58",
+  "success": false,
+  "status": "scored",
+  "termination": "context_limit",
+  "agent_seconds": 85.48701572883874,
+  "shell_calls": 31,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "",
+  "prompt_tokens": 398007,
+  "completion_tokens": 6525,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py.backup"
+  ],
+  "finished_at": "2026-12-10T04:37:33.189010+00:00",
+  "total_seconds": 87.55879631824791,
+  "trace_sha256": "2f9e753c32ad4d3aa335c1096e1b6f6cbd8d377df05d827d5b33e948fa57e773"
+}

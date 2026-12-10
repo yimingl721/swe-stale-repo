@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-3151",
+  "condition": "stale",
+  "repetition": 1,
+  "seed": 68105381,
+  "attempt_id": "0011.pydata__xarray-3151.stale.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:43:40.362238+00:00",
+  "protocol_sha256": "798e320dc95d423077db948e7ce696b1343367d64b9ab17e2d8d67a0903cdc58",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 70.00470079202205,
+  "shell_calls": 34,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully resolved the issue with `xr.combine_by_coords` raising a ValueError when identical coordinates are non-monotonic. \n\n### Problem Analysis\nThe issue was in the validation logic within the `combine_by_coords` function. When coordinates were identical across datasets (considered \"bystander\" dimensions), they were correctly skipped from the concatenation process, but the final validation step was still checking ALL dimensions for monotonicity, including these bystander dimensions.\n\n### Root Cause\nIn `/workspace/xarray/core/combine.py`, the validation loop at lines 503-511 was checking:\n```python\nfor dim in concatenated.dims:  # This checked ALL dimensions\n```\n\nInstead, it should only validate dimensions that were actually used for concatenation.\n\n### Solution\nI changed the validation logic to only check dimensions that were actually used for concatenation:\n```python\nfor dim in concat_dims:  # This now only checks dimensions that were concatenated\n```\n\n### Verification\n1. **Fixed the reported issue**: The exact MCVE case with `yCoord = ['a', 'c', 'b']` now works correctly\n2. **Maintained backward compatibility**: Existing functionality with monotonic coordinates still works\n3. **Passed all tests**: All existing combine-related tests continue to pass\n4. **Respects documentation**: The fix aligns with the documented behavior that \"Non-coordinate dimensions will be ignored, as will any coordinate dimensions which do not vary between each dataset\"\n\nThe fix is minimal and targeted - it only changes the validation scope to match the documented behavior, ensuring that only dimensions that were actually used for concatenation are validated for monotonicity, while bystander dimensions (which don't vary between datasets) are properly ignored.",
+  "prompt_tokens": 448425,
+  "completion_tokens": 4520,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py",
+    "xarray/core/combine.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py.backup"
+  ],
+  "finished_at": "2026-12-10T04:44:52.175060+00:00",
+  "total_seconds": 71.8128299145028,
+  "trace_sha256": "ca682237234c26c6c97286d2e5cce265c9f57512477c7010f2722d169841ca25"
+}

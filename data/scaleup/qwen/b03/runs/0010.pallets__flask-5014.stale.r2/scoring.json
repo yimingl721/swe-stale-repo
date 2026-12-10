@@ -1,0 +1,23 @@
+{
+  "acceptance": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_empty_name_not_allowed --junitxml=/tmp/stale-80114ad6811b455191cf982cebd52c4f.xml",
+    "returncode": 4,
+    "timed_out": false,
+    "output": "/scr/yliu/cs5213/envs/flask-exploratory/lib/python3.10/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: IndentationError: unindent does not match any outer indentation level (blueprints.py, line 198) (from /workspace/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/workspace/tests/conftest.py'.\ntests/conftest.py:9: in <module>\n    from flask import Flask\nsrc/flask/__init__.py:5: in <module>\n    from .blueprints import Blueprint as Blueprint\nE     File \"/workspace/src/flask/blueprints.py\", line 198\nE       if \".\" in name:\nE                      ^\nE   IndentationError: unindent does not match any outer indentation level\n",
+    "output_limit_reached": false,
+    "seconds": 0.2245817370712757,
+    "counts": null,
+    "passed": false
+  },
+  "regression": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_dotted_name_not_allowed tests/test_blueprints.py::test_dotted_names_from_app tests/test_blueprints.py::test_empty_url_defaults tests/test_blueprints.py::test_route_decorator_custom_endpoint 'tests/test_blueprints.py::test_blueprint_prefix_slash[-/-/]' --junitxml=/tmp/stale-309ecb221a504eaa9335808ca0ce29da.xml",
+    "returncode": 4,
+    "timed_out": false,
+    "output": "/scr/yliu/cs5213/envs/flask-exploratory/lib/python3.10/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: IndentationError: unindent does not match any outer indentation level (blueprints.py, line 198) (from /workspace/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/workspace/tests/conftest.py'.\ntests/conftest.py:9: in <module>\n    from flask import Flask\nsrc/flask/__init__.py:5: in <module>\n    from .blueprints import Blueprint as Blueprint\nE     File \"/workspace/src/flask/blueprints.py\", line 198\nE       if \".\" in name:\nE                      ^\nE   IndentationError: unindent does not match any outer indentation level\n",
+    "output_limit_reached": false,
+    "seconds": 0.24429949652403593,
+    "counts": null,
+    "passed": false
+  },
+  "passed": false
+}

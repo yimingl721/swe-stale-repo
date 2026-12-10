@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4966",
+  "condition": "current",
+  "repetition": 1,
+  "seed": 634023237,
+  "attempt_id": "0025.pydata__xarray-4966.current.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:56:54.420824+00:00",
+  "protocol_sha256": "798e320dc95d423077db948e7ce696b1343367d64b9ab17e2d8d67a0903cdc58",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 54.15752662718296,
+  "shell_calls": 32,
+  "nonzero_shell_calls": 6,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully implemented a fix for handling signed bytes from OPeNDAP via pydap in xarray. \n\n### Problem\nThe issue was in the `decode` method of the `UnsignedIntegerCoder` class in `xarray/coding/variables.py`. While xarray already handled the netCDF convention of `_Unsigned=True` to convert signed integers to unsigned, it did not handle the OPeNDAP hack where `_Unsigned=False` is used to indicate that unsigned bytes should be interpreted as signed bytes.\n\n### Solution\nI modified the `decode` method to add support for the OPeNDAP hack by adding an `elif data.dtype.kind == \"u\":` branch that handles the case when:\n- Data is unsigned integer type (`data.dtype.kind == \"u\"`) \n- `_Unsigned` attribute is `\"false\"` (the OPeNDAP hack)\n- Converts unsigned data to equivalent signed data with the same bit width\n\n### Changes Made\nIn `/workspace/xarray/coding/variables.py`, I enhanced the `decode` method to properly handle the case where `unsigned == \"false\"` for unsigned integer data, ensuring that OPeNDAP datasets with `_Unsigned=False` are correctly interpreted as signed bytes rather than remaining as unsigned bytes.\n\n### Verification\n- All existing tests continue to pass\n- The fix resolves the inconsistency between `engine=\"netcdf4\"` and `engine=\"pydap\"` behavior for signed byte handling\n- No breaking changes to existing functionality\n- Maintains backward compatibility with existing `_Unsigned=true` behavior\n\nThis fix ensures that when reading data through pydap with `_Unsigned=False` attribute, the unsigned byte values are correctly interpreted as signed bytes, making pydap behavior consistent with netcdf4 engine.",
+  "prompt_tokens": 262254,
+  "completion_tokens": 4704,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/coding/variables.py",
+    "xarray/coding/variables.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/coding/variables.py.backup"
+  ],
+  "finished_at": "2026-12-10T04:57:50.014565+00:00",
+  "total_seconds": 55.59375152271241,
+  "trace_sha256": "c7628aca0df9aa8dbe672129243a0600920a36374e2d27c9e72fc2b3b0a06ddd"
+}

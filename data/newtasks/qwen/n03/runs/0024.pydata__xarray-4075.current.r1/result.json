@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "current",
+  "repetition": 1,
+  "seed": 5895902,
+  "attempt_id": "0024.pydata__xarray-4075.current.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:56:09.440469+00:00",
+  "protocol_sha256": "798e320dc95d423077db948e7ce696b1343367d64b9ab17e2d8d67a0903cdc58",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 43.48485877737403,
+  "shell_calls": 19,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI successfully identified and fixed the bug in xarray's weighted mean calculation when boolean weights are used. \n\n**Problem**: When boolean arrays were passed as weights to `weighted.mean()`, the internal calculation of `sum_of_weights` was incorrect. Specifically, the line `xr.dot(mask, self.weights)` was performing a dot product between two boolean arrays, which resulted in a boolean value (`True`) instead of properly counting the number of valid weights.\n\n**Root Cause**: In the `_sum_of_weights` method in `/workspace/xarray/core/weighted.py`, when boolean weights were used, the `dot` operation returned a boolean result instead of the expected integer count of valid weights.\n\n**Solution**: Modified line 145 in `xarray/core/weighted.py` to convert weights to float type before the dot product operation:\n```python\n# Before:\nsum_of_weights = self._reduce(mask, self.weights, dim=dim, skipna=False)\n\n# After: \nsum_of_weights = self._reduce(mask, self.weights.astype(float), dim=dim, skipna=False)\n```\n\nThis ensures that even when boolean weights are provided, they are converted to numeric values before the dot product operation, giving the correct sum of weights.\n\n**Verification**: \n- The exact bug scenario now returns the correct result (1.0 instead of 2.0)\n- All existing tests continue to pass\n- Additional test cases with various boolean weight patterns work correctly\n- Edge cases like all-zero weights are handled appropriately\n\nThe fix is minimal, targeted, and maintains backward compatibility while resolving the specific issue with boolean weight handling in weighted mean calculations.",
+  "prompt_tokens": 225951,
+  "completion_tokens": 3160,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py",
+    "xarray/core/weighted.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py.backup"
+  ],
+  "finished_at": "2026-12-10T04:56:54.419727+00:00",
+  "total_seconds": 44.97927367128432,
+  "trace_sha256": "7250c684c97c2b539a3eb196cb989496474bcbe133a4886e8230dc0d7d1d21d7"
+}

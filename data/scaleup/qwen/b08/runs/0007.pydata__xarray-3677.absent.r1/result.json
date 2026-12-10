@@ -1,0 +1,32 @@
+{
+  "task_id": "pydata__xarray-3677",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 584131661,
+  "attempt_id": "0007.pydata__xarray-3677.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T01:42:39.651767+00:00",
+  "protocol_sha256": "68c06b4d55574c464ba39df95590d6242ebe9644843dae5968723b1842bd037b",
+  "success": false,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 96.78888550680131,
+  "shell_calls": 55,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "I have successfully fixed the issue where merging a DataArray into a Dataset using the `dataset.merge()` method failed with an AttributeError.\n\n## Problem Summary\nThe issue occurred because `ds.merge(da)` calls `dataset_merge_method` which didn't convert DataArray objects to Datasets before processing them. When the code tried to call `other.items()` on a DataArray (which doesn't have an items method), it resulted in an AttributeError.\n\n## Solution Implemented\nI modified the `dataset_merge_method` function in `/workspace/xarray/core/merge.py` to properly convert DataArrays to Datasets before any processing:\n\n1. Added imports for DataArray and Dataset classes at the beginning of the function\n2. Added conversion logic to convert DataArray objects to Datasets:\n   ```python\n   # Convert DataArray to Dataset if needed\n   if isinstance(other, DataArray):\n       other = other.to_dataset()\n   if isinstance(dataset, DataArray):\n       dataset = dataset.to_dataset()\n   ```\n\n## Verification\nThe fix has been thoroughly tested:\n- ✅ The original failing case now works: `ds.merge(da)` produces the same result as `xr.merge([ds, da])`\n- ✅ All existing functionality remains intact (merging datasets, dicts, etc.)\n- ✅ Edge cases with DataArrays that have coordinates work correctly\n- ✅ No regressions in existing behavior\n\nBoth `ds.merge(da)` and `xr.merge([ds, da])` now behave consistently, resolving the inconsistency reported in the issue.",
+  "prompt_tokens": 681818,
+  "completion_tokens": 5897,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    "xarray/core/merge.py"
+  ],
+  "finished_at": "2026-12-10T01:44:18.229682+00:00",
+  "total_seconds": 98.57792280428112,
+  "trace_sha256": "2ca65386894f6a52bdce8dbbcd2f0cfc8a97765c29207a585af88316cf8aef36"
+}

@@ -1,0 +1,35 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 173412912,
+  "attempt_id": "0033.pydata__xarray-4075.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T09:48:36.058023+00:00",
+  "protocol_sha256": "c9f8054d39e91bd89790f6d06508cbe2d6253a1ba14ee5965bf506a74bb474a7",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 254.61747869942337,
+  "shell_calls": 14,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "Fixed the issue with boolean weights in weighted mean calculation by converting weights to float in the _sum_of_weights method.",
+  "prompt_tokens": 131466,
+  "completion_tokens": 1678,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "test_weighted_mean.py",
+    "test_weighted_mean_comprehensive.py",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    "test_weighted_mean.py",
+    "test_weighted_mean_comprehensive.py"
+  ],
+  "finished_at": "2026-12-10T09:52:52.039636+00:00",
+  "total_seconds": 255.98162141349167,
+  "trace_sha256": "7c35aae9b2265908ffff773cd9761326d1e400d087bab661b8e1749b0f1b0ee1"
+}

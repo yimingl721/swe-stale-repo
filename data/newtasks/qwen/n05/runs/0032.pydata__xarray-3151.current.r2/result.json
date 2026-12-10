@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-3151",
+  "condition": "current",
+  "repetition": 2,
+  "seed": 740758086,
+  "attempt_id": "0032.pydata__xarray-3151.current.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T06:52:22.947508+00:00",
+  "protocol_sha256": "3efd4b5f4f3f0d2edaafef8c072787c7c52c5debf11b83e1df3907bbd8287167",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 129.89483005646616,
+  "shell_calls": 50,
+  "nonzero_shell_calls": 4,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully fixed the issue in `xr.combine_by_coords` that was raising a ValueError when identical coordinates were non-monotonic.\n\n### Problem\nThe function was incorrectly validating monotonicity on ALL dimensions in the final result, including \"bystander\" dimensions (those with identical coordinates across datasets that don't participate in concatenation). This violated the documented behavior that \"Non-coordinate dimensions will be ignored, as will any coordinate dimensions which do not vary between each dataset.\"\n\n### Solution\nModified the validation logic in `/workspace/xarray/core/combine.py` (lines around 500-507) to only check dimensions that were actually used for concatenation (`concat_dims`), rather than all dimensions in the final result.\n\n**Before:**\n```python\nfor dim in concatenated.dims:  # Checked ALL dimensions\n    if dim in concatenated:\n        # Validated monotonicity for every dimension\n```\n\n**After:**\n```python\n# Only check dimensions that were actually used for concatenation\nfor dim in concat_dims:  # Only checked dimensions that were concatenated\n    if dim in concatenated:\n        indexes = concatenated.indexes.get(dim)\n        if not (indexes.is_monotonic_increasing\n                or indexes.is_monotonic_decreasing):\n            raise ValueError(\"Resulting object does not have monotonic\"\n                             \" global indexes along dimension {}\"\n                             .format(dim))\n```\n\n### Verification\n- ✅ The original failing MCVE now works correctly\n- ✅ All existing tests continue to pass \n- ✅ Edge cases work properly (monotonic coordinates, different coordinates, mixed scenarios)\n- ✅ The fix aligns with the documented behavior of the function\n\nThe fix ensures that identical coordinate dimensions (which are treated as bystanders) are no longer subject to monotonicity validation, resolving the issue while maintaining all existing functionality.",
+  "prompt_tokens": 777736,
+  "completion_tokens": 8413,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py",
+    "xarray/core/combine.py.bak"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py.bak"
+  ],
+  "finished_at": "2026-12-10T06:54:34.691191+00:00",
+  "total_seconds": 131.7436909005046,
+  "trace_sha256": "792bdd26a48c94748bd995ea04e378c4390d90204242cffda8799e8b891012b9"
+}

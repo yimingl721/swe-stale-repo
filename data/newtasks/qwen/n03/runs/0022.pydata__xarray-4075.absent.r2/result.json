@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 66684340,
+  "attempt_id": "0022.pydata__xarray-4075.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:53:42.145379+00:00",
+  "protocol_sha256": "798e320dc95d423077db948e7ce696b1343367d64b9ab17e2d8d67a0903cdc58",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 28.875121098011732,
+  "shell_calls": 16,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI successfully fixed the bug in xarray's weighted mean calculation when boolean weights are used. \n\n**Problem**: When boolean arrays were passed as weights to `weighted.mean()`, the internal calculation of `sum_of_weights` was incorrectly treating boolean values as boolean rather than counting them as integers. This caused the dot product of two boolean arrays to return a boolean `True` instead of an integer count, leading to incorrect weighted mean results.\n\n**Root Cause**: In the `_sum_of_weights` method in `/workspace/xarray/core/weighted.py`, the code was calling `dot(mask, self.weights)` where both `mask` (from `da.notnull()`) and `self.weights` could be boolean arrays. NumPy's dot product of boolean arrays returns a boolean instead of a count.\n\n**Solution**: Modified the `_sum_of_weights` method to detect when weights are boolean and convert them to integers before performing the dot product operation:\n\n```python\n# Handle boolean weights properly by converting to int\nweights_for_dot = self.weights.astype(int) if self.weights.dtype == bool else self.weights\nsum_of_weights = self._reduce(mask, weights_for_dot, dim=dim, skipna=False)\n```\n\n**Verification**: \n- The original failing case now returns the expected result of `1.0` instead of `2.0`\n- All existing tests continue to pass\n- Regular integer and float weights still work correctly\n- Edge cases like all-false weights are handled properly\n\nThe fix is minimal, targeted, and preserves backward compatibility while resolving the specific issue with boolean weights.",
+  "prompt_tokens": 114478,
+  "completion_tokens": 2515,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py",
+    "xarray/core/weighted.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py.backup"
+  ],
+  "finished_at": "2026-12-10T04:54:12.611127+00:00",
+  "total_seconds": 30.4657537098974,
+  "trace_sha256": "d17487dee338bbfd6f6baa49e2514e4ee799620c6df9acceef30b6e1f1b83bc8"
+}

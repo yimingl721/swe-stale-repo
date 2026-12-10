@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "current",
+  "repetition": 1,
+  "seed": 5895902,
+  "attempt_id": "0024.pydata__xarray-4075.current.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T09:56:13.980900+00:00",
+  "protocol_sha256": "d84a929e5092813dadb8c4d1bc272ddf649561e0d585be8c1dfde8e7583e8a37",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 53.92012750450522,
+  "shell_calls": 6,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "Great! The fix works correctly. Here's a summary of what was done:\n\n1. We identified the issue in the `_sum_of_weights` method where boolean weights were being used directly in the dot product operation, leading to incorrect results.\n\n2. We modified the `_sum_of_weights` method to convert boolean weights to float type before performing the dot product operation:\n```python\nsum_of_weights = self._reduce(mask, self.weights.astype(float), dim=dim, skipna=False)\n```\n\n3. We verified the fix by:\n   - Running the existing test case\n   - Creating and running a specific test case for boolean weights\n\nThe fix ensures that boolean weights are properly handled by converting them to float type before the weighted mean calculation, which resolves the issue described in the bug report. The weighted mean now correctly returns 1.0 when using boolean weights [1, 1, 0] with data [1., 1., 1.].",
+  "prompt_tokens": 41560,
+  "completion_tokens": 711,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "test_boolean_weights.py",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "test_boolean_weights.py"
+  ],
+  "finished_at": "2026-12-10T09:57:09.413265+00:00",
+  "total_seconds": 55.43237141147256,
+  "trace_sha256": "cbae8dbbd9e640d1e9d097d4160037afacc0d6b9e1ebeb22cd05858757925f52"
+}

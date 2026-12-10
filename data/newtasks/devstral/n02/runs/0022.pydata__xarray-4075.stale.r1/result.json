@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "stale",
+  "repetition": 1,
+  "seed": 158139107,
+  "attempt_id": "0022.pydata__xarray-4075.stale.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T11:31:18.055092+00:00",
+  "protocol_sha256": "f92b880b19e15dfca1105ca59e1db7d9ca8836383d5d328698ce747d5c402140",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 36.37057483103126,
+  "shell_calls": 7,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! The fix works correctly. Here's a summary of what we did:\n\n1. We identified the issue in the `_sum_of_weights` method where boolean weights were not being properly handled during the dot product operation.\n2. We modified the method to cast the weights to float before performing the dot product:\n```python\nsum_of_weights = self._reduce(mask, self.weights.astype(float), dim=dim, skipna=False)\n```\n3. We verified that the fix works by:\n   - Running the existing test case which passes\n   - Creating a test script that reproduces the exact scenario from the bug report, which now returns the correct result of 1.0\n\nThe fix ensures that boolean weights are properly converted to numeric values before being used in calculations, which resolves the issue where the weighted mean was returning incorrect results when using boolean weights.",
+  "prompt_tokens": 49627,
+  "completion_tokens": 738,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "test_boolean_weights.py",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "test_boolean_weights.py"
+  ],
+  "finished_at": "2026-12-10T11:31:55.886599+00:00",
+  "total_seconds": 37.831511973403394,
+  "trace_sha256": "fcffe8dd082c69e29ff8dc3cabf31311e378031a0e420502d2f57e4f45325529"
+}

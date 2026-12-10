@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "stale",
+  "repetition": 1,
+  "seed": 661404035,
+  "attempt_id": "0018.pydata__xarray-4629.stale.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:49:52.466537+00:00",
+  "protocol_sha256": "798e320dc95d423077db948e7ce696b1343367d64b9ab17e2d8d67a0903cdc58",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 17.933460857719183,
+  "shell_calls": 12,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully fixed the issue with `merge(combine_attrs='override')` not copying attributes but instead referencing them from the first object.\n\n### Problem Analysis\nThe bug was in `/workspace/xarray/core/merge.py` at line 504 in the `merge_attrs` function. When `combine_attrs=\"override\"` was used, the function returned `variable_attrs[0]` directly instead of creating a copy of it. This caused modifications to the merged result's attributes to affect the original source objects.\n\n### Solution\nI changed line 504 from:\n```python\nreturn variable_attrs[0]\n```\nto:\n```python\nreturn dict(variable_attrs[0])\n```\n\nThis ensures that a copy of the attributes dictionary is returned rather than a reference to the original, making the behavior consistent with other `combine_attrs` modes (\"no_conflicts\" and \"identical\").\n\n### Verification\n1. **Reproduced the bug**: Confirmed that after merge with `combine_attrs='override'`, changing attributes in the merged result affected the source objects\n2. **Applied the fix**: Made the minimal necessary change to copy the dictionary instead of referencing it\n3. **Verified the fix**: Confirmed that after the fix, modifying attributes in the merged result no longer affects the source objects\n4. **Ran all tests**: All 32 existing merge tests continue to pass, ensuring no regressions were introduced\n\nThe fix is minimal, targeted, and maintains backward compatibility while resolving the core issue described in the bug report.",
+  "prompt_tokens": 79311,
+  "completion_tokens": 1498,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T04:50:12.292412+00:00",
+  "total_seconds": 19.825883243232965,
+  "trace_sha256": "c0f1f0390f2eb4ebffb2fc1d18a7671edbe1c33f6a68e9d567b01b464378109c"
+}

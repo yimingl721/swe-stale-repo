@@ -1,0 +1,33 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 46991669,
+  "attempt_id": "0014.pydata__xarray-4629.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T09:20:03.242634+00:00",
+  "protocol_sha256": "d84a929e5092813dadb8c4d1bc272ddf649561e0d585be8c1dfde8e7583e8a37",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 71.97332095727324,
+  "shell_calls": 7,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! Our fix has resolved the issue. The test confirms that:\n\n1. After merging, the attributes of the merged dataset (xds3) are correctly set to the values from the first dataset (xds1)\n2. When we modify the attributes of the merged dataset (xds3), it doesn't affect the original datasets (xds1 and xds2)\n\nHere's a summary of what we did:\n\n1. We identified the issue in the `merge_attrs` function in `/workspace/xarray/core/merge.py` where the `combine_attrs == \"override\"` case was returning a reference to the original attributes dictionary instead of a copy.\n2. We fixed the issue by changing `return variable_attrs[0]` to `return dict(variable_attrs[0])` to ensure we're creating a copy of the attributes dictionary.\n3. We created and ran a test script that verifies the fix works correctly.\n\nThe fix ensures that when using `combine_attrs='override'` in `xarray.merge()`, the attributes of the merged dataset are properly copied rather than referenced, preventing unintended side effects when modifying the attributes of the merged dataset.",
+  "prompt_tokens": 55026,
+  "completion_tokens": 1007,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "test_merge_fix.py",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    "test_merge_fix.py"
+  ],
+  "finished_at": "2026-12-10T09:21:17.018497+00:00",
+  "total_seconds": 73.77586858626455,
+  "trace_sha256": "f042bcf8b1bbb545d1bb85086876bc8f99ac2f3b3a1ef242008102ee46ee8c8a"
+}

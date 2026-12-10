@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "stale",
+  "repetition": 1,
+  "seed": 174427774,
+  "attempt_id": "0036.pydata__xarray-4075.stale.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T10:56:44.480485+00:00",
+  "protocol_sha256": "92889c77956a6357a4e0928ccb61ac434f3d9b65aa665e3d6ee680eb61cff7f0",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 68.12629244383425,
+  "shell_calls": 8,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "The fix has been successfully implemented and verified. Here's a summary of what was done:\n\n1. Identified the issue in the `_sum_of_weights` method where boolean weights were not being properly handled in the dot product operation.\n2. Modified the code to convert boolean weights to float before performing the dot product operation by adding `.astype(float)` to the weights.\n3. Verified the fix by testing both the specific case from the bug report and running the full test suite.\n4. All tests pass, confirming that the fix works correctly without breaking existing functionality.\n\nThe change ensures that boolean weights are properly handled in weighted mean calculations by converting them to float values before the dot product operation, which prevents the incorrect normalization that was causing the bug.",
+  "prompt_tokens": 62726,
+  "completion_tokens": 721,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T10:57:54.032749+00:00",
+  "total_seconds": 69.55227040499449,
+  "trace_sha256": "635e6c2c55a251810e9554a82960945c2a8183e4071182bbf19fc1359a5eaed4"
+}

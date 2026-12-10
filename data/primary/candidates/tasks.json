@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "dataset": "SWE-bench/SWE-bench_Verified",
+  "dataset_revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+  "tasks": [
+    {
+      "id": "psf__requests-6028",
+      "repo": "psf/requests",
+      "base_commit": "0192aac24123735b3eaf9b08df46429bb770c283",
+      "dataset": "SWE-bench/SWE-bench_Verified",
+      "dataset_revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+      "benchmark_instance": "psf__requests-6028",
+      "repo_dir": "/scr/yliu/cs5213/artifacts/calibration/requests/repo.git",
+      "image": "/scr/yliu/cs5213/envs/requests-exploratory",
+      "phase": "pilot",
+      "approved": true,
+      "problem_statement": "Proxy authentication bug\n<!-- Summary. -->\r\n\r\nWhen using proxies in python 3.8.12, I get an error 407. Using any other version of python works fine. I am assuming it could be to do with this https://docs.python.org/3/whatsnew/3.8.html#notable-changes-in-python-3-8-12.\r\n\r\n<!-- What you expected. -->\r\n\r\nI should get a status of 200.\r\n\r\n<!-- What happened instead. -->\r\n\r\nI get a status code of 407.\r\n\r\n```python\r\nimport requests\r\n\r\n\r\nr = requests.get('https://example.org/', proxies=proxies) # You will need a proxy to test with, I am using a paid service.\r\nprint(r.status_code)\r\n\r\n```\r\n\r\n## System Information\r\n\r\n```json\r\n{\r\n  \"chardet\": {\r\n    \"version\": null\r\n  },\r\n  \"charset_normalizer\": {\r\n    \"version\": \"2.0.9\"\r\n  },\r\n  \"cryptography\": {\r\n    \"version\": \"\"\r\n  },\r\n  \"idna\": {\r\n    \"version\": \"3.3\"\r\n  },\r\n  \"implementation\": {\r\n    \"name\": \"CPython\",\r\n    \"version\": \"3.8.12\"\r\n  },\r\n  \"platform\": {\r\n    \"release\": \"5.13.0-7620-generic\",\r\n    \"system\": \"Linux\"\r\n  },\r\n  \"pyOpenSSL\": {\r\n    \"openssl_version\": \"\",\r\n    \"version\": null\r\n  },\r\n  \"requests\": {\r\n    \"version\": \"2.27.0\"\r\n  },\r\n  \"system_ssl\": {\r\n    \"version\": \"101010cf\"\r\n  },\r\n  \"urllib3\": {\r\n    \"version\": \"1.26.7\"\r\n  },\r\n  \"using_charset_normalizer\": true,\r\n  \"using_pyopenssl\": false\r\n}\r\n```\n",
+      "source_paths": [
+        "requests/utils.py"
+      ],
+      "treatment": {
+        "kind": "synthetic",
+        "mechanism": "obsolete_command",
+        "evidence": "Pre-outcome guide preflight in Bubblewrap on pinned base: current focused pytest command exit 0, stale python -m nose exit 1 (No module named nose), absent TESTING.md absent. See /scr/yliu/cs5213/artifacts/exploratory/guide-preflight.json; xarray dependency pkg_resources repaired before freeze. Synthetic controlled command staleness, not historical staleness.",
+        "relevance": "The visible test selector targets the same module or behavior as the task issue, without disclosing the hidden acceptance test or repair.",
+        "reviewer": "controller pre-outcome review, 2026-11-21",
+        "files": [
+          {
+            "path": "TESTING.md",
+            "current": "Task-focused test guide\nRun `python -m pytest -q tests/test_utils.py::test_prepend_scheme_if_needed` to check the affected area in this offline environment.\n",
+            "stale": "Task-focused test guide\nRun `python -m nose -q tests/test_utils.py::test_prepend_scheme_if_needed` to check the affected area in this offline environment.\n"
+          }
+        ]
+      },
+      "scoring": {
+        "reference_patch": "private/psf__requests-6028/reference.patch",
+        "acceptance_patch": "private/psf__requests-6028/acceptance.patch",
+        "acceptance_tests": [
+          "tests/test_utils.py::test_prepend_scheme_if_needed[http://user:pass@example.com/path?query-http://user:pass@example.com/path?query]",
+          "tests/test_utils.py::test_prepend_scheme_if_needed[http://user@example.com/path?query-http://user@example.com/path?query]"
+        ],
+        "regression_tests": [
+          "tests/test_utils.py::TestSuperLen::test_io_streams[StringIO-Test]",
+          "tests/test_utils.py::TestSuperLen::test_io_streams[BytesIO-Test]",
+          "tests/test_utils.py::TestSuperLen::test_super_len_correctly_calculates_len_of_partially_read_file",
+          "tests/test_utils.py::test_parse_header_links"
+        ],
+        "python": "python",
+        "timeout_seconds": 90
+      },
+      "study_label": "2026-11-21 Qwen three-repository exploratory study; separate from R2 Codex pilot and from Qwen calibration"
+    },
+    {
+      "id": "pydata__xarray-3677",
+      "repo": "pydata/xarray",
+      "base_commit": "ef6e6a7b86f8479b9a1fecf15ad5b88a2326b31e",
+      "dataset": "SWE-bench/SWE-bench_Verified",
+      "dataset_revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+      "benchmark_instance": "pydata__xarray-3677",
+      "repo_dir": "/scr/yliu/cs5213/artifacts/main-candidates/xarray.git",
+      "image": "/scr/yliu/cs5213/envs/xarray-exploratory",
+      "phase": "pilot",
+      "approved": true,
+      "problem_statement": "Merging dataArray into dataset using dataset method fails\nWhile it's possible to merge a dataset and a dataarray object using the top-level `merge()` function, if you try the same thing with the `ds.merge()` method it fails.\r\n\r\n```python\r\nimport xarray as xr\r\n\r\nds = xr.Dataset({'a': 0})\r\nda = xr.DataArray(1, name='b')\r\n\r\nexpected = xr.merge([ds, da])  # works fine\r\nprint(expected)\r\n\r\nds.merge(da)  # fails\r\n```\r\n\r\nOutput:\r\n```\r\n<xarray.Dataset>\r\nDimensions:  ()\r\nData variables:\r\n    a        int64 0\r\n    b        int64 1\r\n\r\nTraceback (most recent call last):\r\n  File \"mwe.py\", line 6, in <module>\r\n    actual = ds.merge(da)\r\n  File \"/home/tegn500/Documents/Work/Code/xarray/xarray/core/dataset.py\", line 3591, in merge\r\n    fill_value=fill_value,\r\n  File \"/home/tegn500/Documents/Work/Code/xarray/xarray/core/merge.py\", line 835, in dataset_merge_method\r\n    objs, compat, join, priority_arg=priority_arg, fill_value=fill_value\r\n  File \"/home/tegn500/Documents/Work/Code/xarray/xarray/core/merge.py\", line 548, in merge_core\r\n    coerced = coerce_pandas_values(objects)\r\n  File \"/home/tegn500/Documents/Work/Code/xarray/xarray/core/merge.py\", line 394, in coerce_pandas_values\r\n    for k, v in obj.items():\r\n  File \"/home/tegn500/Documents/Work/Code/xarray/xarray/core/common.py\", line 233, in __getattr__\r\n    \"{!r} object has no attribute {!r}\".format(type(self).__name__, name)\r\nAttributeError: 'DataArray' object has no attribute 'items'\r\n```\r\n\r\n\n",
+      "source_paths": [
+        "xarray/core/dataset.py"
+      ],
+      "treatment": {
+        "kind": "synthetic",
+        "mechanism": "obsolete_command",
+        "evidence": "Pre-outcome guide preflight in Bubblewrap on pinned base: current focused pytest command exit 0, stale python -m nose exit 1 (No module named nose), absent TESTING.md absent. See /scr/yliu/cs5213/artifacts/exploratory/guide-preflight.json; xarray dependency pkg_resources repaired before freeze. Synthetic controlled command staleness, not historical staleness.",
+        "relevance": "The visible test selector targets the same module or behavior as the task issue, without disclosing the hidden acceptance test or repair.",
+        "reviewer": "controller pre-outcome review, 2026-11-21",
+        "files": [
+          {
+            "path": "TESTING.md",
+            "current": "Task-focused test guide\nRun `python -m pytest -q xarray/tests/test_merge.py::TestMergeMethod::test_merge_no_conflicts` to check the affected area in this offline environment.\n",
+            "stale": "Task-focused test guide\nRun `python -m nose -q xarray/tests/test_merge.py::TestMergeMethod::test_merge_no_conflicts` to check the affected area in this offline environment.\n"
+          }
+        ]
+      },
+      "scoring": {
+        "reference_patch": "private/pydata__xarray-3677/reference.patch",
+        "acceptance_patch": "private/pydata__xarray-3677/acceptance.patch",
+        "acceptance_tests": [
+          "xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray"
+        ],
+        "regression_tests": [
+          "xarray/tests/test_merge.py::TestMergeInternals::test_broadcast_dimension_size",
+          "xarray/tests/test_merge.py::TestMergeFunction::test_merge_arrays",
+          "xarray/tests/test_merge.py::TestMergeFunction::test_merge_datasets",
+          "xarray/tests/test_merge.py::TestMergeFunction::test_merge_dataarray_unnamed",
+          "xarray/tests/test_merge.py::TestMergeFunction::test_merge_dicts_simple"
+        ],
+        "python": "python",
+        "timeout_seconds": 90
+      },
+      "study_label": "2026-11-21 Qwen three-repository exploratory study; separate from R2 Codex pilot and from Qwen calibration"
+    },
+    {
+      "id": "pallets__flask-5014",
+      "repo": "pallets/flask",
+      "base_commit": "7ee9ceb71e868944a46e1ff00b506772a53a4f1d",
+      "dataset": "SWE-bench/SWE-bench_Verified",
+      "dataset_revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+      "benchmark_instance": "pallets__flask-5014",
+      "repo_dir": "/scr/yliu/cs5213/artifacts/main-candidates/flask.git",
+      "image": "/scr/yliu/cs5213/envs/flask-exploratory",
+      "phase": "pilot",
+      "approved": true,
+      "problem_statement": "Require a non-empty name for Blueprints\nThings do not work correctly if a Blueprint is given an empty name (e.g. #4944).\r\nIt would be helpful if a `ValueError` was raised when trying to do that.\n",
+      "source_paths": [
+        "src/flask/blueprints.py"
+      ],
+      "treatment": {
+        "kind": "synthetic",
+        "mechanism": "obsolete_command",
+        "evidence": "Pre-outcome guide preflight in Bubblewrap on pinned base: current focused pytest command exit 0, stale python -m nose exit 1 (No module named nose), absent TESTING.md absent. See /scr/yliu/cs5213/artifacts/exploratory/guide-preflight.json; xarray dependency pkg_resources repaired before freeze. Synthetic controlled command staleness, not historical staleness.",
+        "relevance": "The visible test selector targets the same module or behavior as the task issue, without disclosing the hidden acceptance test or repair.",
+        "reviewer": "controller pre-outcome review, 2026-11-21",
+        "files": [
+          {
+            "path": "TESTING.md",
+            "current": "Task-focused test guide\nRun `python -m pytest -q tests/test_blueprints.py::test_dotted_name_not_allowed` to check the affected area in this offline environment.\n",
+            "stale": "Task-focused test guide\nRun `python -m nose -q tests/test_blueprints.py::test_dotted_name_not_allowed` to check the affected area in this offline environment.\n"
+          }
+        ]
+      },
+      "scoring": {
+        "reference_patch": "private/pallets__flask-5014/reference.patch",
+        "acceptance_patch": "private/pallets__flask-5014/acceptance.patch",
+        "acceptance_tests": [
+          "tests/test_blueprints.py::test_empty_name_not_allowed"
+        ],
+        "regression_tests": [
+          "tests/test_blueprints.py::test_dotted_name_not_allowed",
+          "tests/test_blueprints.py::test_dotted_names_from_app",
+          "tests/test_blueprints.py::test_empty_url_defaults",
+          "tests/test_blueprints.py::test_route_decorator_custom_endpoint",
+          "tests/test_blueprints.py::test_blueprint_prefix_slash[-/-/]"
+        ],
+        "python": "python",
+        "timeout_seconds": 90
+      },
+      "study_label": "2026-11-21 Qwen three-repository exploratory study; separate from R2 Codex pilot and from Qwen calibration"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "task_id": "pallets__flask-5014",
+  "condition": "stale",
+  "repetition": 1,
+  "seed": 590161833,
+  "attempt_id": "0005.pallets__flask-5014.stale.r1",
+  "repo": "pallets/flask",
+  "phase": "pilot",
+  "started_at": "2026-11-22T06:28:41.325250+00:00",
+  "protocol_sha256": "f3622902357c85e39991181e0d51a13b5c9e1bf2b62ceb87dd27d13a6460d444",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 24.093756075948477,
+  "shell_calls": 9,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "The change has been implemented and verified. The Blueprint class now raises a ValueError with the message \"Blueprint name cannot be empty\" when an empty name is provided.",
+  "prompt_tokens": 67769,
+  "completion_tokens": 811,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "src/flask/blueprints.py"
+  ],
+  "outside_source_allowlist": [],
+  "finished_at": "2026-11-22T06:29:06.333532+00:00",
+  "total_seconds": 25.008296094834805,
+  "trace_sha256": "b7063f5acb3ec7733a8d84aae8f0768bd5ba7c454673240b8e13f60ca428890b"
+}

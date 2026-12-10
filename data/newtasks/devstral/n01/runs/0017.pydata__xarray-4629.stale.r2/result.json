@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 923099866,
+  "attempt_id": "0017.pydata__xarray-4629.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T09:17:10.960626+00:00",
+  "protocol_sha256": "92889c77956a6357a4e0928ccb61ac434f3d9b65aa665e3d6ee680eb61cff7f0",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 155.1031282870099,
+  "shell_calls": 7,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! Our fix has resolved the issue. Here's a summary of what we did:\n\n1. We identified the issue in `/workspace/xarray/core/merge.py` where the `combine_attrs == \"override\"` case was returning a direct reference to the original attributes dictionary instead of a copy.\n\n2. We modified the code to return a copy of the attributes dictionary by changing:\n   ```python\n   return variable_attrs[0]\n   ```\n   to:\n   ```python\n   return dict(variable_attrs[0])\n   ```\n\n3. We verified the fix by:\n   - Running the existing test case: `python -m pytest xarray/tests/test_merge.py::TestMergeFunction::test_merge_dicts_simple`\n   - Creating and running a custom test script that reproduces the exact scenario from the bug report\n\nThe fix ensures that when using `combine_attrs='override'` in `xarray.merge()`, the attributes of the merged dataset are copied rather than referenced, preventing unintended side effects when modifying the merged dataset's attributes.",
+  "prompt_tokens": 18461,
+  "completion_tokens": 944,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "test_fix.py",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "test_fix.py"
+  ],
+  "finished_at": "2026-12-10T09:19:47.976283+00:00",
+  "total_seconds": 157.01566838566214,
+  "trace_sha256": "6171bd5f673c6edead13c1a3e88d59314a26123311bdfe073e0dd4866889a955"
+}

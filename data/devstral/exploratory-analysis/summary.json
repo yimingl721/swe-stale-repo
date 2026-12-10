@@ -1,0 +1,84 @@
+{
+  "phase": "pilot",
+  "protocol_sha256": "f3622902357c85e39991181e0d51a13b5c9e1bf2b62ceb87dd27d13a6460d444",
+  "conditions": {
+    "current": {
+      "scheduled": 6,
+      "scored": 6,
+      "successes": 2,
+      "infrastructure_errors": 0,
+      "not_run": 0,
+      "median_agent_seconds": 94.12852636398748,
+      "missing_agent_seconds": 0,
+      "median_prompt_tokens": 172782.5,
+      "missing_prompt_tokens": 0,
+      "median_completion_tokens": 3494.0,
+      "missing_completion_tokens": 0,
+      "median_nonzero_shell_calls": 1.0,
+      "missing_nonzero_shell_calls": 0
+    },
+    "stale": {
+      "scheduled": 6,
+      "scored": 6,
+      "successes": 2,
+      "infrastructure_errors": 0,
+      "not_run": 0,
+      "median_agent_seconds": 114.19710311153904,
+      "missing_agent_seconds": 0,
+      "median_prompt_tokens": 272537.0,
+      "missing_prompt_tokens": 0,
+      "median_completion_tokens": 3354.0,
+      "missing_completion_tokens": 0,
+      "median_nonzero_shell_calls": 3.0,
+      "missing_nonzero_shell_calls": 0
+    },
+    "absent": {
+      "scheduled": 6,
+      "scored": 6,
+      "successes": 2,
+      "infrastructure_errors": 0,
+      "not_run": 0,
+      "median_agent_seconds": 56.2690561003983,
+      "missing_agent_seconds": 0,
+      "median_prompt_tokens": 150960.5,
+      "missing_prompt_tokens": 0,
+      "median_completion_tokens": 1958.5,
+      "missing_completion_tokens": 0,
+      "median_nonzero_shell_calls": 1.5,
+      "missing_nonzero_shell_calls": 0
+    }
+  },
+  "paired": [
+    {
+      "comparison": "stale-current",
+      "complete_paired_tasks": 3,
+      "mean_success_difference_pp": 0.0,
+      "task_differences": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "comparison": "stale-absent",
+      "complete_paired_tasks": 3,
+      "mean_success_difference_pp": 0.0,
+      "task_differences": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "comparison": "current-absent",
+      "complete_paired_tasks": 3,
+      "mean_success_difference_pp": 0.0,
+      "task_differences": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "note": "Descriptive only. No automatic documentation-causation or unnecessary-edit labels."
+}

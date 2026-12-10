@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 383300927,
+  "attempt_id": "0024.pydata__xarray-4629.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T06:40:41.249646+00:00",
+  "protocol_sha256": "3efd4b5f4f3f0d2edaafef8c072787c7c52c5debf11b83e1df3907bbd8287167",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 32.00985851418227,
+  "shell_calls": 15,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "## Issue Resolution Summary\n\nI have successfully resolved the bug in xarray's `merge` function where `combine_attrs='override'` was incorrectly referencing rather than copying attributes from the first object.\n\n### Problem\nWhen using `xr.merge([xds1, xds2], combine_attrs='override')`, the merged result shared references to the original attributes dictionaries. This meant that modifying attributes in the merged result would unexpectedly modify the source datasets.\n\n### Root Cause\nIn `/workspace/xarray/core/merge.py` at line 504, the `merge_attrs` function was returning `variable_attrs[0]` directly instead of creating a copy.\n\n### Fix Applied\nChanged line 504 from:\n```python\nreturn variable_attrs[0]\n```\nto:\n```python\nreturn dict(variable_attrs[0])\n```\n\nThis ensures the function returns a copy of the attributes dictionary, consistent with how other `combine_attrs` modes (`no_conflicts` and `identical`) handle dictionary copying.\n\n### Verification\n- ✅ The exact reproduction case from the bug report now works correctly\n- ✅ Modified attributes in the merged result no longer affect source datasets  \n- ✅ All existing merge tests continue to pass\n- ✅ Other `combine_attrs` modes (`no_conflicts`, `identical`, `drop`) remain unaffected\n- ✅ The fix maintains backward compatibility\n\nThe fix is minimal, targeted, and follows existing patterns in the codebase.",
+  "prompt_tokens": 121195,
+  "completion_tokens": 2876,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T06:41:15.228856+00:00",
+  "total_seconds": 33.97921732533723,
+  "trace_sha256": "86ea7ec33b39c1ec890585e5e6bf34d05adcd2ce46a648e5bc2ea6ad61360fe8"
+}

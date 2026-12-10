@@ -1,0 +1,40 @@
+{
+  "task_id": "pydata__xarray-4695",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 200381670,
+  "attempt_id": "0008.pydata__xarray-4695.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T10:49:50.960945+00:00",
+  "protocol_sha256": "f92b880b19e15dfca1105ca59e1db7d9ca8836383d5d328698ce747d5c402140",
+  "success": false,
+  "status": "scored",
+  "termination": "wall_timeout",
+  "agent_seconds": 600.013495689258,
+  "shell_calls": 35,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "",
+  "prompt_tokens": 267560,
+  "completion_tokens": 2735,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "fix_get_indexer.py",
+    "fix_indexing.py",
+    "reproduce_issue.py",
+    "xarray/core/indexing.py",
+    "xarray/core/indexing.py.bak"
+  ],
+  "outside_source_allowlist": [
+    "fix_get_indexer.py",
+    "fix_indexing.py",
+    "reproduce_issue.py",
+    "xarray/core/indexing.py",
+    "xarray/core/indexing.py.bak"
+  ],
+  "finished_at": "2026-12-10T10:59:54.034385+00:00",
+  "total_seconds": 603.0734470952302,
+  "trace_sha256": "83aa0447165598eff8c08fab4ffbc6058ceeea0fa1c1fa0aa10ef4a3390517a0"
+}

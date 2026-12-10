@@ -1,0 +1,16 @@
+{
+  "created_local_date": "2026-11-21",
+  "dataset": "SWE-bench/SWE-bench_Verified",
+  "dataset_revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+  "scope": "User-authorized 3 repositories x 1 task x 3 documentation conditions x 2 repetitions = 18 exploratory Qwen attempts; not the original 18-task main study or 12-task fallback.",
+  "instance_ids": [
+    "psf__requests-6028",
+    "pydata__xarray-3677",
+    "pallets__flask-5014"
+  ],
+  "preoutcome_criteria": "Distinct Python repositories; explicit pytest acceptance IDs; small task-specific reference/test patches; one-source-file allowlist; no known need for network during focused scoring. Eligibility remains conditional on independent baseline/reference, dependency, and document checks.",
+  "excluded_from_exploratory": [
+    "psf__requests-5414 (separate Qwen real-task calibration)",
+    "two python-dotenv R2 Codex pilot tasks"
+  ]
+}

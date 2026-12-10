@@ -1,0 +1,30 @@
+{
+  "task_id": "pallets__flask-5014",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 132836862,
+  "attempt_id": "0003.pallets__flask-5014.absent.r2",
+  "repo": "pallets/flask",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:11:57.147099+00:00",
+  "protocol_sha256": "191ed156798858916b65584a52e4298199c476624e88c3d5d50f916659f06222",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 19.473593721166253,
+  "shell_calls": 7,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "The change has been successfully applied. The `Blueprint` class now raises a `ValueError` if an empty name is provided.\n\n### Summary\n- **Issue**: Blueprints should raise a `ValueError` when given an empty name.\n- **Solution**: Modified the `__init__` method of the `Blueprint` class in `/workspace/src/flask/blueprints.py` to check if the `name` parameter is empty and raise a `ValueError` if it is.\n- **Verification**: Confirmed the change by inspecting the modified section of the file.",
+  "prompt_tokens": 12502,
+  "completion_tokens": 481,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "src/flask/blueprints.py"
+  ],
+  "outside_source_allowlist": [],
+  "finished_at": "2026-12-10T04:12:17.577011+00:00",
+  "total_seconds": 20.42992149386555,
+  "trace_sha256": "2100c0af2d97be91d6ee1373fed75595181619cfc95f9eef48da9146ef8445cf"
+}

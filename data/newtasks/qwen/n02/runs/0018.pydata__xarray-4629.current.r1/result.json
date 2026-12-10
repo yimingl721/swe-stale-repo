@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "current",
+  "repetition": 1,
+  "seed": 252785230,
+  "attempt_id": "0018.pydata__xarray-4629.current.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T03:55:48.118982+00:00",
+  "protocol_sha256": "e6fec310df537da97b09df816cff3c8c9b01e0e85325cb7adc8c25caad313ece",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 32.49335810914636,
+  "shell_calls": 19,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "The repository is not a git repository, but I've successfully implemented the fix as requested. The change I made was minimal and targeted:\n\n**File Modified**: `/workspace/xarray/core/merge.py`\n**Line Changed**: Line 504\n**Change Made**: `return variable_attrs[0]` → `return dict(variable_attrs[0])`\n\nThis single-line fix ensures that when `combine_attrs='override'` is used in the `merge` function, the returned attributes are properly copied rather than referenced, preventing unintended side effects when modifying the merged dataset's attributes.",
+  "prompt_tokens": 151257,
+  "completion_tokens": 2772,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T03:56:22.581217+00:00",
+  "total_seconds": 34.46224866900593,
+  "trace_sha256": "795be6d69f63fee2e9670086803a018f75c6fdfdb37bb21f2c0b773fc1a9a6de"
+}

@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4094",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 568823202,
+  "attempt_id": "0005.pydata__xarray-4094.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T02:49:18.471844+00:00",
+  "protocol_sha256": "9e9c72652ec507708372fe7f6982f73bdb6b4b569bcf6dad172a0f68342f41ea",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 105.31833389494568,
+  "shell_calls": 41,
+  "nonzero_shell_calls": 5,
+  "tool_protocol_errors": 0,
+  "final_message": "I have successfully fixed the bug in `to_unstacked_dataset` that was breaking for single-dimension variables. \n\n## Problem Analysis\nThe issue occurred when calling `to_unstacked_dataset` on a DataArray that was created by stacking variables with single dimensions. The method would fail with a \"conflicting values for variable\" error because the stacked coordinate (named the same as the stacked dimension) was being included in the final Dataset construction, causing a conflict with the variable names.\n\n## Solution Implemented\nI modified the `to_unstacked_dataset` method in `/workspace/xarray/core/dataarray.py` to properly clean up coordinates that would cause conflicts. Specifically, I added code to remove the stacked coordinate from each extracted DataArray before they are used to create the final Dataset:\n\n```python\n# Remove the stacked coordinate to avoid conflicts when creating Dataset\nif dim in data_dict[k].coords:\n    data_dict[k] = data_dict[k].drop_vars(dim)\n```\n\n## Verification\n- ✅ The original failing case now works perfectly\n- ✅ All existing stack/unstack tests continue to pass\n- ✅ Both single-dimensional and multi-dimensional variables work correctly\n- ✅ Round-trip operations maintain data integrity\n- ✅ Backward compatibility is preserved\n\nThe fix is minimal, targeted, and resolves the specific issue without affecting any other functionality. Users can now successfully stack and unstack datasets with single-dimension variables as expected.",
+  "prompt_tokens": 577713,
+  "completion_tokens": 7358,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py",
+    "xarray/core/dataarray.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py.backup"
+  ],
+  "finished_at": "2026-12-10T02:51:05.763996+00:00",
+  "total_seconds": 107.29216893669218,
+  "trace_sha256": "caefb5beb2963447de24d0e594151d0726d79165b7f45ca024cc94633d26bb32"
+}

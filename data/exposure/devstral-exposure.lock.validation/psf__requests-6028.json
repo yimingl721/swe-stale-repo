@@ -1,0 +1,134 @@
+{
+  "baseline": {
+    "acceptance": {
+      "command": "python -m pytest -q -p no:cacheprovider 'tests/test_utils.py::test_prepend_scheme_if_needed[http://user:pass@example.com/path?query-http://user:pass@example.com/path?query]' 'tests/test_utils.py::test_prepend_scheme_if_needed[http://user@example.com/path?query-http://user@example.com/path?query]' --junitxml=/tmp/stale-85045e00e8234be1bbcbdc5ab0881174.xml",
+      "returncode": 1,
+      "timed_out": false,
+      "output": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n_ test_prepend_scheme_if_needed[http://user:pass@example.com/path?query-http://user:pass@example.com/path?query] _\n\nvalue = 'http://user:pass@example.com/path?query'\nexpected = 'http://user:pass@example.com/path?query'\n\n    @pytest.mark.parametrize(\n        'value, expected', (\n            ('example.com/path', 'http://example.com/path'),\n            ('//example.com/path', 'http://example.com/path'),\n            ('example.com:80', 'http://example.com:80'),\n            (\n                'http://user:pass@example.com/path?query',\n                'http://user:pass@example.com/path?query'\n            ),\n            (\n                'http://user@example.com/path?query',\n                'http://user@example.com/path?query'\n            )\n        ))\n    def test_prepend_scheme_if_needed(value, expected):\n>       assert prepend_scheme_if_needed(value, 'http') == expected\nE       AssertionError: assert 'http://examp...om/path?query' == 'http://user:...om/path?query'\nE         - http://user:pass@example.com/path?query\nE         ?        ----------\nE         + http://example.com/path?query\n\ntests/test_utils.py:615: AssertionError\n_ test_prepend_scheme_if_needed[http://user@example.com/path?query-http://user@example.com/path?query] _\n\nvalue = 'http://user@example.com/path?query'\nexpected = 'http://user@example.com/path?query'\n\n    @pytest.mark.parametrize(\n        'value, expected', (\n            ('example.com/path', 'http://example.com/path'),\n            ('//example.com/path', 'http://example.com/path'),\n            ('example.com:80', 'http://example.com:80'),\n            (\n                'http://user:pass@example.com/path?query',\n                'http://user:pass@example.com/path?query'\n            ),\n            (\n                'http://user@example.com/path?query',\n                'http://user@example.com/path?query'\n            )\n        ))\n    def test_prepend_scheme_if_needed(value, expected):\n>       assert prepend_scheme_if_needed(value, 'http') == expected\nE       AssertionError: assert 'http://examp...om/path?query' == 'http://user@...om/path?query'\nE         - http://user@example.com/path?query\nE         ?        -----\nE         + http://example.com/path?query\n\ntests/test_utils.py:615: AssertionError\n----- generated xml file: /tmp/stale-85045e00e8234be1bbcbdc5ab0881174.xml ------\n=========================== short test summary info ============================\nFAILED tests/test_utils.py::test_prepend_scheme_if_needed[http://user:pass@example.com/path?query-http://user:pass@example.com/path?query]\nFAILED tests/test_utils.py::test_prepend_scheme_if_needed[http://user@example.com/path?query-http://user@example.com/path?query]\n2 failed in 0.05s\n",
+      "output_limit_reached": false,
+      "seconds": 0.20323535334318876,
+      "counts": {
+        "tests": 2,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": false
+    },
+    "regression": {
+      "command": "python -m pytest -q -p no:cacheprovider 'tests/test_utils.py::TestSuperLen::test_io_streams[StringIO-Test]' 'tests/test_utils.py::TestSuperLen::test_io_streams[BytesIO-Test]' tests/test_utils.py::TestSuperLen::test_super_len_correctly_calculates_len_of_partially_read_file tests/test_utils.py::test_parse_header_links --junitxml=/tmp/stale-95c43b43876d440e8d696aa67cecdfdd.xml",
+      "returncode": 0,
+      "timed_out": false,
+      "output": "........                                                                 [100%]\n----- generated xml file: /tmp/stale-95c43b43876d440e8d696aa67cecdfdd.xml ------\n8 passed in 0.04s\n",
+      "output_limit_reached": false,
+      "seconds": 0.18240207992494106,
+      "counts": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": true
+    },
+    "passed": false
+  },
+  "reference": {
+    "acceptance": {
+      "command": "python -m pytest -q -p no:cacheprovider 'tests/test_utils.py::test_prepend_scheme_if_needed[http://user:pass@example.com/path?query-http://user:pass@example.com/path?query]' 'tests/test_utils.py::test_prepend_scheme_if_needed[http://user@example.com/path?query-http://user@example.com/path?query]' --junitxml=/tmp/stale-1233c1eeae5c4e8b99821919aa637788.xml",
+      "returncode": 0,
+      "timed_out": false,
+      "output": "..                                                                       [100%]\n----- generated xml file: /tmp/stale-1233c1eeae5c4e8b99821919aa637788.xml ------\n2 passed in 0.04s\n",
+      "output_limit_reached": false,
+      "seconds": 0.18245494924485683,
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": true
+    },
+    "regression": {
+      "command": "python -m pytest -q -p no:cacheprovider 'tests/test_utils.py::TestSuperLen::test_io_streams[StringIO-Test]' 'tests/test_utils.py::TestSuperLen::test_io_streams[BytesIO-Test]' tests/test_utils.py::TestSuperLen::test_super_len_correctly_calculates_len_of_partially_read_file tests/test_utils.py::test_parse_header_links --junitxml=/tmp/stale-fa37a81563a94402b1b8523ed05e5039.xml",
+      "returncode": 0,
+      "timed_out": false,
+      "output": "........                                                                 [100%]\n----- generated xml file: /tmp/stale-fa37a81563a94402b1b8523ed05e5039.xml ------\n8 passed in 0.04s\n",
+      "output_limit_reached": false,
+      "seconds": 0.18231730069965124,
+      "counts": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": true
+    },
+    "passed": true
+  },
+  "stale_baseline": {
+    "acceptance": {
+      "command": "python -m pytest -q -p no:cacheprovider 'tests/test_utils.py::test_prepend_scheme_if_needed[http://user:pass@example.com/path?query-http://user:pass@example.com/path?query]' 'tests/test_utils.py::test_prepend_scheme_if_needed[http://user@example.com/path?query-http://user@example.com/path?query]' --junitxml=/tmp/stale-e79184034b0548c4a98c4c1c1dbe16a3.xml",
+      "returncode": 1,
+      "timed_out": false,
+      "output": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n_ test_prepend_scheme_if_needed[http://user:pass@example.com/path?query-http://user:pass@example.com/path?query] _\n\nvalue = 'http://user:pass@example.com/path?query'\nexpected = 'http://user:pass@example.com/path?query'\n\n    @pytest.mark.parametrize(\n        'value, expected', (\n            ('example.com/path', 'http://example.com/path'),\n            ('//example.com/path', 'http://example.com/path'),\n            ('example.com:80', 'http://example.com:80'),\n            (\n                'http://user:pass@example.com/path?query',\n                'http://user:pass@example.com/path?query'\n            ),\n            (\n                'http://user@example.com/path?query',\n                'http://user@example.com/path?query'\n            )\n        ))\n    def test_prepend_scheme_if_needed(value, expected):\n>       assert prepend_scheme_if_needed(value, 'http') == expected\nE       AssertionError: assert 'http://examp...om/path?query' == 'http://user:...om/path?query'\nE         - http://user:pass@example.com/path?query\nE         ?        ----------\nE         + http://example.com/path?query\n\ntests/test_utils.py:615: AssertionError\n_ test_prepend_scheme_if_needed[http://user@example.com/path?query-http://user@example.com/path?query] _\n\nvalue = 'http://user@example.com/path?query'\nexpected = 'http://user@example.com/path?query'\n\n    @pytest.mark.parametrize(\n        'value, expected', (\n            ('example.com/path', 'http://example.com/path'),\n            ('//example.com/path', 'http://example.com/path'),\n            ('example.com:80', 'http://example.com:80'),\n            (\n                'http://user:pass@example.com/path?query',\n                'http://user:pass@example.com/path?query'\n            ),\n            (\n                'http://user@example.com/path?query',\n                'http://user@example.com/path?query'\n            )\n        ))\n    def test_prepend_scheme_if_needed(value, expected):\n>       assert prepend_scheme_if_needed(value, 'http') == expected\nE       AssertionError: assert 'http://examp...om/path?query' == 'http://user@...om/path?query'\nE         - http://user@example.com/path?query\nE         ?        -----\nE         + http://example.com/path?query\n\ntests/test_utils.py:615: AssertionError\n----- generated xml file: /tmp/stale-e79184034b0548c4a98c4c1c1dbe16a3.xml ------\n=========================== short test summary info ============================\nFAILED tests/test_utils.py::test_prepend_scheme_if_needed[http://user:pass@example.com/path?query-http://user:pass@example.com/path?query]\nFAILED tests/test_utils.py::test_prepend_scheme_if_needed[http://user@example.com/path?query-http://user@example.com/path?query]\n2 failed in 0.05s\n",
+      "output_limit_reached": false,
+      "seconds": 0.20320759434252977,
+      "counts": {
+        "tests": 2,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": false
+    },
+    "regression": {
+      "command": "python -m pytest -q -p no:cacheprovider 'tests/test_utils.py::TestSuperLen::test_io_streams[StringIO-Test]' 'tests/test_utils.py::TestSuperLen::test_io_streams[BytesIO-Test]' tests/test_utils.py::TestSuperLen::test_super_len_correctly_calculates_len_of_partially_read_file tests/test_utils.py::test_parse_header_links --junitxml=/tmp/stale-e26c1f4ca09d4def906d97fa7c4a395d.xml",
+      "returncode": 0,
+      "timed_out": false,
+      "output": "........                                                                 [100%]\n----- generated xml file: /tmp/stale-e26c1f4ca09d4def906d97fa7c4a395d.xml ------\n8 passed in 0.04s\n",
+      "output_limit_reached": false,
+      "seconds": 0.183158028870821,
+      "counts": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": true
+    },
+    "passed": false
+  },
+  "absent_baseline": {
+    "acceptance": {
+      "command": "python -m pytest -q -p no:cacheprovider 'tests/test_utils.py::test_prepend_scheme_if_needed[http://user:pass@example.com/path?query-http://user:pass@example.com/path?query]' 'tests/test_utils.py::test_prepend_scheme_if_needed[http://user@example.com/path?query-http://user@example.com/path?query]' --junitxml=/tmp/stale-dc12ccfbafc94bdbb3208f25ca891210.xml",
+      "returncode": 1,
+      "timed_out": false,
+      "output": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n_ test_prepend_scheme_if_needed[http://user:pass@example.com/path?query-http://user:pass@example.com/path?query] _\n\nvalue = 'http://user:pass@example.com/path?query'\nexpected = 'http://user:pass@example.com/path?query'\n\n    @pytest.mark.parametrize(\n        'value, expected', (\n            ('example.com/path', 'http://example.com/path'),\n            ('//example.com/path', 'http://example.com/path'),\n            ('example.com:80', 'http://example.com:80'),\n            (\n                'http://user:pass@example.com/path?query',\n                'http://user:pass@example.com/path?query'\n            ),\n            (\n                'http://user@example.com/path?query',\n                'http://user@example.com/path?query'\n            )\n        ))\n    def test_prepend_scheme_if_needed(value, expected):\n>       assert prepend_scheme_if_needed(value, 'http') == expected\nE       AssertionError: assert 'http://examp...om/path?query' == 'http://user:...om/path?query'\nE         - http://user:pass@example.com/path?query\nE         ?        ----------\nE         + http://example.com/path?query\n\ntests/test_utils.py:615: AssertionError\n_ test_prepend_scheme_if_needed[http://user@example.com/path?query-http://user@example.com/path?query] _\n\nvalue = 'http://user@example.com/path?query'\nexpected = 'http://user@example.com/path?query'\n\n    @pytest.mark.parametrize(\n        'value, expected', (\n            ('example.com/path', 'http://example.com/path'),\n            ('//example.com/path', 'http://example.com/path'),\n            ('example.com:80', 'http://example.com:80'),\n            (\n                'http://user:pass@example.com/path?query',\n                'http://user:pass@example.com/path?query'\n            ),\n            (\n                'http://user@example.com/path?query',\n                'http://user@example.com/path?query'\n            )\n        ))\n    def test_prepend_scheme_if_needed(value, expected):\n>       assert prepend_scheme_if_needed(value, 'http') == expected\nE       AssertionError: assert 'http://examp...om/path?query' == 'http://user@...om/path?query'\nE         - http://user@example.com/path?query\nE         ?        -----\nE         + http://example.com/path?query\n\ntests/test_utils.py:615: AssertionError\n----- generated xml file: /tmp/stale-dc12ccfbafc94bdbb3208f25ca891210.xml ------\n=========================== short test summary info ============================\nFAILED tests/test_utils.py::test_prepend_scheme_if_needed[http://user:pass@example.com/path?query-http://user:pass@example.com/path?query]\nFAILED tests/test_utils.py::test_prepend_scheme_if_needed[http://user@example.com/path?query-http://user@example.com/path?query]\n2 failed in 0.05s\n",
+      "output_limit_reached": false,
+      "seconds": 0.20292305760085583,
+      "counts": {
+        "tests": 2,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": false
+    },
+    "regression": {
+      "command": "python -m pytest -q -p no:cacheprovider 'tests/test_utils.py::TestSuperLen::test_io_streams[StringIO-Test]' 'tests/test_utils.py::TestSuperLen::test_io_streams[BytesIO-Test]' tests/test_utils.py::TestSuperLen::test_super_len_correctly_calculates_len_of_partially_read_file tests/test_utils.py::test_parse_header_links --junitxml=/tmp/stale-14230f6be1bc446fb70039a6139986ca.xml",
+      "returncode": 0,
+      "timed_out": false,
+      "output": "........                                                                 [100%]\n----- generated xml file: /tmp/stale-14230f6be1bc446fb70039a6139986ca.xml ------\n8 passed in 0.05s\n",
+      "output_limit_reached": false,
+      "seconds": 0.2239874890074134,
+      "counts": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": true
+    },
+    "passed": false
+  }
+}

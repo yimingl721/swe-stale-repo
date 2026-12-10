@@ -1,0 +1,1030 @@
+{
+  ".binder/environment.yml": {
+    "sha256": "0b370b5e51bc2b63a315046a9a6547059cabc9b524c10e1c438fa6075e196c9d",
+    "executable": false
+  },
+  ".codecov.yml": {
+    "sha256": "382a363e84582f99c324c7e6ee55c8418ddf4840d334872e21afe58c153a8be3",
+    "executable": false
+  },
+  ".coveragerc": {
+    "sha256": "d44ce9469fb977f3c8cfbd5076e774faa146085f05b60b94ef60c2620faabd0d",
+    "executable": false
+  },
+  ".deepsource.toml": {
+    "sha256": "c2529a9a57a7b2ba112ceec2a78478d2ae8094ab2bb485361297955a4035558a",
+    "executable": false
+  },
+  ".gitattributes": {
+    "sha256": "1ec3e062a59c66997a4881c8528a11f0174a2fc88e81c89da8a32db1258648d1",
+    "executable": false
+  },
+  ".github/FUNDING.yml": {
+    "sha256": "54252a8cd5a784cb0a7e8060309c47e7034acd986668c5571e6b39d0979ad34d",
+    "executable": false
+  },
+  ".github/ISSUE_TEMPLATE/bug_report.md": {
+    "sha256": "6f1cbbed73ecaee582839cb511dde1a46e5a1f2563a1a3432278e82e1fce3dac",
+    "executable": false
+  },
+  ".github/PULL_REQUEST_TEMPLATE.md": {
+    "sha256": "25544c47039a9e2ae638e2e9c090316a28c880a8f98777593bca788831dccc94",
+    "executable": false
+  },
+  ".github/stale.yml": {
+    "sha256": "3a4a00da371a3874f99ad40166a956acba9b7c78b4b0f7ead84c78b14276d52b",
+    "executable": false
+  },
+  ".gitignore": {
+    "sha256": "9ec0712a1bba60a3a95a3e2e150c95bcc4168cb6218f14dc45c2a988aac46628",
+    "executable": false
+  },
+  ".landscape.yml": {
+    "sha256": "68ea32071692059b4c49d6a5b2927cf956b358a83b8170757090f624b1e5dff7",
+    "executable": false
+  },
+  ".pep8speaks.yml": {
+    "sha256": "986c5542fbb842522e24b8650dfd93140db32a40dc7ff16acc77b4fcc95a92b3",
+    "executable": false
+  },
+  ".pre-commit-config.yaml": {
+    "sha256": "ad87e13c2585b084d2702c5819c7d6db0ebe7cabf31a4293117400fea68d01a6",
+    "executable": false
+  },
+  ".pytest_cache/.gitignore": {
+    "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
+    "executable": false
+  },
+  ".pytest_cache/CACHEDIR.TAG": {
+    "sha256": "ffacb1561d9688b9d9b5e06f3ffa10814a03c2a6f892d7bea3e7fef62599eb23",
+    "executable": false
+  },
+  ".pytest_cache/README.md": {
+    "sha256": "27a7071ba39c9ef4054eaf99bc59e3f0aa328a62166f426e6549ef923ade7533",
+    "executable": false
+  },
+  ".pytest_cache/v/cache/lastfailed": {
+    "sha256": "329572211c79fa7fcb2a335e1f4d23830271272800cbd150f6b071b8fede5676",
+    "executable": false
+  },
+  ".pytest_cache/v/cache/nodeids": {
+    "sha256": "44f7d93dc7e9cf55b473c94fbdadef47277bb01fd11c06e8c564fc46c0e918ba",
+    "executable": false
+  },
+  ".pytest_cache/v/cache/stepwise": {
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "executable": false
+  },
+  "CODE_OF_CONDUCT.md": {
+    "sha256": "0d75f0d095c297ffc2325c6a7c473e8bef91285e306f831d526bd83433a9ed38",
+    "executable": false
+  },
+  "HOW_TO_RELEASE.md": {
+    "sha256": "9b0c786fac995fb80e0c8857679dee89d38e288bf220dde04a1d139d4dae4971",
+    "executable": false
+  },
+  "LICENSE": {
+    "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68",
+    "executable": false
+  },
+  "MANIFEST.in": {
+    "sha256": "2a2808732b2ca66772b1abfb4fa901c5611084754a7f301eec84f20df5ee9e16",
+    "executable": false
+  },
+  "README.rst": {
+    "sha256": "c35d1e81c4d98baaa40290d81bd67fed0fa462b9c81da3b37c35df6050a400ea",
+    "executable": false
+  },
+  "asv_bench/asv.conf.json": {
+    "sha256": "7351fa07407eb8df69275a402076888fc2878693e06029c82d0d159c29226380",
+    "executable": false
+  },
+  "asv_bench/benchmarks/__init__.py": {
+    "sha256": "3b23a66725ccdcc4e607aea0af78f7d16a261dac5c8538e21c12d78ab54ba88b",
+    "executable": false
+  },
+  "asv_bench/benchmarks/combine.py": {
+    "sha256": "9ee11f0e5b901c54482d47523401d593860698619c6843f0b54f7cf48d4563ef",
+    "executable": false
+  },
+  "asv_bench/benchmarks/dataarray_missing.py": {
+    "sha256": "a612c52bfdcea9ddc176ff2fad5849cda32ee31273fc2d33d4a8020572ea96a6",
+    "executable": false
+  },
+  "asv_bench/benchmarks/dataset_io.py": {
+    "sha256": "70e84ffbedfa9cf7d752dc6c8ba1103bf215ae81d01251eb1b557c3232a04ed9",
+    "executable": false
+  },
+  "asv_bench/benchmarks/indexing.py": {
+    "sha256": "8fe3dfacfec195aa937f4c953edbfca21993ada7dc45cc2958cb819e8e8da3ac",
+    "executable": false
+  },
+  "asv_bench/benchmarks/interp.py": {
+    "sha256": "fa2b763b79f03233d6f8b2d44b682d17ef6bfb54c3d76f79849d200aade7ebb9",
+    "executable": false
+  },
+  "asv_bench/benchmarks/reindexing.py": {
+    "sha256": "1d1496d5d25edc96ca94e626bbc7dcbce1b633c9ec4f621489a352654a71864d",
+    "executable": false
+  },
+  "asv_bench/benchmarks/rolling.py": {
+    "sha256": "25feea66604bdbf0d16a9ce48a08142f166b2a4f59261f987ed7cb8e08b56f1d",
+    "executable": false
+  },
+  "asv_bench/benchmarks/unstacking.py": {
+    "sha256": "93781425c1710085f36a6abee2cd1c32a4d98821ef0a1a692dd4cad1b2e4c1cc",
+    "executable": false
+  },
+  "azure-pipelines.yml": {
+    "sha256": "1c8499f953f452191f23f8dd585d946cd3eaf24bb049fba48bcff1991fbc912a",
+    "executable": false
+  },
+  "ci/azure/add-conda-to-path.yml": {
+    "sha256": "e2b577a698e43ef70bcfd2831573dc359c90f39de723dff592ac4d36743aab29",
+    "executable": false
+  },
+  "ci/azure/install.yml": {
+    "sha256": "39aff123cdd589352de3a9d8f6b673c95f48575d751f5fa11ea1d9cc8e302f48",
+    "executable": false
+  },
+  "ci/azure/unit-tests.yml": {
+    "sha256": "0fb353fc7e6c3da37aa619bb9b65ebd9ce67afc94a6f09fa313f8fba76f44551",
+    "executable": false
+  },
+  "ci/min_deps_check.py": {
+    "sha256": "3ba98af3544900f576e787d47a654440824e1fc2a844774e99355d7802a9d38f",
+    "executable": true
+  },
+  "ci/requirements/doc.yml": {
+    "sha256": "a47f0e6df7ab62500036eb3b58a0de44028c2a73074d9a137c1dd8b3153152fb",
+    "executable": false
+  },
+  "ci/requirements/py36-bare-minimum.yml": {
+    "sha256": "52fecaa12b15c6f6f98f5674f58f3e3646c384ef361da930cd13974cbc3d4bc4",
+    "executable": false
+  },
+  "ci/requirements/py36-min-all-deps.yml": {
+    "sha256": "e926947b1e56240f3d8be1502056f05a5c6bf836a9ca94424dcf93b26e12632d",
+    "executable": false
+  },
+  "ci/requirements/py36-min-nep18.yml": {
+    "sha256": "935ceb3b70c8e630ef7bd773d7792be328730dbcac8005457466f9245e404e86",
+    "executable": false
+  },
+  "ci/requirements/py36.yml": {
+    "sha256": "a7581b86fe2c2b361511827fafea2b757a625e346e72de1949df0ed2bebb4edc",
+    "executable": false
+  },
+  "ci/requirements/py37-windows.yml": {
+    "sha256": "06f1787209ba430fffc7edfc62e07aa52f377b40950fdd93fe87840edd56dbe7",
+    "executable": false
+  },
+  "ci/requirements/py37.yml": {
+    "sha256": "3f4e53236b0c7cfb92ef732b06e7872abbd449dad47c6ccb77869323c5c9d5eb",
+    "executable": false
+  },
+  "ci/requirements/py38-all-but-dask.yml": {
+    "sha256": "6647e9b3ecc726a7d8cab9449390e1af77644ae6fb054e94b1b93c70abc8cb2b",
+    "executable": false
+  },
+  "ci/requirements/py38.yml": {
+    "sha256": "d7be45f52044b330e62527f68325aba445cbb3b53209d40e3fc8879ebc0c7bd1",
+    "executable": false
+  },
+  "conftest.py": {
+    "sha256": "e550cf0ad94b6f553cdbe17d16ebc623960992dada3aafa8b3027a9048e477ea",
+    "executable": false
+  },
+  "doc/Makefile": {
+    "sha256": "ba68f26b0a6c40ed9180f80380201afd0f63115e08a87459c5426bc96db32c6d",
+    "executable": false
+  },
+  "doc/README.rst": {
+    "sha256": "5adfbf06422dbef6325b3e3f6de6f5a594fd76f44176bb764b693dae83b4d1e5",
+    "executable": false
+  },
+  "doc/_static/.gitignore": {
+    "sha256": "298a093b3bb808afcc89b432f8228c3e42f20fa93033c2991f3c61347069952c",
+    "executable": false
+  },
+  "doc/_static/advanced_selection_interpolation.svg": {
+    "sha256": "f08ce97c976b01f83583b3dbf81e0977b0e156a895d926da04d44fe699fad688",
+    "executable": false
+  },
+  "doc/_static/ci.png": {
+    "sha256": "be8e473b9b659fc3a308f90bfc17d512db4cfbf587a7b559087fb7be5a4a601e",
+    "executable": false
+  },
+  "doc/_static/dask_array.png": {
+    "sha256": "1f8c0597004ad412bb7f5a015c4a7dde1e4c720bd7ab64617ad4c09c041ba5d2",
+    "executable": false
+  },
+  "doc/_static/dataset-diagram-build.sh": {
+    "sha256": "074ae8374ac2d9ee52a29abc635a82474717bb8acd699a2abf420a263b867efd",
+    "executable": true
+  },
+  "doc/_static/dataset-diagram-logo.png": {
+    "sha256": "09a7d5d73d1c326410f20e11dd052fd120fc6b1364b4c2c0b87f259b836beeef",
+    "executable": false
+  },
+  "doc/_static/dataset-diagram-logo.tex": {
+    "sha256": "1b62a175dae7eb2a0687c5849bb6e79358e4d18b481d48032ce6b5e64590d7d1",
+    "executable": false
+  },
+  "doc/_static/dataset-diagram-square-logo.png": {
+    "sha256": "debb7fba0186598e34160a732131fc658e2e1f9dacf70a9bb84542163fd991dc",
+    "executable": false
+  },
+  "doc/_static/dataset-diagram-square-logo.tex": {
+    "sha256": "81b6177de8e2838018ec484cc0bd46814774bca5608538d6ef068282cc1316a1",
+    "executable": false
+  },
+  "doc/_static/dataset-diagram.png": {
+    "sha256": "1cb785c485d2e5990fb8e7cb20470030c2999b1c298fee6c7e0a0922d7a9f036",
+    "executable": false
+  },
+  "doc/_static/dataset-diagram.tex": {
+    "sha256": "97afd7bf5169a281fc1e017c718179cac78b7648afd3cdb5368fc94cd76343c6",
+    "executable": false
+  },
+  "doc/_static/favicon.ico": {
+    "sha256": "c379836dc57f1ac7ddd30e3ebf58a55f5c5b63e22232baffb7e331135cee25a2",
+    "executable": false
+  },
+  "doc/_static/numfocus_logo.png": {
+    "sha256": "6a8bd8f03ee10d66dde376918853f0010e75f4077e70cca9c2dec56b059c6df1",
+    "executable": false
+  },
+  "doc/_static/opendap-prism-tmax.png": {
+    "sha256": "cb03eea1d47ba667e3c428a2a2d1ebda4a4ad71a5e4506c5f34263792ce315e1",
+    "executable": false
+  },
+  "doc/_static/style.css": {
+    "sha256": "0cc476dd75b5a1efeaeffb028de1df4cdad7ed87250167b41a0c00d6db476d0d",
+    "executable": false
+  },
+  "doc/_templates/layout.html": {
+    "sha256": "cecb02b23d3882c043d7d5d956725d1df49babe4c3d75995cfb286ee74bfd3ab",
+    "executable": false
+  },
+  "doc/api-hidden.rst": {
+    "sha256": "13f8cd7641b8a89fa58dfad155764d4e6b5d0086e942cfc6e4938cfb923e1514",
+    "executable": false
+  },
+  "doc/api.rst": {
+    "sha256": "aef3e72fc0acd6fda23e5b9da1792e0882ab77fa3bbe51f529f016cb67cacb43",
+    "executable": false
+  },
+  "doc/combining.rst": {
+    "sha256": "769cbbc161061f963e6cc6c267b9c395da84f8b63ce319682345b635b9491f5d",
+    "executable": false
+  },
+  "doc/computation.rst": {
+    "sha256": "a5d06650dc8aa285ce980f7df448ba40a57d467d5a15634906e92445d73974e3",
+    "executable": false
+  },
+  "doc/conf.py": {
+    "sha256": "5f6148dbea871f082c061ee068ba71a60cbb6a9968ba31996419b2b77700cd95",
+    "executable": false
+  },
+  "doc/contributing.rst": {
+    "sha256": "45ddcc693bd67d9d99d4168ffa71feccc70dbcaf794e400d770e2b5e7d3a6ccc",
+    "executable": false
+  },
+  "doc/dask.rst": {
+    "sha256": "f744844b9234f2cd4170e9f9a0ac82927952a70a03e644151fa75e9d8ff07742",
+    "executable": false
+  },
+  "doc/data-structures.rst": {
+    "sha256": "acf5421b567e58bab1c653edeabe2d934d08c0fb13aa0a699cebe0a1a2e01be3",
+    "executable": false
+  },
+  "doc/examples/ERA5-GRIB-example.ipynb": {
+    "sha256": "afec2728c6b43902c076bc786e65daf5b55d993945b357b2a8af832e70272f27",
+    "executable": false
+  },
+  "doc/examples/ROMS_ocean_model.ipynb": {
+    "sha256": "cfdbbe823dcc6fab07e2c1cf9fd9a01a8a24fc7b40817c5b7a3f5598637463ea",
+    "executable": false
+  },
+  "doc/examples/_code/accessor_example.py": {
+    "sha256": "14fab29087ef706f85d2184e2247719cf35dbc18ce1a758a4163308cc90cf467",
+    "executable": false
+  },
+  "doc/examples/apply_ufunc_vectorize_1d.ipynb": {
+    "sha256": "cb06b8e4446e11574d49152fc6f69f5001ba91a243e423f75b4c608c286301cf",
+    "executable": false
+  },
+  "doc/examples/area_weighted_temperature.ipynb": {
+    "sha256": "5eb8cd0e9bada36a8be35763fcb4e5f05c6d304342598905c3e208da9721d557",
+    "executable": false
+  },
+  "doc/examples/monthly-means.ipynb": {
+    "sha256": "5c0e0a44b7c1191c6507fe49bd8c41acc1ebead4a44b1ccd762842ee19a91352",
+    "executable": false
+  },
+  "doc/examples/monthly_means_output.png": {
+    "sha256": "5581882a8476f9f640d0f81e0fee433936354d9514cbcd61a2a87c6ad9466e8b",
+    "executable": false
+  },
+  "doc/examples/multidimensional-coords.ipynb": {
+    "sha256": "1f53716ae65bf39b33758c2ae0387596ec955c0497eaefca79579fd738b70546",
+    "executable": false
+  },
+  "doc/examples/visualization_gallery.ipynb": {
+    "sha256": "f98d4da57ade29ef95b2dc2269de26e18eb5ca359f2e8b0a529210bb463c98a6",
+    "executable": false
+  },
+  "doc/examples/weather-data.ipynb": {
+    "sha256": "455d293203e9e1ff9b881ce1a0e393419a6703ef487de9a69a01802d1b281852",
+    "executable": false
+  },
+  "doc/examples.rst": {
+    "sha256": "c645a037f4c8292028ac4eb0f7267fc57f367535731c50faf618fa4a7f597c76",
+    "executable": false
+  },
+  "doc/faq.rst": {
+    "sha256": "f4801e6b325d4eeae4fb28b99d9fb9dbc25480cdcf182855d043b6dbefb34468",
+    "executable": false
+  },
+  "doc/gallery/README.txt": {
+    "sha256": "9085c6d02a77fa7526bf544729102923e6de50456e87d345a1a415f62f71cbeb",
+    "executable": false
+  },
+  "doc/gallery/plot_cartopy_facetgrid.py": {
+    "sha256": "0d778494460455ee6a7e12dcf5bfa5030a24ed88e62fd1cb9805042c9de810e9",
+    "executable": false
+  },
+  "doc/gallery/plot_colorbar_center.py": {
+    "sha256": "92043119de044cc9e922a8cc075d5f445702d8b078837c713107dfbb11c538c5",
+    "executable": false
+  },
+  "doc/gallery/plot_control_colorbar.py": {
+    "sha256": "0f9e7a4e2b1f95c0ecac82bc22ef7fe531ba0e96210b94a6016aae47f8d3d1ad",
+    "executable": false
+  },
+  "doc/gallery/plot_lines_from_2d.py": {
+    "sha256": "06db0ff323564e5c1233737f90dfc4ff98eb8f993e4178be2b091d977c09cb4d",
+    "executable": false
+  },
+  "doc/gallery/plot_rasterio.py": {
+    "sha256": "bf8f031a051b691e7be69f12ad335eb72dbe7fcaad79fd52af8eafdddee9de94",
+    "executable": false
+  },
+  "doc/gallery/plot_rasterio_rgb.py": {
+    "sha256": "9a18b0ea255ebf3cb6f924513dc5a47aabacc783a0216ae0a909e5157eaa741f",
+    "executable": false
+  },
+  "doc/groupby.rst": {
+    "sha256": "300c9a69d1f1a85cb01d77f3cf40cff9bf39db96b37854cf186fc52d9c222007",
+    "executable": false
+  },
+  "doc/howdoi.rst": {
+    "sha256": "cf2bee7991f04bd0cae3ab36848b21bcbe61093dd45d27823c93fc291707b743",
+    "executable": false
+  },
+  "doc/index.rst": {
+    "sha256": "67565999760fc25a543bdc5887b9e6882b766acff3291f24bbeb6fdcde924e38",
+    "executable": false
+  },
+  "doc/indexing.rst": {
+    "sha256": "678ab47c9486bf3740bddfe03913ec01b73815fc6e38d4226048a53169495d4a",
+    "executable": false
+  },
+  "doc/installing.rst": {
+    "sha256": "5e6c27b71da657aa5b53c03a20802e1a5827b1866e76e7b810996d24c06ad33d",
+    "executable": false
+  },
+  "doc/internals.rst": {
+    "sha256": "ecaf7fd557574fcc1eb673860f97cc2e3263ae30c26298d0ea9ef19364f0b833",
+    "executable": false
+  },
+  "doc/interpolation.rst": {
+    "sha256": "7736b34653b14fd8b5b34e74d6311a869cf847acea8c91933ab66499ce062bc6",
+    "executable": false
+  },
+  "doc/io.rst": {
+    "sha256": "3f2abeacec768c76fcdf2513f1371a73e3b13612ab25f6a28d9bd75cfc919692",
+    "executable": false
+  },
+  "doc/pandas.rst": {
+    "sha256": "55aada244ff0a70e16cec9570c3866723af755ecf738ed239e784583ad0fdc2c",
+    "executable": false
+  },
+  "doc/plotting.rst": {
+    "sha256": "ce939bd92aa82c5cdbfbda961707592575f90e2b60918deb2db6c9e6f06d1956",
+    "executable": false
+  },
+  "doc/quick-overview.rst": {
+    "sha256": "2de86e916d47b6b48231d44176857631279727f7f8119312a2b27ff868e41416",
+    "executable": false
+  },
+  "doc/related-projects.rst": {
+    "sha256": "25cdf736d7ac3d905717279cdd5fb31a8561b14a105d652c59847713e6898345",
+    "executable": false
+  },
+  "doc/reshaping.rst": {
+    "sha256": "20111cbe2cb279bb7918d6c6710d31712d99880120396b98802cf34fd1a4f7e9",
+    "executable": false
+  },
+  "doc/roadmap.rst": {
+    "sha256": "8fb242e2fe5d5904e809b76fa62db4473b77c714effc653cadcad71a0ab2869d",
+    "executable": false
+  },
+  "doc/terminology.rst": {
+    "sha256": "37b4570f7fd6070c5d690e4335b5f182cbe77d0f0aeaf3ed09a2c8d76d00ea09",
+    "executable": false
+  },
+  "doc/time-series.rst": {
+    "sha256": "216e3b64fc929edf194537d42565e868009bc8659a6b64bf817115c20f0ebe4e",
+    "executable": false
+  },
+  "doc/weather-climate.rst": {
+    "sha256": "d10212f70c5cfbf5251ad4bda7f183bec43b07ccaaa1f96a354d113435500c04",
+    "executable": false
+  },
+  "doc/whats-new.rst": {
+    "sha256": "3b47139e346e38e8b2dc10a50e53e1d1dd396c8eff9d646a2577343433b06176",
+    "executable": false
+  },
+  "doc/why-xarray.rst": {
+    "sha256": "8067d72555adeb455fbeb5c49d6f86c1b3b13604a76f49ea599c394fb9e75aa9",
+    "executable": false
+  },
+  "licenses/DASK_LICENSE": {
+    "sha256": "b395df29efa3f895cb00b33f5542c210ce5da670d9fa4b657d9805c98a479c12",
+    "executable": false
+  },
+  "licenses/ICOMOON_LICENSE": {
+    "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+    "executable": false
+  },
+  "licenses/NUMPY_LICENSE": {
+    "sha256": "5a91226ddfd61461d8dd6bca70ce98e1037af9db5ffa1f8357bcf71f28eb727f",
+    "executable": false
+  },
+  "licenses/PANDAS_LICENSE": {
+    "sha256": "b029c4ef433cd9fabc38e6ae25c9b343f32afc7295ca2c3bac8925ec5d32c4b4",
+    "executable": false
+  },
+  "licenses/PYTHON_LICENSE": {
+    "sha256": "e19995e077d8d2fa565059d8f8acbd89e32a2ad0f776fedf9b5ae5904a21b31c",
+    "executable": false
+  },
+  "licenses/SEABORN_LICENSE": {
+    "sha256": "00687272b85470da9e447967b81f9b61b990e6eb4f61ca0b13aab45b083a9a3c",
+    "executable": false
+  },
+  "properties/README.md": {
+    "sha256": "c5a44847268b5dada8cfa64e26d506065d9a4e1fd49f611247d333323633cedc",
+    "executable": false
+  },
+  "properties/conftest.py": {
+    "sha256": "05b581df4cba3565557382c20e4e4520ff409be5c4daf2c8479d7546ccb2fcaa",
+    "executable": false
+  },
+  "properties/test_encode_decode.py": {
+    "sha256": "dc3bb637edd9168c754fc19c1b63966e8d049093e59ff7ef32c147f94b4940bf",
+    "executable": false
+  },
+  "properties/test_pandas_roundtrip.py": {
+    "sha256": "13076aae6360ece49eb06a2c50f08a9bfe72e30e860daff7acb5f2db6e2cafc8",
+    "executable": false
+  },
+  "readthedocs.yml": {
+    "sha256": "0bf5c8640374241af1b17cb50dbba886656ff065939ea06c07f264b508cf8efa",
+    "executable": false
+  },
+  "requirements.txt": {
+    "sha256": "43d1e73c862518fe6e49bf866d8b8209ae53816ddd5c73f6cb50d4df94ab63ea",
+    "executable": false
+  },
+  "setup.cfg": {
+    "sha256": "9fbb4a668106713aed5ee6f6b67b9d400a5072369bce105e211237055622fe81",
+    "executable": false
+  },
+  "setup.py": {
+    "sha256": "3b588e32657a42ad0bfafd424bbaa91a809e304c9b2af0e010e2532cc6848843",
+    "executable": true
+  },
+  "xarray/__init__.py": {
+    "sha256": "ed6d6038a95183469d7e6d0a85fb55a2cdb9673a0e3ce3b57633b927cd427b9b",
+    "executable": false
+  },
+  "xarray/backends/__init__.py": {
+    "sha256": "470188460a78bd1fd6b95a5a2f24d6d95bb0d7cd48001d7b81216b5343890fa6",
+    "executable": false
+  },
+  "xarray/backends/api.py": {
+    "sha256": "3daaae38752361c229cd76e772fc5495482cd597dea5cefb59321eecad64b8ae",
+    "executable": false
+  },
+  "xarray/backends/cfgrib_.py": {
+    "sha256": "05badad778ba630e38b1efdcdf508a1c845d3e9c3f28b53c1b96a2f4e4fd3e5b",
+    "executable": false
+  },
+  "xarray/backends/common.py": {
+    "sha256": "3a7e654f591e22e2ed04dae7c5a0b70297273a85c3c9cc0dc96eb20c0749ac95",
+    "executable": false
+  },
+  "xarray/backends/file_manager.py": {
+    "sha256": "e4419aebb647abf9681c3ffbff349e5a1447677194eeeb2ab720002cfedee9c5",
+    "executable": false
+  },
+  "xarray/backends/h5netcdf_.py": {
+    "sha256": "22b75799cf74847fda2b5ca0431cf5eb27b79b0405cfb1961ecb1486abadcf7b",
+    "executable": false
+  },
+  "xarray/backends/locks.py": {
+    "sha256": "f82e21fc2a82be17d68c0adb177bc51271d7c16a356dc3a500d2ca5cb18193b1",
+    "executable": false
+  },
+  "xarray/backends/lru_cache.py": {
+    "sha256": "b540905c1b070400f1f7bfb50c88dff7bd8a01ffebc9b9ab5e05f0fd76466bd8",
+    "executable": false
+  },
+  "xarray/backends/memory.py": {
+    "sha256": "fc83a47ff59e60b923bea538db7e1563ab2b9b8e710d959433b386fe30e53bed",
+    "executable": false
+  },
+  "xarray/backends/netCDF4_.py": {
+    "sha256": "1ab889ac4987dfa0e67e29d04b10b552efdb11639b11fcd46aeab61313ed8632",
+    "executable": false
+  },
+  "xarray/backends/netcdf3.py": {
+    "sha256": "5b702aebd7eed41a09ea653d1537727c9665a90971f7fb2d55c12188ba9800af",
+    "executable": false
+  },
+  "xarray/backends/pseudonetcdf_.py": {
+    "sha256": "6991b1e7c890349c9d2c1b2962dd42c1c732b7cff91a249c624a5459ff85f780",
+    "executable": false
+  },
+  "xarray/backends/pydap_.py": {
+    "sha256": "d1218e7eaac227bcbbc6a70a4641f637b701dc5a29c87e975664ffea085a9281",
+    "executable": false
+  },
+  "xarray/backends/pynio_.py": {
+    "sha256": "886d3890b3c816e1488cd5243fec4864e608534c3ea933ab6707f2db429da3ce",
+    "executable": false
+  },
+  "xarray/backends/rasterio_.py": {
+    "sha256": "6d11e5144a67ea6990a508a527d02ccf91f7417e5a23bbb1ccbe4bddf5468968",
+    "executable": false
+  },
+  "xarray/backends/scipy_.py": {
+    "sha256": "f80e083cd78558c09d8c1b5959cec73444a4bf75194653e00a6b8c3308a7be44",
+    "executable": false
+  },
+  "xarray/backends/zarr.py": {
+    "sha256": "3b2b7256f85ffc3016889785fe6f1b1e6d4fd17b1ed4072feb2bfc400acc4ac0",
+    "executable": false
+  },
+  "xarray/coding/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "executable": false
+  },
+  "xarray/coding/cftime_offsets.py": {
+    "sha256": "be21d4a5eee2c25f944264e2063990b0f7711f7a0c00cd181508bd9870a40085",
+    "executable": false
+  },
+  "xarray/coding/cftimeindex.py": {
+    "sha256": "9c9bd3ae97257fb1c2fdabc43a557685e2f9560565565edba34d862b0797c33f",
+    "executable": false
+  },
+  "xarray/coding/strings.py": {
+    "sha256": "1d4cb61c13599213b56cc9a495c0af5fd5536a89da0101a80561d8a5c2a8efce",
+    "executable": false
+  },
+  "xarray/coding/times.py": {
+    "sha256": "806013f6457a8d00875827603e8ca0223fa1ee42fdf0b23bc1d68303b553878b",
+    "executable": false
+  },
+  "xarray/coding/variables.py": {
+    "sha256": "585d92194228a3bd42d33dd5f1d41d85e8f0dfbd63120cad1b1abdcca5d8ef1c",
+    "executable": false
+  },
+  "xarray/conventions.py": {
+    "sha256": "76fb03b99cf3d48e2ce3d4867530c7153b7e115a375be1bb53992d9ed76d3afd",
+    "executable": false
+  },
+  "xarray/convert.py": {
+    "sha256": "85fb665680beaaa767dcc88c9548cc313a8944a16288669b98acb191b37ea61e",
+    "executable": false
+  },
+  "xarray/core/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "executable": false
+  },
+  "xarray/core/accessor_dt.py": {
+    "sha256": "6bf27956f76c023959b8ad458219e1e8888e59a4adac092ed79a0e6b21212d5d",
+    "executable": false
+  },
+  "xarray/core/accessor_str.py": {
+    "sha256": "8d79d4d797b88d097365c2ac6786263f44b2337f0dfdb864b46fb28d5973edad",
+    "executable": false
+  },
+  "xarray/core/alignment.py": {
+    "sha256": "9640a659750d10a65ff6a25b5bddf992f48272940ea0fafafa051e625a9527f4",
+    "executable": false
+  },
+  "xarray/core/arithmetic.py": {
+    "sha256": "67c6d8f9fef51b7a63659f8510bb32cdc885bb65386bc6e8885bf2f591dc972d",
+    "executable": false
+  },
+  "xarray/core/combine.py": {
+    "sha256": "203c09450d736bd5a2896f9b84c8e06b688b55ed0bc71aa0f96bfc4eb3da44f9",
+    "executable": false
+  },
+  "xarray/core/common.py": {
+    "sha256": "1f9209b645ac9fe82ae1ff57fb66e626be76749f8e13afaa074ae89eb0ce7eb5",
+    "executable": false
+  },
+  "xarray/core/computation.py": {
+    "sha256": "a8ad257809c9873c79f4b1e2c49b8f28833f482999ad45c5b855619ecc829428",
+    "executable": false
+  },
+  "xarray/core/concat.py": {
+    "sha256": "dced2f79d5cb67f5e2110e9fa6d330f4cd588e45d286996bafecaea94abeb30e",
+    "executable": false
+  },
+  "xarray/core/coordinates.py": {
+    "sha256": "b716b32de8f61433555d999321e3dba470ba789d7432a762e242d06cd27fa9e4",
+    "executable": false
+  },
+  "xarray/core/dask_array_compat.py": {
+    "sha256": "c4f9988e1f3dff84b72ab02881e45dbd27c7001662a2e5e7f5d187db7dff680c",
+    "executable": false
+  },
+  "xarray/core/dask_array_ops.py": {
+    "sha256": "9355d7eaeaf0812406ce482c45ac5e870c6a49c1c8531c571c01d194119cdfc1",
+    "executable": false
+  },
+  "xarray/core/dataarray.py": {
+    "sha256": "72d6a801329a0a77558e2a406a12381ff93981d29cc79c6337942c2b011c80e9",
+    "executable": false
+  },
+  "xarray/core/dataset.py": {
+    "sha256": "bbbf8cd6f7be4ed785bb5b4248c73c373c823b471c99b9086d3560f1ef8c55e6",
+    "executable": false
+  },
+  "xarray/core/dtypes.py": {
+    "sha256": "62fc0d692dd50765797b62fa998e7f7a0da306df58e8a0ed8a0125659916061f",
+    "executable": false
+  },
+  "xarray/core/duck_array_ops.py": {
+    "sha256": "e54dcdc85d00073c109bc28985ba46de11ce647654c28363bdafad4b42c59f32",
+    "executable": false
+  },
+  "xarray/core/extensions.py": {
+    "sha256": "e8b1264c6ced6e8686ff4e9f91d992db1a5e1d1ca1822d6b1e712ceb908df1b7",
+    "executable": false
+  },
+  "xarray/core/formatting.py": {
+    "sha256": "1652a1a031c51b8e100957528f9a980b0ba4a545ea546c9341645a2c6fb86b77",
+    "executable": false
+  },
+  "xarray/core/formatting_html.py": {
+    "sha256": "65b835d003fb77ae88e96e43eb3b9cb597332ba1d5c72ae12df6ea1f0e54c404",
+    "executable": false
+  },
+  "xarray/core/groupby.py": {
+    "sha256": "4950cf8dbfe1e2ad960ac0f90c54e8b0816dc522b8425655a8d2d3d55d1da15d",
+    "executable": false
+  },
+  "xarray/core/indexes.py": {
+    "sha256": "0386a107cd7f9ecfc58863ae02109ad5663d1040cb5330ae4785657b6095e7f5",
+    "executable": false
+  },
+  "xarray/core/indexing.py": {
+    "sha256": "31c63aaca40ae69f1aabcf5b2631fcec1ffead22fbc9426ca1b42394c2d96df9",
+    "executable": false
+  },
+  "xarray/core/merge.py": {
+    "sha256": "55513d70484612b22fe14be5324c398476fc49000f42c1c6c55367d8445e00f1",
+    "executable": false
+  },
+  "xarray/core/missing.py": {
+    "sha256": "8151689f7d5459fe63bc180a0f3ad83db91a820b9f2fdda5bc11ae5b461f8892",
+    "executable": false
+  },
+  "xarray/core/nanops.py": {
+    "sha256": "7d5762a0c2c67342d0ea1cdb5f89d0b2b09466f81eeef098b31c6531ced4c19c",
+    "executable": false
+  },
+  "xarray/core/npcompat.py": {
+    "sha256": "7e5a2e6b88d077c38461b6d5be85884d2f1289d5da6130d6b37140daa2c359a3",
+    "executable": false
+  },
+  "xarray/core/nputils.py": {
+    "sha256": "6fd229e042f39e899146d6b3a67d31ac0fb80fb160500d177d23a97b0fcefacb",
+    "executable": false
+  },
+  "xarray/core/ops.py": {
+    "sha256": "5313d01572b9316b1579664c0fea66a303d77326b0db0fecb0ee6034aa023ce3",
+    "executable": false
+  },
+  "xarray/core/options.py": {
+    "sha256": "1cb6e282153c71e7cfd4c768dbe93345ad86ab7eb5ae5d19148b72398456410b",
+    "executable": false
+  },
+  "xarray/core/parallel.py": {
+    "sha256": "b8c9c43160f3ea0ac2ccbd27722562bb3ddea81a40a5a54a919ab29ed223ca26",
+    "executable": false
+  },
+  "xarray/core/pdcompat.py": {
+    "sha256": "62e10c0c0826201a66f72ac44d65cea40f37a7783fed7ce3d6540a893b948a5d",
+    "executable": false
+  },
+  "xarray/core/pycompat.py": {
+    "sha256": "5030620ec544ac946b472b54e7099ebaae3f5048946de6627df50fac0aee9fb8",
+    "executable": false
+  },
+  "xarray/core/resample.py": {
+    "sha256": "4e6f1a1994ebd2489db0a23f5cc2703275b656619d09a6ae1b9082faca56524c",
+    "executable": false
+  },
+  "xarray/core/resample_cftime.py": {
+    "sha256": "6c7ef1bd5b6c2b482f06183eddfff875223368c8d7565807fcdc78c518f7cf29",
+    "executable": false
+  },
+  "xarray/core/rolling.py": {
+    "sha256": "621a2ee05343c14fa6732661e06a7404503a210f9978d108c59ee4d54bbcc14e",
+    "executable": false
+  },
+  "xarray/core/rolling_exp.py": {
+    "sha256": "cb7d60a72ba757d5d53767e69f97ab0455bd570b1663979fc6931d767cf87c27",
+    "executable": false
+  },
+  "xarray/core/utils.py": {
+    "sha256": "f5d7bd5f139bcbd952cd3be4964a832693ac7cb5d2ac4512cb6a5327549c2c0a",
+    "executable": false
+  },
+  "xarray/core/variable.py": {
+    "sha256": "84f17f7293d141c4b7758dfe58d901faa8e6fefdc5d1b760e74e4b9ed0d5a105",
+    "executable": false
+  },
+  "xarray/core/weighted.py": {
+    "sha256": "7a1420eef1c22a6828dd552cbf942c16f8de4e91bf285baee09ee124005ab219",
+    "executable": false
+  },
+  "xarray/core/weighted.py.backup": {
+    "sha256": "85ad3b25cd01eef8f9e2f6ace16c91618644420dc5985783f7ee8ac7588284e7",
+    "executable": false
+  },
+  "xarray/plot/__init__.py": {
+    "sha256": "ae990c5a6d4feaeaabe99097cd5606280f841129c9fc5e3ddb08dba9f9355945",
+    "executable": false
+  },
+  "xarray/plot/dataset_plot.py": {
+    "sha256": "47a04b40db3908eae34282f89af804120e6bd14f3c0ecf63f62243b1b6114769",
+    "executable": false
+  },
+  "xarray/plot/facetgrid.py": {
+    "sha256": "6f9e1ee8746b3fd6d6abbacb7013e0aa73b68ed12c75392e76c5e120b6cdc034",
+    "executable": false
+  },
+  "xarray/plot/plot.py": {
+    "sha256": "540ed8da3b6364f885d2a3cc2fa9f8afd5556aa6c747323cebbfbae21cd6fb7c",
+    "executable": false
+  },
+  "xarray/plot/utils.py": {
+    "sha256": "64d5faee1e4aebfa19b29d6dc7441a27e4b9ee5db1b3406bb5991f4663c870d4",
+    "executable": false
+  },
+  "xarray/py.typed": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "executable": false
+  },
+  "xarray/static/css/style.css": {
+    "sha256": "efa955f9a607dd5c1da79a31a00dda8bb7c28f7808fc1c1811df71666d6617e5",
+    "executable": false
+  },
+  "xarray/static/html/icons-svg-inline.html": {
+    "sha256": "b7e0a16ed4b51aff2e671737d430894bc4ae5c3b0b1941e82a0c2ff33bba8f63",
+    "executable": false
+  },
+  "xarray/testing.py": {
+    "sha256": "2e1ed308ef4a56a3dc3c7f8d57d8c7c5b3b43ce333bff2f83a8d960a94020f3f",
+    "executable": false
+  },
+  "xarray/tests/__init__.py": {
+    "sha256": "a7cc2a76753453f2d0b39d36509daae27290ff6a09a1bab456315e145910e9aa",
+    "executable": false
+  },
+  "xarray/tests/data/bears.nc": {
+    "sha256": "f75dad4397c7212f950d305edd4a65422dab75172b78c490d2d21d08e83d1512",
+    "executable": false
+  },
+  "xarray/tests/data/example.grib": {
+    "sha256": "902bf30a5065f3faff1b9361ce9778667fa1681feb74d343d4f17aae498ab26d",
+    "executable": false
+  },
+  "xarray/tests/data/example.ict": {
+    "sha256": "2149f5b50a2ba32787ffaf3831a269262b83226aa0362325dc491e7f7ada3d57",
+    "executable": false
+  },
+  "xarray/tests/data/example.uamiv": {
+    "sha256": "6b7f8e94fc56698ea268e90b3f34d5ad8c04de664317bcef87ee822bc779ab7a",
+    "executable": false
+  },
+  "xarray/tests/data/example_1.nc": {
+    "sha256": "1247c2e7b7565de963817cb9b2276b247246d760f5826414c8f0cad7c5b3953e",
+    "executable": false
+  },
+  "xarray/tests/data/example_1.nc.gz": {
+    "sha256": "d88def15dddb52a79c63a1b412922b30c9112eba30d374944176110ba523261e",
+    "executable": false
+  },
+  "xarray/tests/test_accessor_dt.py": {
+    "sha256": "2220619a6ede8b90d2a07f7f08f28db3d9678b73c546cfdf5f4c3958cc43702c",
+    "executable": false
+  },
+  "xarray/tests/test_accessor_str.py": {
+    "sha256": "0f979836d1ca247872a74c36ccae95f6a764067c5fa207a4a3b34044fd9cae6c",
+    "executable": false
+  },
+  "xarray/tests/test_backends.py": {
+    "sha256": "855ef933d96b90a4e29e83cfaaf6075f1212c5e2f489ae6aeeb21413b4418e27",
+    "executable": false
+  },
+  "xarray/tests/test_backends_api.py": {
+    "sha256": "96560feddf19b2a92c62857163fb40c181cf62a430b495e9e3f06a89c5ea3583",
+    "executable": false
+  },
+  "xarray/tests/test_backends_common.py": {
+    "sha256": "df9f26589c9c208e2c8f38cf06fe6fc2748f71b4326e10bc97b0215eea27e416",
+    "executable": false
+  },
+  "xarray/tests/test_backends_file_manager.py": {
+    "sha256": "26640b2ef5dac4d221c0f03736869f5a71bb9412cbd8aa7e7cfaea38383c5950",
+    "executable": false
+  },
+  "xarray/tests/test_backends_locks.py": {
+    "sha256": "8e97314d814b5103b64a6086502605bff102cb54f7ece0849f4f035a496345d9",
+    "executable": false
+  },
+  "xarray/tests/test_backends_lru_cache.py": {
+    "sha256": "ad618c8f8ee8c14845735c51e37679a55cbb47274976265a7c2672be77bacf0b",
+    "executable": false
+  },
+  "xarray/tests/test_cftime_offsets.py": {
+    "sha256": "cfc515e733b6962ec2c47aaaf5f0389a65aafa404f7c99e71d15db5d5c5a8d57",
+    "executable": false
+  },
+  "xarray/tests/test_cftimeindex.py": {
+    "sha256": "1bb94eed4dc24dff5c266e00f361b6e5c7d34e08843be7bbf3aca89968b7ff91",
+    "executable": false
+  },
+  "xarray/tests/test_cftimeindex_resample.py": {
+    "sha256": "162d4334a4a716794003cdfb6db79e4ee6d20449593a27b4fc45c6433a515779",
+    "executable": false
+  },
+  "xarray/tests/test_coding.py": {
+    "sha256": "15cf5dd5aa371155c770ce8daefdfa15a9bd5a7d3030c27972b93be44ef33994",
+    "executable": false
+  },
+  "xarray/tests/test_coding_strings.py": {
+    "sha256": "24363e7d322aeb77434048ec5384f81fe7349c7d1cffaec892c6bda43415360b",
+    "executable": false
+  },
+  "xarray/tests/test_coding_times.py": {
+    "sha256": "5dbc0bd7b43c3d223c0cfd0be41d5af494f0620281a7e1791ffc5af805803da0",
+    "executable": false
+  },
+  "xarray/tests/test_combine.py": {
+    "sha256": "d969ddd3da2bfcbe77562c8cbfcfab688eabc47f88ed6b98ff546bb2c3668edb",
+    "executable": false
+  },
+  "xarray/tests/test_computation.py": {
+    "sha256": "169e30f53c9bb01551ead17a1205308825504a0a5958490620aa35afd7d2c053",
+    "executable": false
+  },
+  "xarray/tests/test_concat.py": {
+    "sha256": "1cdf6496d2921b90594adf32c1bd39ee1c730c9535cff008e3e2067f50d6666d",
+    "executable": false
+  },
+  "xarray/tests/test_conventions.py": {
+    "sha256": "2e4455bbde51290cf7363cdc1d8425cabe127323587be038c764b50c18d57e63",
+    "executable": false
+  },
+  "xarray/tests/test_dask.py": {
+    "sha256": "da359708756c130d430b90a3033a907eccf47eaed5d372e966a64bab41070218",
+    "executable": false
+  },
+  "xarray/tests/test_dataarray.py": {
+    "sha256": "eece0129dccb291186c6527e46c51457dd74987e4fd4cbabf5f18a06e996c749",
+    "executable": false
+  },
+  "xarray/tests/test_dataset.py": {
+    "sha256": "b92f9e81fde2f7ecd4916f0e31959e629ff046d6a3aaa69f1716e4011b3d7dbb",
+    "executable": false
+  },
+  "xarray/tests/test_distributed.py": {
+    "sha256": "c3a901a747c8958a73f70c21ede34eb7e8c50d72ecdd2032604104c7b249d6c3",
+    "executable": false
+  },
+  "xarray/tests/test_dtypes.py": {
+    "sha256": "1f607ae39a9e23d9b7de33b93ef29fdab700dc78db17fd65eb13e9f755ed92df",
+    "executable": false
+  },
+  "xarray/tests/test_duck_array_ops.py": {
+    "sha256": "2b798347bee6b2ad4e786e333c9692f2b79687d1640b9ed1ff741aa2d263eab2",
+    "executable": false
+  },
+  "xarray/tests/test_extensions.py": {
+    "sha256": "d4d26eb42e212d2cceca6cac82b2533c6f9166c599b8630a2d72c35a05cc937a",
+    "executable": false
+  },
+  "xarray/tests/test_formatting.py": {
+    "sha256": "c2530d4645c317313dd9140e319899c5077bf987f775611a46f05a94f99643d4",
+    "executable": false
+  },
+  "xarray/tests/test_formatting_html.py": {
+    "sha256": "c892c60cf5da7da9b282e86f00eccdb42a0b32d22c28737daeb70d888de3e57b",
+    "executable": false
+  },
+  "xarray/tests/test_groupby.py": {
+    "sha256": "ec8313773fc87e525f7724333036373bbeeb807420d1c571f302a0b44fdb55a8",
+    "executable": false
+  },
+  "xarray/tests/test_indexing.py": {
+    "sha256": "2b5eef817ddc34a25fb9d0ac6d3ae631bfdada6e08eaaf1e15a59785e52e8e32",
+    "executable": false
+  },
+  "xarray/tests/test_interp.py": {
+    "sha256": "01513068fec131d43fa50c3b44e5966c788d86e76adb2623e1bc9ede06f29d7e",
+    "executable": false
+  },
+  "xarray/tests/test_merge.py": {
+    "sha256": "f678f9a30e2622811200cc04bf3e2b4e75528511d0512a115d3bcd56c614fceb",
+    "executable": false
+  },
+  "xarray/tests/test_missing.py": {
+    "sha256": "d2551bdd6bef55ba213e27de1aa9bace3e503f59e947d4b107453bd0d648eb62",
+    "executable": false
+  },
+  "xarray/tests/test_nputils.py": {
+    "sha256": "ee6fbeb593792188bb7f69a20d3520be1210cd89b74cdc3d432a7ee8ea8ca51b",
+    "executable": false
+  },
+  "xarray/tests/test_options.py": {
+    "sha256": "ad71c8f2ac02b8f5d54c2c8ca6c2d0dcfe8c5b5fee2b549da3c6740c06ceeac2",
+    "executable": false
+  },
+  "xarray/tests/test_plot.py": {
+    "sha256": "49ebc9425acd483636033727ede8af5844e9201de8b8cda495497b951f4e47df",
+    "executable": false
+  },
+  "xarray/tests/test_print_versions.py": {
+    "sha256": "fc981f8b808a97013fb31fc6fe3e03ccb893aeca705b3281b2785eb10e748413",
+    "executable": false
+  },
+  "xarray/tests/test_sparse.py": {
+    "sha256": "1da4880db07b111390377dc2901e76817b40a70875b07299faaa1ab450cd7ff6",
+    "executable": false
+  },
+  "xarray/tests/test_testing.py": {
+    "sha256": "1b5dac1fe4a72908f663fa1c293bca625e0bfbf383c7cf4bfcff02d542076cf2",
+    "executable": false
+  },
+  "xarray/tests/test_tutorial.py": {
+    "sha256": "30963398899622a25e0a0b621e5505521abe159d33731dcb82cbb1e0fb88c1c0",
+    "executable": false
+  },
+  "xarray/tests/test_ufuncs.py": {
+    "sha256": "9b6df9a683c6da867adf07e41c35e05cccd161bb858849743cdc99fe1f960671",
+    "executable": false
+  },
+  "xarray/tests/test_units.py": {
+    "sha256": "036047fc7c054d6d8e1ac49eda7e1f74a299081126922cae55f6eb8611154b56",
+    "executable": false
+  },
+  "xarray/tests/test_utils.py": {
+    "sha256": "9865069da74b7ca7fe4640d93357561fff40642b4f3c66c6199816b1be9f9ce7",
+    "executable": false
+  },
+  "xarray/tests/test_variable.py": {
+    "sha256": "a13d434f37323a927a3b4360153fafdff7b0f51758c494b62d06f6a61a696cbb",
+    "executable": false
+  },
+  "xarray/tests/test_weighted.py": {
+    "sha256": "a15bd3c2a3b50c99833b40684e890d530c6a2e2fff3cbd6bb374ca1606d6424a",
+    "executable": false
+  },
+  "xarray/tutorial.py": {
+    "sha256": "4a019fa381416d64c631077ef9b8e98f5c788f6012c2754a4998949cd68e7bbd",
+    "executable": false
+  },
+  "xarray/ufuncs.py": {
+    "sha256": "9a0db2dfb0d0f3cd8f33663b209b11b9e5794cc9608a380fbc4c86f9e8fa3677",
+    "executable": false
+  },
+  "xarray/util/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "executable": false
+  },
+  "xarray/util/print_versions.py": {
+    "sha256": "a33d5f0127367a9fa8658517cc812ad9e2590ce846064c2aeb453c8f14bb2e69",
+    "executable": true
+  }
+}

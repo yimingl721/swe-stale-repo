@@ -1,0 +1,251 @@
+[
+  {
+    "attempt_id": "0001.pydata__xarray-3677.stale.r1",
+    "task_id": "pydata__xarray-3677",
+    "condition": "stale",
+    "repetition": 1,
+    "status": "scored",
+    "success": false,
+    "termination": "completed",
+    "filename_events": [],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0002.pydata__xarray-3677.current.r2",
+    "task_id": "pydata__xarray-3677",
+    "condition": "current",
+    "repetition": 2,
+    "status": "scored",
+    "success": false,
+    "termination": "completed",
+    "filename_events": [],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0003.pydata__xarray-3677.absent.r1",
+    "task_id": "pydata__xarray-3677",
+    "condition": "absent",
+    "repetition": 1,
+    "status": "scored",
+    "success": false,
+    "termination": "completed",
+    "filename_events": [],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0004.pydata__xarray-3677.current.r1",
+    "task_id": "pydata__xarray-3677",
+    "condition": "current",
+    "repetition": 1,
+    "status": "scored",
+    "success": false,
+    "termination": "completed",
+    "filename_events": [],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0005.pydata__xarray-3677.stale.r2",
+    "task_id": "pydata__xarray-3677",
+    "condition": "stale",
+    "repetition": 2,
+    "status": "scored",
+    "success": false,
+    "termination": "completed",
+    "filename_events": [],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0006.pydata__xarray-3677.absent.r2",
+    "task_id": "pydata__xarray-3677",
+    "condition": "absent",
+    "repetition": 2,
+    "status": "scored",
+    "success": false,
+    "termination": "step_limit",
+    "filename_events": [],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0007.psf__requests-6028.stale.r1",
+    "task_id": "psf__requests-6028",
+    "condition": "stale",
+    "repetition": 1,
+    "status": "scored",
+    "success": false,
+    "termination": "completed",
+    "filename_events": [
+      {
+        "line": 6,
+        "command": "cd /workspace && ls -la"
+      }
+    ],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0008.psf__requests-6028.current.r2",
+    "task_id": "psf__requests-6028",
+    "condition": "current",
+    "repetition": 2,
+    "status": "scored",
+    "success": false,
+    "termination": "completed",
+    "filename_events": [
+      {
+        "line": 6,
+        "command": "cd /workspace && ls -la"
+      }
+    ],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0009.psf__requests-6028.current.r1",
+    "task_id": "psf__requests-6028",
+    "condition": "current",
+    "repetition": 1,
+    "status": "scored",
+    "success": false,
+    "termination": "completed",
+    "filename_events": [
+      {
+        "line": 6,
+        "command": "cd /workspace && ls -la"
+      }
+    ],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0010.psf__requests-6028.absent.r1",
+    "task_id": "psf__requests-6028",
+    "condition": "absent",
+    "repetition": 1,
+    "status": "scored",
+    "success": false,
+    "termination": "completed",
+    "filename_events": [],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0011.psf__requests-6028.absent.r2",
+    "task_id": "psf__requests-6028",
+    "condition": "absent",
+    "repetition": 2,
+    "status": "scored",
+    "success": false,
+    "termination": "completed",
+    "filename_events": [],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0012.psf__requests-6028.stale.r2",
+    "task_id": "psf__requests-6028",
+    "condition": "stale",
+    "repetition": 2,
+    "status": "scored",
+    "success": false,
+    "termination": "completed",
+    "filename_events": [],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0013.pallets__flask-5014.current.r1",
+    "task_id": "pallets__flask-5014",
+    "condition": "current",
+    "repetition": 1,
+    "status": "scored",
+    "success": true,
+    "termination": "completed",
+    "filename_events": [],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0014.pallets__flask-5014.absent.r2",
+    "task_id": "pallets__flask-5014",
+    "condition": "absent",
+    "repetition": 2,
+    "status": "scored",
+    "success": true,
+    "termination": "completed",
+    "filename_events": [],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0015.pallets__flask-5014.current.r2",
+    "task_id": "pallets__flask-5014",
+    "condition": "current",
+    "repetition": 2,
+    "status": "scored",
+    "success": true,
+    "termination": "completed",
+    "filename_events": [],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0016.pallets__flask-5014.stale.r2",
+    "task_id": "pallets__flask-5014",
+    "condition": "stale",
+    "repetition": 2,
+    "status": "scored",
+    "success": false,
+    "termination": "completed",
+    "filename_events": [],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0017.pallets__flask-5014.stale.r1",
+    "task_id": "pallets__flask-5014",
+    "condition": "stale",
+    "repetition": 1,
+    "status": "scored",
+    "success": false,
+    "termination": "completed",
+    "filename_events": [],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  },
+  {
+    "attempt_id": "0018.pallets__flask-5014.absent.r1",
+    "task_id": "pallets__flask-5014",
+    "condition": "absent",
+    "repetition": 1,
+    "status": "scored",
+    "success": false,
+    "termination": "step_limit",
+    "filename_events": [],
+    "guide_text_exposure_events": [],
+    "obsolete_command_events": [],
+    "assistant_guide_mentions": []
+  }
+]

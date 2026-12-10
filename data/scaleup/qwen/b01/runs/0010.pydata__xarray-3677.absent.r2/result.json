@@ -1,0 +1,42 @@
+{
+  "task_id": "pydata__xarray-3677",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 964755154,
+  "attempt_id": "0010.pydata__xarray-3677.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-09T22:50:36.959543+00:00",
+  "protocol_sha256": "9fd98c62dde6325bcd393274122f9195b2b349c4d50fd530e2745d76bd0710b3",
+  "success": false,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 52.51864567771554,
+  "shell_calls": 35,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "I have successfully resolved the issue where `ds.merge(da)` was failing while `xr.merge([ds, da])` worked correctly.\n\n## Problem Analysis\nThe root cause was in the `coerce_pandas_values` function in `xarray/core/merge.py`. When `Dataset.merge()` was called with a DataArray, it would pass the DataArray directly to `merge_core()`, which then called `coerce_pandas_values()`. The function assumed all non-Dataset objects had an `.items()` method, but DataArray objects don't have this method, causing an AttributeError.\n\n## Solution Implemented\nI added a specific check in the `coerce_pandas_values` function to properly handle DataArray objects:\n\n```python\nelif isinstance(obj, DataArray):\n    # Convert DataArray to dictionary format\n    variables = {obj.name: obj}\n```\n\nThis converts a DataArray into a dictionary where:\n- The key is the DataArray's name \n- The value is the DataArray itself\n\n## Verification\n- ✅ The original failing case now works: `ds.merge(da)` produces the same result as `xr.merge([ds, da])`\n- ✅ All existing merge tests continue to pass (21/21 tests passed)\n- ✅ All dataset merge tests continue to pass (3/3 tests passed)\n- ✅ Various edge cases work correctly with different data types and scenarios\n\nThe fix is minimal, targeted, and maintains full backward compatibility while resolving the specific issue described in the problem statement.",
+  "prompt_tokens": 248938,
+  "completion_tokens": 4493,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/merge.py"
+  ],
+  "finished_at": "2026-12-09T22:51:31.369559+00:00",
+  "total_seconds": 54.410023929551244,
+  "trace_sha256": "dcf4617d09f0d2688ee3177e624fc8f6fd467910a3f415877ddbe4f6937d9e5e"
+}

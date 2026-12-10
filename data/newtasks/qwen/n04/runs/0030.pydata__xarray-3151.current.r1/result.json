@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-3151",
+  "condition": "current",
+  "repetition": 1,
+  "seed": 913430980,
+  "attempt_id": "0030.pydata__xarray-3151.current.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T06:01:37.458199+00:00",
+  "protocol_sha256": "dfafd963a3d81f5e0e3d038048e9daa06c1520fc4e05354482534f26a258e794",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 43.574163724668324,
+  "shell_calls": 20,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI successfully fixed the issue where `xr.combine_by_coords` was incorrectly raising a `ValueError` when identical coordinates were non-monotonic.\n\n### Problem Analysis\nThe issue was in `/workspace/xarray/core/combine.py` in the `combine_by_coords` function. The function was validating monotonicity for ALL dimensions in the final concatenated dataset, including dimensions that were treated as \"bystander\" dimensions (where coordinates were identical across all datasets and thus didn't require concatenation).\n\n### Root Cause\nIn the `_infer_concat_order_from_coords` function:\n1. Identical coordinate dimensions were correctly identified and excluded from `concat_dims` \n2. However, the subsequent validation loop at lines 504-511 checked monotonicity for ALL dimensions in `concatenated.dims`\n3. This caused a false positive error when identical coordinates were non-monotonic\n\n### Solution\nI changed line 504 in `xarray/core/combine.py` from:\n```python\nfor dim in concatenated.dims:\n```\nto:\n```python\nfor dim in concat_dims:\n```\n\nThis ensures that monotonicity validation only applies to dimensions that were actually used in concatenation operations, which matches the documented behavior that \"Non-coordinate dimensions will be ignored, as will any coordinate dimensions which do not vary between each dataset.\"\n\n### Verification\n- ✅ The original failing case now works correctly\n- ✅ All existing tests continue to pass \n- ✅ Real monotonicity errors are still properly detected\n- ✅ The fix maintains backward compatibility\n\nThe fix is minimal, targeted, and preserves all existing functionality while resolving the reported issue.",
+  "prompt_tokens": 177151,
+  "completion_tokens": 3808,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/combine.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T06:02:22.823442+00:00",
+  "total_seconds": 45.36524929758161,
+  "trace_sha256": "2a7b4feaeb73066a663230246695d2274fbf9fd3d615323553ff3d4e371f4577"
+}

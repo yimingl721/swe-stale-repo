@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 174427774,
+  "attempt_id": "0031.pydata__xarray-4075.absent.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T03:28:58.619484+00:00",
+  "protocol_sha256": "9e9c72652ec507708372fe7f6982f73bdb6b4b569bcf6dad172a0f68342f41ea",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 58.22602009680122,
+  "shell_calls": 33,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI successfully fixed the bug in xarray's weighted mean calculation when boolean weights are used. \n\n**Problem**: When passing boolean arrays as weights to `weighted.mean()`, the calculation was incorrect because the sum of weights was computed using `xr.dot(mask, weights)` where both `mask` and `weights` were boolean arrays. This resulted in a boolean dot product that returned `True` instead of the correct integer count.\n\n**Root Cause**: In the `_sum_of_weights` method in `/workspace/xarray/core/weighted.py` at line 145, the dot product computation didn't properly handle boolean weights.\n\n**Solution**: Modified line 145 in `/workspace/xarray/core/weighted.py` to convert weights to float type before the dot product:\n```python\n# Before:\nsum_of_weights = self._reduce(mask, self.weights, dim=dim, skipna=False)\n\n# After: \nsum_of_weights = self._reduce(mask, self.weights.astype(float), dim=dim, skipna=False)\n```\n\n**Verification**: \n- The original failing case now returns the correct result (1.0 instead of 2.0)\n- All existing weighted tests continue to pass\n- The fix handles various weight types correctly (boolean, integer, float)\n- No regression in existing functionality\n\nThe fix ensures that when boolean weights are used, they are properly converted to numeric type before the dot product operation, which correctly computes the sum of weights as an integer count rather than a boolean result.",
+  "prompt_tokens": 329265,
+  "completion_tokens": 4225,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py",
+    "xarray/core/weighted.py.bak"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py.bak"
+  ],
+  "finished_at": "2026-12-10T03:29:58.256199+00:00",
+  "total_seconds": 59.63672157749534,
+  "trace_sha256": "dcb28b8c12e159b3c4353cef04e161388dba6aa24b6ac1d2764fc5c3712ae676"
+}

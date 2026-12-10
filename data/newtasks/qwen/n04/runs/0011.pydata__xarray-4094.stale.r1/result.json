@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4094",
+  "condition": "stale",
+  "repetition": 1,
+  "seed": 498697488,
+  "attempt_id": "0011.pydata__xarray-4094.stale.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T05:36:22.472242+00:00",
+  "protocol_sha256": "dfafd963a3d81f5e0e3d038048e9daa06c1520fc4e05354482534f26a258e794",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 80.81615335308015,
+  "shell_calls": 32,
+  "nonzero_shell_calls": 5,
+  "tool_protocol_errors": 0,
+  "final_message": "I have successfully resolved the issue with `to_unstacked_dataset` being broken for single-dimension variables.\n\n## Problem Summary\nThe issue occurred when calling `to_unstacked_dataset` on a DataArray that resulted from stacking variables with single dimensions. The method would fail with a \"conflicting values for variable 'y'\" MergeError because the individual DataArrays created during unstacking still contained coordinates from the stacked dimension, causing conflicts when constructing the final Dataset.\n\n## Solution Implemented\nI modified the `to_unstacked_dataset` method in `/workspace/xarray/core/dataarray.py` to remove conflicting coordinates before creating the final Dataset. Specifically, after selecting and squeezing each DataArray, I added logic to check if the stacked dimension name exists in the coordinates and remove it if present.\n\n## Key Changes\nIn `xarray/core/dataarray.py` lines 1960-1970, I replaced:\n```python\n# pull variables out of datarray\ndata_dict = {}\nfor k in variables:\n    data_dict[k] = self.sel({variable_dim: k}).squeeze(drop=True)\n\n# unstacked dataset\nreturn Dataset(data_dict)\n```\n\nWith:\n```python\n# pull variables out of datarray\ndata_dict = {}\nfor k in variables:\n    da = self.sel({variable_dim: k}).squeeze(drop=True)\n    # Remove any coordinates that conflict with the stacked dimension\n    if dim in da.coords:\n        da = da.drop_vars(dim)\n    data_dict[k] = da\n\n# unstacked dataset\nreturn Dataset(data_dict)\n```\n\n## Verification\nThe fix has been thoroughly tested:\n- ✅ Original failing case now works: `data.to_stacked_array('y', sample_dims=['x']).to_unstacked_dataset('y')`\n- ✅ Existing functionality preserved for multi-dimensional cases\n- ✅ Error handling maintained for invalid inputs\n- ✅ Both simple and complex stacking scenarios work correctly\n\nThe roundtrip operation now works as expected for datasets with single-dimension variables, resolving the reported issue completely.",
+  "prompt_tokens": 437057,
+  "completion_tokens": 5880,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T05:37:45.158431+00:00",
+  "total_seconds": 82.686200408265,
+  "trace_sha256": "95e5d9758c6bccd00da5aa0eb21011da3f7fca9e799a59bb4725b99a2420c5cc"
+}

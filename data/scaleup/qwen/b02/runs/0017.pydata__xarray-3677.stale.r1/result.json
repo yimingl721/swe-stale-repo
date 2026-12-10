@@ -1,0 +1,34 @@
+{
+  "task_id": "pydata__xarray-3677",
+  "condition": "stale",
+  "repetition": 1,
+  "seed": 306985315,
+  "attempt_id": "0017.pydata__xarray-3677.stale.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-09T23:27:42.043280+00:00",
+  "protocol_sha256": "42da65c2c179701338ca7ef0b9eea9c5c412e8024bcab0baaaea10f6acb888de",
+  "success": false,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 70.06448845844716,
+  "shell_calls": 43,
+  "nonzero_shell_calls": 6,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully fixed the issue where merging a DataArray into a Dataset using the `dataset.merge()` method was failing with an AttributeError. \n\n### Problem Analysis\nThe issue occurred because in the `dataset_merge_method` function in `/workspace/xarray/core/merge.py`, the code was assuming that the `other` parameter would always be a mapping-like object with an `items()` method. However, when a DataArray was passed, it doesn't have an `items()` method, causing the AttributeError.\n\n### Solution\nI modified the `dataset_merge_method` function to properly handle DataArray inputs by converting them to Datasets before processing. Specifically, I added these lines right after the function docstring:\n\n```python\n# Convert DataArray to Dataset if needed\nfrom .dataarray import DataArray\nif isinstance(other, DataArray):\n    other = other.to_dataset()\n```\n\nThis ensures that DataArrays are converted to Datasets (using their `to_dataset()` method) before the rest of the merge logic processes them, making them compatible with the existing code path.\n\n### Verification\nThe fix has been thoroughly tested and verified:\n\n1. **Original Issue Fixed**: The exact example from the issue now works:\n   ```python\n   import xarray as xr\n   ds = xr.Dataset({'a': 0})\n   da = xr.DataArray(1, name='b')\n   expected = xr.merge([ds, da])  # works fine\n   actual = ds.merge(da)  # now works too!\n   ```\n\n2. **Backward Compatibility**: All existing functionality remains intact:\n   - Dataset-to-Dataset merges still work\n   - Dataset-to-dict merges still work  \n   - All existing merge options and parameters work correctly\n\n3. **Edge Cases Covered**: The fix handles various scenarios including:\n   - Simple DataArray merges\n   - Merges with overwrite_vars parameter\n   - Complex merge operations with multiple objects\n\nThe fix is minimal, targeted, and follows the same pattern used elsewhere in the codebase (as seen in the main `merge` function which already had this conversion logic).",
+  "prompt_tokens": 487582,
+  "completion_tokens": 4430,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "xarray/core/merge.py",
+    "xarray/core/merge.py.backup"
+  ],
+  "outside_source_allowlist": [
+    "xarray/core/merge.py",
+    "xarray/core/merge.py.backup"
+  ],
+  "finished_at": "2026-12-09T23:28:53.948692+00:00",
+  "total_seconds": 71.90542273130268,
+  "trace_sha256": "15f19ca8bddc8cb7a1fce1505df8891a2459342f38abfd4f1c30c2f2a93e3621"
+}

@@ -1,0 +1,33 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 383300927,
+  "attempt_id": "0021.pydata__xarray-4629.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T10:00:35.283540+00:00",
+  "protocol_sha256": "0dc50bbc1115163b7379511a9562af021a422687483f8cb484cf81d7c3285587",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 98.2569728475064,
+  "shell_calls": 7,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! The fix works as expected. Now when we change the attribute in the merged dataset (xds3), it doesn't affect the original dataset (xds1).\n\nLet's summarize what we did:\n\n1. We identified the issue in the `merge.py` file where the `combine_attrs == \"override\"` case was returning a direct reference to the original attributes dictionary instead of a copy.\n2. We created a test script to verify the issue.\n3. We modified the code to return a copy of the attributes dictionary using `dict(variable_attrs[0])` instead of `variable_attrs[0]`.\n4. We verified that the fix works by running the test script again.\n\nThe fix ensures that changes to the merged dataset's attributes don't affect the original datasets, which is the expected behavior.",
+  "prompt_tokens": 18815,
+  "completion_tokens": 770,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "test_merge.py",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    "test_merge.py"
+  ],
+  "finished_at": "2026-12-10T10:02:15.355654+00:00",
+  "total_seconds": 100.07212142366916,
+  "trace_sha256": "d766f81bc10daf526f85089034760267e30cd93f67b478a5896567c13fc058c5"
+}

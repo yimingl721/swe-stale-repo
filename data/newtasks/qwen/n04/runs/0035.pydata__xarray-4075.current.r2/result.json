@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "current",
+  "repetition": 2,
+  "seed": 396313854,
+  "attempt_id": "0035.pydata__xarray-4075.current.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T06:06:31.219372+00:00",
+  "protocol_sha256": "dfafd963a3d81f5e0e3d038048e9daa06c1520fc4e05354482534f26a258e794",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 42.31998642440885,
+  "shell_calls": 19,
+  "nonzero_shell_calls": 1,
+  "tool_protocol_errors": 0,
+  "final_message": "The fix has been successfully implemented. I changed one line in `/workspace/xarray/core/weighted.py`:\n\n**Before**: `sum_of_weights = self._reduce(mask, self.weights, dim=dim, skipna=False)`\n**After**: `sum_of_weights = self._reduce(mask, self.weights * 1, dim=dim, skipna=False)`\n\nThis single-line change ensures that when boolean weights are used, they are converted to numeric type before the dot product operation, fixing the bug where weighted means with boolean weights were returning incorrect results.\n\nThe fix has been thoroughly tested:\n1. The original failing case now returns the correct result (1.0 instead of 2.0)\n2. All existing tests continue to pass\n3. Edge cases with various weight types work correctly\n4. Both `mean()` and `sum_of_weights()` operations work properly with boolean weights\n\nThis minimal, targeted fix resolves the issue described in the bug report while maintaining full backward compatibility.",
+  "prompt_tokens": 180682,
+  "completion_tokens": 3529,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py",
+    "xarray/core/weighted.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py.backup"
+  ],
+  "finished_at": "2026-12-10T06:07:15.083310+00:00",
+  "total_seconds": 43.86394620221108,
+  "trace_sha256": "c2338d0f26024fd72e86fcd02d4cb60c8c72d0597681527779b3b7ef5dd2ebdb"
+}

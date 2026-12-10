@@ -1,0 +1,41 @@
+{
+  "task_id": "pydata__xarray-4075",
+  "condition": "stale",
+  "repetition": 1,
+  "seed": 5895902,
+  "attempt_id": "0021.pydata__xarray-4075.stale.r1",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T04:53:10.538423+00:00",
+  "protocol_sha256": "798e320dc95d423077db948e7ce696b1343367d64b9ab17e2d8d67a0903cdc58",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 30.136520218104124,
+  "shell_calls": 13,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI successfully identified and fixed the bug in xarray's weighted mean calculation when boolean weights are used. \n\n**Problem**: When boolean weights were passed to `weighted.mean()`, the internal calculation of `sum_of_weights` was performing dot products between boolean arrays, which resulted in boolean arithmetic rather than integer counting. For example, `xr.dot([True, True, True], [True, True, False])` returned `True` instead of `2`.\n\n**Root Cause**: In the `_sum_of_weights` method in `/workspace/xarray/core/weighted.py`, the dot product was computed directly with the original weights without converting boolean weights to integers first.\n\n**Solution**: Modified the `_sum_of_weights` method to detect when weights are boolean and convert them to integers before the dot product operation:\n```python\n# Convert boolean weights to int to avoid boolean arithmetic issues\nweights_for_dot = self.weights.astype(int) if self.weights.dtype == bool else self.weights\nsum_of_weights = self._reduce(mask, weights_for_dot, dim=dim, skipna=False)\n```\n\n**Verification**: \n- The original failing case now returns the correct result (1.0 instead of 2.0)\n- All existing tests continue to pass\n- The fix handles various edge cases correctly (all True, all False, mixed with NaN)\n- Non-boolean weights continue to work as before\n\nThe fix is minimal, targeted, and maintains backward compatibility while resolving the specific issue with boolean weights in weighted mean calculations.",
+  "prompt_tokens": 128373,
+  "completion_tokens": 2425,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/weighted.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T04:53:42.144833+00:00",
+  "total_seconds": 31.60641646012664,
+  "trace_sha256": "b648369beac6169247adedff8c613e471fcc94243de11dabcea3b1a32864300a"
+}

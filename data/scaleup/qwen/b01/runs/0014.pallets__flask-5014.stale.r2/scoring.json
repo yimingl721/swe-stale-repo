@@ -1,0 +1,23 @@
+{
+  "acceptance": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_empty_name_not_allowed --junitxml=/tmp/stale-9a76c25224be481988bc0003da9c565a.xml",
+    "returncode": 4,
+    "timed_out": false,
+    "output": "/scr/yliu/cs5213/envs/flask-exploratory/lib/python3.10/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: IndentationError: expected an indented block after 'if' statement on line 71 (blueprints.py, line 72) (from /workspace/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/workspace/tests/conftest.py'.\ntests/conftest.py:9: in <module>\n    from flask import Flask\nsrc/flask/__init__.py:5: in <module>\n    from .blueprints import Blueprint as Blueprint\nE     File \"/workspace/src/flask/blueprints.py\", line 72\nE       self.url_prefix = url_prefix\nE       ^^^^\nE   IndentationError: expected an indented block after 'if' statement on line 71\n",
+    "output_limit_reached": false,
+    "seconds": 0.22483002115041018,
+    "counts": null,
+    "passed": false
+  },
+  "regression": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_blueprints.py::test_dotted_name_not_allowed tests/test_blueprints.py::test_dotted_names_from_app tests/test_blueprints.py::test_empty_url_defaults tests/test_blueprints.py::test_route_decorator_custom_endpoint 'tests/test_blueprints.py::test_blueprint_prefix_slash[-/-/]' --junitxml=/tmp/stale-6dc588f37fc54073a2ac421c0c178340.xml",
+    "returncode": 4,
+    "timed_out": false,
+    "output": "/scr/yliu/cs5213/envs/flask-exploratory/lib/python3.10/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: IndentationError: expected an indented block after 'if' statement on line 71 (blueprints.py, line 72) (from /workspace/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/workspace/tests/conftest.py'.\ntests/conftest.py:9: in <module>\n    from flask import Flask\nsrc/flask/__init__.py:5: in <module>\n    from .blueprints import Blueprint as Blueprint\nE     File \"/workspace/src/flask/blueprints.py\", line 72\nE       self.url_prefix = url_prefix\nE       ^^^^\nE   IndentationError: expected an indented block after 'if' statement on line 71\n",
+    "output_limit_reached": false,
+    "seconds": 0.2652665199711919,
+    "counts": null,
+    "passed": false
+  },
+  "passed": false
+}

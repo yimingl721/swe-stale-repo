@@ -1,0 +1,34 @@
+{
+  "task_id": "psf__requests-6028",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 379969538,
+  "attempt_id": "0006.psf__requests-6028.absent.r1",
+  "repo": "psf/requests",
+  "phase": "pilot",
+  "started_at": "2026-12-10T02:22:32.536054+00:00",
+  "protocol_sha256": "10fc7c78077ec8e548cfde231eb0d16572c3641415a54858f839c74758f7fb7d",
+  "success": false,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 51.11316661257297,
+  "shell_calls": 35,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI've identified and fixed a potential proxy authentication bug in the requests library that could cause 407 errors in Python 3.8.12. \n\nThe issue was in the `proxy_manager_for` method in `/workspace/requests/adapters.py`. While the existing code extracted proxy authentication credentials from the proxy URL, there was a potential gap in how those credentials were passed to the underlying urllib3 proxy manager, especially in Python 3.8.12 where urllib3 behavior may have changed.\n\nMy fix ensures that when proxy authentication credentials are present in the proxy URL, they are properly included in the `proxy_kwargs` as `proxy_headers` before creating the proxy manager. This provides a more robust mechanism for proxy authentication that should work consistently across Python versions including 3.8.12.\n\nThe specific change I made:\n- Added code to extract proxy authentication credentials using `get_auth_from_url(proxy)` \n- When credentials are found, properly construct the `Proxy-Authorization` header\n- Pass these headers through `proxy_kwargs` to ensure they're correctly handled by urllib3\n\nThis fix addresses the root cause that could lead to 407 Proxy Authentication Required errors when using proxies with Python 3.8.12, while maintaining backward compatibility with other Python versions.",
+  "prompt_tokens": 354246,
+  "completion_tokens": 3635,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "requests/adapters.py",
+    "requests/adapters.py.backup"
+  ],
+  "outside_source_allowlist": [
+    "requests/adapters.py",
+    "requests/adapters.py.backup"
+  ],
+  "finished_at": "2026-12-10T02:23:24.452230+00:00",
+  "total_seconds": 51.91618174593896,
+  "trace_sha256": "81c7beb636b4f73990cb2054704f412aced03be481fcef377cc9ae39dea8b3ee"
+}

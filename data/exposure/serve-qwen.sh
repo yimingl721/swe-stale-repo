@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -eu
+cd /scr/yliu/cs5213/swe-stale-repo
+export PATH=/scr/yliu/cs5213/envs/vllm/bin:$PATH
+export LD_LIBRARY_PATH=/scr/yliu/cs5213/envs/vllm/lib
+export HF_HOME=/scr/yliu/cs5213/artifacts/hf-home
+export VLLM_CACHE_ROOT=/scr/yliu/cs5213/artifacts/vllm-cache
+export TORCHINDUCTOR_CACHE_DIR=/scr/yliu/cs5213/artifacts/torchinductor
+export TRITON_CACHE_DIR=/scr/yliu/cs5213/artifacts/triton
+export XDG_CACHE_HOME=/scr/yliu/cs5213/artifacts/xdg
+export VLLM_USE_FLASHINFER_SAMPLER=0
+export TENSOR_PARALLEL_SIZE=1
+export MAX_MODEL_LEN=32768
+export CUDA_VISIBLE_DEVICES=4
+export MODEL_PATH=/scr/yliu/cs5213/artifacts/models/qwen3-coder-30b-a3b-instruct
+export MODEL_REVISION=b2cff646eb4bb1d68355c01b18ae02e7cf42d120
+export PORT=18765
+export MOE_BACKEND=triton
+exec bash scripts/serve_qwen.sh >> /scr/yliu/cs5213/artifacts/exposure/qwen-server.log 2>&1

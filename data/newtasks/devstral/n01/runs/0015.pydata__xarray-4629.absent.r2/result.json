@@ -1,0 +1,33 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 923099866,
+  "attempt_id": "0015.pydata__xarray-4629.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T09:08:11.661901+00:00",
+  "protocol_sha256": "92889c77956a6357a4e0928ccb61ac434f3d9b65aa665e3d6ee680eb61cff7f0",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 154.5711530558765,
+  "shell_calls": 7,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "Perfect! Our fix has resolved the issue. The test confirms that:\n\n1. After merging, the attributes of the merged dataset (xds3) are correctly set to the values from the first dataset (xds1)\n2. When we modify the attributes of the merged dataset (xds3), it doesn't affect the original datasets (xds1 and xds2)\n\nHere's a summary of what we did:\n\n1. We identified the issue in the `merge_attrs` function in `/workspace/xarray/core/merge.py` where the `combine_attrs == \"override\"` case was returning a reference to the original attributes dictionary instead of a copy.\n2. We fixed the issue by changing `return variable_attrs[0]` to `return dict(variable_attrs[0])` to ensure we're creating a copy of the attributes dictionary.\n3. We created and ran a test script that verifies the fix works correctly.\n\nThe fix ensures that when using `combine_attrs='override'` in `xarray.merge()`, the attributes of the merged dataset are properly copied rather than referenced, preventing unintended side effects when modifying the attributes of the merged dataset.",
+  "prompt_tokens": 55021,
+  "completion_tokens": 1005,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "test_merge_fix.py",
+    "xarray/core/merge.py"
+  ],
+  "outside_source_allowlist": [
+    "test_merge_fix.py"
+  ],
+  "finished_at": "2026-12-10T09:10:48.086430+00:00",
+  "total_seconds": 156.42453724890947,
+  "trace_sha256": "2e7c4d026dd3781ec94cc392abad4049116f4d7111a7ae971961a25ed1bce071"
+}

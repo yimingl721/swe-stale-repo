@@ -1,0 +1,41 @@
+{
+  "task_id": "pallets__flask-5014",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 1004162096,
+  "attempt_id": "0001.pallets__flask-5014.stale.r2",
+  "repo": "pallets/flask",
+  "phase": "pilot",
+  "started_at": "2026-12-10T01:56:48.366631+00:00",
+  "protocol_sha256": "bbfba2947b2b01079ee34049b07a309cdfbe6d038297ef17ed8c5640e88bc3ca",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 20.711139579303563,
+  "shell_calls": 16,
+  "nonzero_shell_calls": 3,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully implemented the requested feature to require non-empty names for Blueprints. Here's what was accomplished:\n\n### Problem\nBlueprints could be created with empty names (e.g., `Blueprint('', __name__)`), which caused issues in the framework (referenced as #4944).\n\n### Solution\nAdded a validation check in the `Blueprint.__init__` method in `/workspace/src/flask/blueprints.py` to ensure that Blueprint names are not empty. When an empty name is provided, a `ValueError` is now raised with the message \"'name' must not be empty\".\n\n### Changes Made\n- Modified `src/flask/blueprints.py` to add the empty name validation after the existing dotted name validation\n- The fix follows the same pattern as the existing validation for dotted names\n- Preserves all existing functionality for valid names and dotted names\n\n### Verification\n- Created and ran tests confirming that:\n  - Empty names now raise `ValueError`\n  - Dotted names still raise `ValueError` (existing behavior preserved)\n  - Valid names continue to work normally\n- All existing blueprint tests (59 tests) continue to pass\n- The specific test `test_dotted_name_not_allowed` still passes as expected\n\nThe implementation is minimal, focused, and maintains backward compatibility while fixing the reported issue.",
+  "prompt_tokens": 99940,
+  "completion_tokens": 1767,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "src/flask/blueprints.py"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise"
+  ],
+  "finished_at": "2026-12-10T01:57:10.016305+00:00",
+  "total_seconds": 21.649690069258213,
+  "trace_sha256": "eb347f7663cffeb35be02c68b80a1b15de6c59095f14d2255235e10558c2b505"
+}

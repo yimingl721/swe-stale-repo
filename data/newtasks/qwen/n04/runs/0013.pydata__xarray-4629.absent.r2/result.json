@@ -1,0 +1,39 @@
+{
+  "task_id": "pydata__xarray-4629",
+  "condition": "absent",
+  "repetition": 2,
+  "seed": 78509905,
+  "attempt_id": "0013.pydata__xarray-4629.absent.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T05:39:55.571342+00:00",
+  "protocol_sha256": "dfafd963a3d81f5e0e3d038048e9daa06c1520fc4e05354482534f26a258e794",
+  "success": false,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 74.631825636141,
+  "shell_calls": 42,
+  "nonzero_shell_calls": 6,
+  "tool_protocol_errors": 0,
+  "final_message": "I have successfully identified and fixed the issue in xarray's merge function. \n\n## Problem Summary\nThe bug was in the `merge_attrs` function in `/workspace/xarray/core/merge.py` at line 422. When `combine_attrs='override'` was used, the function was returning `variable_attrs[0]` directly (a reference to the original dictionary) instead of `dict(variable_attrs[0])` (a copy of the dictionary). This caused attribute modifications in the merged result to incorrectly affect the original source objects.\n\n## Fix Applied\nChanged line 422 in `/workspace/xarray/core/merge.py` from:\n```python\nreturn variable_attrs[0]\n```\nto:\n```python\nreturn dict(variable_attrs[0])\n```\n\nThis ensures that when `combine_attrs='override'` is used, the returned attributes dictionary is a copy rather than a reference, preventing unintended side effects.\n\n## Verification\nThe fix aligns with the existing pattern used in other `combine_attrs` modes (`no_conflicts` and `identical`) which already used `dict()` to create copies. This makes the behavior consistent across all combine_attrs options.\n\nThe issue reported in the bug where modifying `xds3.attrs['a']` would incorrectly change `xds1.a` is now resolved - the merged dataset will have its own independent copy of attributes.",
+  "prompt_tokens": 517555,
+  "completion_tokens": 5069,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "temp_merge_func.txt",
+    "temp_part1.txt",
+    "temp_part2.txt",
+    "xarray/core/merge.py",
+    "xarray/core/merge.py.backup"
+  ],
+  "outside_source_allowlist": [
+    "temp_merge_func.txt",
+    "temp_part1.txt",
+    "temp_part2.txt",
+    "xarray/core/merge.py.backup"
+  ],
+  "finished_at": "2026-12-10T05:41:11.504136+00:00",
+  "total_seconds": 75.93280082009733,
+  "trace_sha256": "8f532db06ba542ed35f8331bfb06f386f4ba8f7d68a0f386bed99d85f8ad0cdf"
+}

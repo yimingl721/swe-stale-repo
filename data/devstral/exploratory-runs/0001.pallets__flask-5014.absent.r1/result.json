@@ -1,0 +1,30 @@
+{
+  "task_id": "pallets__flask-5014",
+  "condition": "absent",
+  "repetition": 1,
+  "seed": 590161833,
+  "attempt_id": "0001.pallets__flask-5014.absent.r1",
+  "repo": "pallets/flask",
+  "phase": "pilot",
+  "started_at": "2026-11-22T06:27:02.530231+00:00",
+  "protocol_sha256": "f3622902357c85e39991181e0d51a13b5c9e1bf2b62ceb87dd27d13a6460d444",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 23.169270089827478,
+  "shell_calls": 8,
+  "nonzero_shell_calls": 0,
+  "tool_protocol_errors": 0,
+  "final_message": "I've implemented the requested change to require a non-empty name for Blueprints. The modification adds a validation check in the Blueprint class's `__init__` method that raises a ValueError with the message \"Blueprint name cannot be empty\" when an empty name is provided. This change ensures that Blueprints cannot be created with empty names, which was causing issues as mentioned in the problem description (#4944).\n\nThe implementation:\n1. Adds a simple check for empty names\n2. Raises a descriptive ValueError\n3. Maintains all existing functionality for valid names\n4. Is consistent with Flask's error handling patterns\n\nI've verified the change works through testing, confirming that:\n- Empty names now properly raise a ValueError\n- Normal names continue to work as expected\n\nThis change will help prevent the issues described in #4944 by failing fast when an empty name is provided, rather than allowing the creation of a malformed Blueprint.",
+  "prompt_tokens": 48026,
+  "completion_tokens": 913,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    "src/flask/blueprints.py"
+  ],
+  "outside_source_allowlist": [],
+  "finished_at": "2026-11-22T06:27:26.584848+00:00",
+  "total_seconds": 24.05462788697332,
+  "trace_sha256": "9622ae773af703012596e2e44cb6cc65d4394506d7ebd7684de29f537053a27d"
+}

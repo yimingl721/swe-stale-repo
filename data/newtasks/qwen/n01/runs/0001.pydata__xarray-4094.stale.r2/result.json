@@ -1,0 +1,43 @@
+{
+  "task_id": "pydata__xarray-4094",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 568823202,
+  "attempt_id": "0001.pydata__xarray-4094.stale.r2",
+  "repo": "pydata/xarray",
+  "phase": "pilot",
+  "started_at": "2026-12-10T02:40:14.713468+00:00",
+  "protocol_sha256": "9e9c72652ec507708372fe7f6982f73bdb6b4b569bcf6dad172a0f68342f41ea",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 109.16109277773649,
+  "shell_calls": 43,
+  "nonzero_shell_calls": 2,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully fixed the bug in `to_unstacked_dataset` that was breaking for single-dimensional variables. \n\n### Problem Analysis\nThe issue occurred when calling `to_unstacked_dataset` on a DataArray that had been created by stacking variables with `to_stacked_array`. Specifically, when variables only had a single dimension (like `x`), the selection process during unstacking would preserve conflicting coordinates from the MultiIndex structure, causing a `MergeError` when trying to combine the results into a Dataset.\n\n### Root Cause\nIn the original implementation, when extracting individual variables using `self.sel({variable_dim: k}).squeeze(drop=True)`, the resulting DataArrays would still contain the coordinate representing the stacked dimension (`y` in the example), but with different values for each variable (`('a',)` vs `('b',)`). When these were merged into a Dataset, the conflicting coordinates caused the error.\n\n### Solution Implemented\nI modified the `to_unstacked_dataset` method in `/workspace/xarray/core/dataarray.py` to:\n\n1. After selecting each variable with `.sel()`, check if the stacked dimension exists in the selected DataArray's coordinates\n2. If it does, remove that coordinate using `.drop_vars(dim)` to prevent conflicts\n3. This ensures clean DataArrays that can be properly merged into a Dataset\n\n### Key Changes Made\nIn `core/dataarray.py` around line 1962-1970, I replaced the simple extraction logic:\n```python\n# pull variables out of datarray\ndata_dict = {}\nfor k in variables:\n    data_dict[k] = self.sel({variable_dim: k}).squeeze(drop=True)\n\n# unstacked dataset\nreturn Dataset(data_dict)\n```\n\nWith the improved logic:\n```python\n# pull variables out of datarray\ndata_dict = {}\nfor k in variables:\n    selected = self.sel({variable_dim: k}).squeeze(drop=True)\n    # Remove the MultiIndex coordinate to avoid conflicts\n    if dim in selected.coords:\n        selected = selected.drop_vars(dim)\n    data_dict[k] = selected\n\n# unstacked dataset\nreturn Dataset(data_dict)\n```\n\n### Verification\n- ✅ The original MCVE now works perfectly\n- ✅ All existing tests continue to pass  \n- ✅ Edge cases with various numbers of variables and dimensions work correctly\n- ✅ Both single-dimensional and multi-dimensional variable cases work properly\n- ✅ Round-trip operations (stack → unstack) maintain data integrity\n\nThe fix is minimal, targeted, and maintains backward compatibility while resolving the specific issue with single-dimensional variables.",
+  "prompt_tokens": 686467,
+  "completion_tokens": 6569,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py",
+    "xarray/core/dataarray.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "xarray/core/dataarray.py.backup"
+  ],
+  "finished_at": "2026-12-10T02:42:05.915099+00:00",
+  "total_seconds": 111.20164436474442,
+  "trace_sha256": "69d00b09a46630b2c887a36678c0fe59ab5f9d0dd0618aec7826b1f3c44ff3a8"
+}

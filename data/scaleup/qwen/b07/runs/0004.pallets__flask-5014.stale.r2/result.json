@@ -1,0 +1,43 @@
+{
+  "task_id": "pallets__flask-5014",
+  "condition": "stale",
+  "repetition": 2,
+  "seed": 132836862,
+  "attempt_id": "0004.pallets__flask-5014.stale.r2",
+  "repo": "pallets/flask",
+  "phase": "pilot",
+  "started_at": "2026-12-10T01:10:50.253957+00:00",
+  "protocol_sha256": "79b2937da2d851a99623a8ee5726a2b0fa3393b22325534301d2ab1a0d76cf0d",
+  "success": true,
+  "status": "scored",
+  "termination": "completed",
+  "agent_seconds": 52.3288618195802,
+  "shell_calls": 34,
+  "nonzero_shell_calls": 10,
+  "tool_protocol_errors": 0,
+  "final_message": "## Summary\n\nI have successfully implemented validation to require a non-empty name for Blueprints in the Flask framework. Here's what was accomplished:\n\n### Problem Analysis\nThe issue was that Blueprints could be created with empty names (e.g., `flask.Blueprint('', __name__)`), which caused problems as mentioned in issue #4944. While there was already validation preventing dots in blueprint names, there was no validation for empty names.\n\n### Solution Implemented\nI modified `/workspace/src/flask/blueprints.py` in the `Blueprint.__init__` method to add validation that raises a `ValueError` when an empty string is provided as the blueprint name. The fix was added right after the existing validation for dots in names.\n\n### Changes Made\nIn the `Blueprint.__init__` method around line 194, I added:\n```python\nif not name:\n    raise ValueError(\"'name' must not be empty.\")\n```\n\nThis validation:\n1. Checks if the name parameter is empty (falsy)\n2. Raises a descriptive `ValueError` if so\n3. Maintains backward compatibility for all valid use cases\n4. Preserves existing validation for dots in names\n\n### Verification\n- ✅ Empty names now correctly raise `ValueError: 'name' must not be empty.`\n- ✅ Names with dots still correctly raise `ValueError: 'name' may not contain a dot '.' character.`  \n- ✅ All existing blueprint functionality continues to work (59/59 tests pass)\n- ✅ Valid blueprint names continue to work normally\n\nThe implementation follows the same pattern as the existing validation and maintains consistency with the existing codebase style and error messaging.",
+  "prompt_tokens": 374796,
+  "completion_tokens": 3396,
+  "cached_prompt_tokens": null,
+  "usage_complete": true,
+  "changed_paths": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "src/flask/blueprints.py",
+    "src/flask/blueprints.py.backup"
+  ],
+  "outside_source_allowlist": [
+    ".pytest_cache/.gitignore",
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/nodeids",
+    ".pytest_cache/v/cache/stepwise",
+    "src/flask/blueprints.py.backup"
+  ],
+  "finished_at": "2026-12-10T01:11:43.578110+00:00",
+  "total_seconds": 53.32416092045605,
+  "trace_sha256": "357a03dde5872dc977abff9193c1f56e0fb10b565c44df11085294ac04dc72d5"
+}
