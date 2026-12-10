@@ -17,6 +17,11 @@ studies, 114 of 252 stale attempts ran nose and 103 recovered (Devstral 89 ran, 
   `3dea90eea19f7158` (hash-checked), 10 pages, 0 errors/overfull/warnings. Submit the Overleaf PDF.
 - Deck: 9 slides in the order design, main result, behavior, trace, side findings, takeaways; script
   877 words, about 7 min 15 s. `build_deck.v4.js` is the previous order.
+- 12:10 addition: a new slide 2, "Testing guides help agents, and they can go stale", with evidence from
+  agents.md (60k+ projects; agents run the listed tests), Chatlatanagulchai et al. arXiv 2511.12884 (v2 abstract:
+  75.9% of labeled Claude Code context files describe test procedures), and Tan et al. [1] (most of 3,000+ projects
+  had an outdated reference). The same evidence was added to the paper intro as refs [12]-[14] (plus Lulla et al.
+  arXiv 2601.20404). Overleaf SHA-256 prefix `9b6d120afd800372`, 10 pages, 0 errors. Deck: 10 slides, 470 s.
 - Package zip was rebuilt (64 MB): `verify_tables.sh` also prints the 22-per-cell table, and the README
   section and table references now match R6.
 
